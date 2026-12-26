@@ -878,12 +878,25 @@
     @media(max-width:950px){#mast nav{gap:12px}.tools{gap:6px}.tools button{font-size:13px;padding:9px}}
     @media(max-width:520px){#mast .brand{font-size:16px;gap:4px}#mast .brand svg{width:26px}#mast .tools button{font-size:12px;padding:7px}#mast .tools{gap:4px}.sheet{padding:12px}.equation{font-size:15px}.lesson h1{font-size:23px}}
     </style>
-</head>
+<style>
+    .lesson [lang="en"],#feedbackExplain,#spec{line-height:1.7;overflow-wrap:anywhere}
+    .lesson h1[lang="en"]{line-height:1.22;margin:18px 0 12px;letter-spacing:-.025em}
+    details.support{border-left:2px solid var(--border);padding:2px 0 2px 12px;margin:14px 0;font-size:15px}
+    details.support summary,.solution summary{cursor:pointer;color:var(--primary);font-size:14px;font-weight:600}
+    .lesson .principle{border-left:3px solid var(--primary);padding-left:14px;margin:18px 0;font-size:16px}
+    .lesson .worked p{margin-bottom:0}.lesson .worked b{font-size:15px}
+    .lesson .solution{margin-top:14px}.lesson .solution p{font-size:16px}
+    .lesson .check label[lang="en"]{font-size:17px;font-weight:550}
+    #feedbackExplain{font-size:16px}#feedbackTrick:empty{display:none}
+    .lesson .figure output{line-height:1.6}.subunit{overflow-wrap:anywhere}
+    .lesson .equation{overflow-wrap:anywhere;white-space:normal}
+    .lesson .check output{overflow-wrap:anywhere}
+    </style></head>
 <body>
   <header id="mast"><div class="frame">
     <button class="brand" data-mode="tutorial"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#f6ad72"/><path d="M5 27C12 27 10 8 17 8S23 27 31 27M5 27H31" fill="none" stroke="#262234" stroke-width="2.4"/></svg>热统讲义</button>
     <nav aria-label="学习模式"><button id="modeTutorialBtn" data-mode="tutorial">学理论</button><button id="modeQuizBtn" data-mode="quiz">英文练习</button><button id="modeCheatBtn" data-mode="cheat">公式速查</button></nav>
-    <div class="tools"><button id="themeToggleBtn"></button><button id="lang" title="切换中英对照或英文题面"></button><button id="dictBtn">查术语</button></div>
+    <div class="tools"><button id="themeToggleBtn"></button><button id="lang" title="显示或隐藏中文辅助"></button><button id="dictBtn">查术语</button></div>
   </div></header>
   <dialog id="lexicon" aria-label="中英术语"><div class="dictTop"><div class="row"><strong>符号与术语 · Glossary</strong><button onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div><input id="look" type="search" placeholder="搜关键词，例如 β、熵、entropy" aria-label="查找术语"></div><div id="entries"></div></dialog>
   <div class="frame" id="workspace">
@@ -953,7 +966,7 @@
 
         <div class="quiz-foot">
           <button id="prevBtn" type="button" class="btn">← 上一题</button>
-          <button id="nextBtn" type="button" class="btn btn-primary">下一题 →</button>
+          <button id="nextBtn" type="button" class="btn btn-primary">Next →</button>
         </div>
       </main>
 
@@ -974,6 +987,444 @@
   </div>
 
   <script>
+    const englishLessons = {
+  "0.1": [
+    "The Greek letter Δ is read as “change in.” A subscript labels a state. Write T₁ for the initial temperature and T₂ for the final temperature. The order matters even when both readings are positive.",
+    "For heating from 280 K to 310 K, ΔT = T₂ − T₁ = 310 − 280 = +30 K. Reversing the process changes the sign.",
+    "The final reading is 295 K. Subtract 320 K to get −25 K. The minus sign indicates cooling."
+  ],
+  "0.2": [
+    "A pascal (Pa) is one newton per square metre. Multiplying by cubic metres gives newton metres, or joules (J). The prefix kilo means a factor of 1000. One litre is 0.001 cubic metres.",
+    "Convert 30 kPa × 2 L to base units. The product is 30,000 Pa × 0.002 m³ = 60 J. The two conversion factors cancel.",
+    "Use 1 kPa L = 1 J. Multiplying 80 by 5 gives 400 J."
+  ],
+  "0.3": [
+    "The slope of a straight line is the vertical change divided by the horizontal change. For a curve, shrink the horizontal interval h towards zero. The limiting slope is written dy/dx.",
+    "For y = x², the change is (x + h)² − x² = 2xh + h². Divide by h to get 2x + h. As h approaches zero the slope approaches 2x.",
+    "Differentiate first, then substitute x = 5 into 2x. The slope is 10."
+  ],
+  "0.4": [
+    "A function of two variables can change in two independent directions. The symbol ∂ indicates that we examine one direction at a time. In (∂z/∂x)ᵧ the y outside the parentheses says what stays fixed.",
+    "For z = x²y at y = 3, the expression is 3x². Its x slope is 6x. At x = 2 this slope is 12.",
+    "This time x stays fixed. Substituting x = 2 gives z = 4y, whose slope with respect to y is 4."
+  ],
+  "0.5": [
+    "The symbols dx and dy denote small changes. To first order, multiply each change by the slope in its direction and add the results. The differential dz approximates the actual change Δz for small steps.",
+    "For z = xy, expand (x + dx)(y + dy). Subtract xy and omit the second-order product dx dy. This leaves dz = y dx + x dy.",
+    "Use the original coordinates in the slopes. The two terms are 5 × 0.1 and 3 × 0.2. Their sum is 1.1."
+  ],
+  "0.6": [
+    "The integral sign ∫ means a continuous sum. To evaluate a definite integral, find a function whose derivative is the integrand. Evaluate that function at the upper limit and subtract its value at the lower limit.",
+    "Since the derivative of x² is 2x, the integral of 2x from 1 to 3 equals 3² − 1² = 8.",
+    "Use x² at both endpoints. Subtracting gives 4² − 0² = 16."
+  ],
+  "0.7": [
+    "The expression ln x asks for the power to which e, approximately 2.718, must be raised to give x. The argument must be positive and dimensionless. This is why ratios occur inside logarithms.",
+    "For ln(8/2), subtract ln 2 from ln 8. Since 8 = 2³, the result is 3 ln 2 − ln 2 = 2 ln 2.",
+    "Dividing powers of the same base subtracts their exponents. Thus e³/e = e² and ln(e²) = 2."
+  ],
+  "0.8": [
+    "A probability lies between zero and one. All mutually exclusive and exhaustive outcomes have probabilities that sum to one. Angle brackets such as ⟨E⟩ denote an average over those outcomes.",
+    "If energies 0 and 6 have weights 3 and 1, divide by the total weight 4. The mean is 0 × 3/4 + 6 × 1/4 = 1.5.",
+    "Weight the energies by their respective probabilities. The result is 2/3 + 16/3 = 6."
+  ],
+  "0.9": [
+    "The factorial n! is the product of the integers from 1 to n, with 0! = 1. A combination chooses r items out of n without regard to order. Its count is n!/[r!(n − r)!].",
+    "Choose two positions out of four. There are 4 × 3 ordered choices. Each pair occurs twice, so the number of distinct pairs is 12/2 = 6.",
+    "There are five first choices and four second choices. Divide 5 × 4 by 2 to remove double counting, giving 10."
+  ],
+  "1.1": [
+    "A system is the matter or region under study. At equilibrium its macroscopic properties are steady and there is no net driving force for change. Temperature is intensive, meaning that it does not scale with the amount of material.",
+    "Combine two identical samples, each occupying 2 L at 290 K, without changing their state. The total volume is 4 L while the temperature stays at 290 K.",
+    "Both systems begin at the same temperature. No temperature difference drives heat transfer, so the combined system remains at 300 K."
+  ],
+  "1.2": [
+    "If two systems are separately in thermal equilibrium with a third, they are in thermal equilibrium with each other. This makes a common temperature scale possible. A change of one kelvin equals a change of one Celsius degree.",
+    "Convert 26.85 °C to absolute temperature. Add 273.15 to obtain 300 K. In a ratio such as T₂/T₁ use the two kelvin readings.",
+    "Add the offset with its positive sign. The result is −73.15 + 273.15 = 200 K."
+  ],
+  "1.3": [
+    "An equation of state relates measurable properties at equilibrium. For an ideal gas, pV = nRT. Here p is pressure, V is volume, n is the amount in moles and R is the molar gas constant.",
+    "At fixed n and T the product pV is constant. Halving V requires doubling p. An initial pressure of 90 kPa therefore becomes 180 kPa.",
+    "Use p₂ = p₁V₁/V₂. Since V₂ = 3V₁, the pressure falls to 120/3 = 40 kPa."
+  ],
+  "1.3a": [
+    "Isothermal means constant temperature. The compressibility κT is the negative volume slope with respect to pressure divided by volume. The minus sign makes κT positive for a gas that contracts under increasing pressure.",
+    "For V = nRT/p the slope at fixed T is −nRT/p² = −V/p. Divide by −V to obtain κT = 1/p. At 100 kPa this is 0.01 per kPa.",
+    "Use the pressure in the units requested. The reciprocal of 200 kPa is 0.005 kPa⁻¹."
+  ],
+  "1.4": [
+    "Work transfers energy when a force displaces a boundary. At constant external pressure the work done on a gas is −p_ext(V₂ − V₁). Read the words “on” and “by” carefully because they reverse the sign.",
+    "Expansion from 2 L to 5 L against 100 kPa gives W_on = −100(5 − 2) = −300 J. The gas delivers 300 J to its surroundings.",
+    "The volume change is 3 − 5 = −2 L. The work on the gas is −80 × (−2) = +160 J."
+  ],
+  "1.5": [
+    "Internal energy U is a property of the system. Heat Q and work W describe transfers across its boundary. For a closed system with negligible changes in bulk motion and height, use ΔU = Q + W_on.",
+    "A gas absorbs 150 J and does 40 J of work. Heat is positive and work on the gas is negative. Thus ΔU = 150 − 40 = 110 J.",
+    "“Releases” means Q = −100 J. “Receives work” means W_on = +240 J. Add them to obtain +140 J."
+  ],
+  "1.6": [
+    "Heat capacity is the heat required per unit temperature rise along a specified process. At fixed volume no boundary work occurs. At fixed pressure with only pressure–volume work, the heat equals the change in enthalpy H = U + pV.",
+    "A rigid container has constant heat capacity 12 J/K. Raising its temperature by 5 K requires Q = 12 × 5 = 60 J. Its internal energy rises by the same amount.",
+    "Use Q = CᵥΔT. The kelvin units cancel in 25 J/K × 4 K = 100 J."
+  ],
+  "1.7": [
+    "Molar heat capacities refer to one mole. For an ideal gas U depends on T alone. Since H = U + nRT, differentiating with respect to temperature gives Cₚ − Cᵥ = nR for the whole sample.",
+    "For one mole with Cᵥ = 5R/2, add R to obtain Cₚ = 7R/2. The ratio γ = Cₚ/Cᵥ is 7/5.",
+    "In molar units add one R to 1.5R. The result is 2.5R, so enter 2.5."
+  ],
+  "1.8": [
+    "Adiabatic means Q = 0. Temperature can still change through work. For an ideal gas with constant heat capacities, the extra condition of reversibility gives pVᵞ = constant, where γ = Cₚ/Cᵥ.",
+    "During an insulated compression, 50 J of work is done on a gas. The first law gives ΔU = 0 + 50 = 50 J. The gas warms up.",
+    "Work done by the gas removes energy. With no heat transfer, ΔU = 0 − 70 = −70 J."
+  ],
+  "1.9": [
+    "A cyclic engine returns to its initial state, so its net change in internal energy is zero. Write Qₕ and Qc as positive amounts absorbed from the hot reservoir and rejected to the cold reservoir. Efficiency is useful work divided by heat input.",
+    "If 500 J enters and 350 J leaves as heat, the net work is 150 J. Divide by 500 J to get an efficiency of 0.30.",
+    "Subtract the rejected heat first. The work is 800 − 600 = 200 J. Divide by 800 to get 0.25."
+  ],
+  "1.10": [
+    "Energy conservation is a necessary test of a proposed cycle. The second law adds a direction constraint. A cyclic heat engine that exchanges heat with only one reservoir cannot have the sole effect of converting that heat entirely into work.",
+    "Suppose a device takes 60 J from one reservoir and returns to its initial state after delivering 60 J. Its energy balance is zero, but the reservoir loses entropy with no compensating increase.",
+    "The first law gives ΔU = 100 − 100 = 0 J. This balance alone cannot establish that the cycle is possible."
+  ],
+  "1.11": [
+    "A reservoir maintains a fixed temperature during heat exchange. For a reversible cycle the entropy taken from the hot reservoir equals the entropy delivered to the cold one. Hence Qc/Qₕ = Tc/Tₕ.",
+    "Between 600 K and 300 K the smallest rejected fraction is 300/600 = 0.5. Subtract it from one to get a maximum efficiency of 0.5.",
+    "Use absolute temperatures. The Carnot bound is 1 − 300/500 = 0.4."
+  ],
+  "1.13": [
+    "A state function has the same change between two given states along every path. Entropy S is such a function. For an isothermal reversible transfer, divide the heat entering the system by its absolute temperature.",
+    "A system absorbs 900 J reversibly at 300 K. Its entropy rises by 900/300 = 3 J/K. The supplying reservoir loses the same amount.",
+    "Released heat has a negative sign for the system. Divide −800 J by 400 K to get −2 J/K."
+  ],
+  "1.14": [
+    "Entropy production measures irreversibility. For an isolated pair of reservoirs add both entropy changes. The hot side loses Q/Tₕ and the cold side gains Q/Tc. The sum must be nonnegative.",
+    "Transfer 600 J from 600 K to 300 K. The changes are −1 and +2 J/K. The total gain of 1 J/K indicates an irreversible transfer.",
+    "The hot reservoir loses 400/400 = 1 J/K. The cold one gains 400/200 = 2 J/K. The total is +1 J/K."
+  ],
+  "1.15": [
+    "Free expansion into a vacuum involves no boundary work. In an insulated vessel the energy stays constant. For an ideal gas the temperature then stays constant too. Calculate the entropy change along an imagined reversible isothermal path.",
+    "Along this path the integral of nR dV/V gives ΔS = nR ln(V₂/V₁). Doubling the volume gives nR ln 2 even though the actual free expansion transfers no heat.",
+    "Divide by nR and substitute V₂/V₁ = e². Taking the natural logarithm gives 2."
+  ],
+  "2.0": [
+    "A thermodynamic potential combines state properties to suit particular constraints. The Helmholtz energy is F = U − TS. The Gibbs energy is G = H − TS. Substitute H = U + pV to relate them.",
+    "If U = 500 J, TS = 200 J and pV = 80 J, then F = 300 J. Adding pV gives G = 380 J.",
+    "Use G = F + pV. Both terms are already energies, so add 180 + 70 = 250 J."
+  ],
+  "2.1": [
+    "The natural variables are the independent quantities whose differentials appear in the energy relation. At fixed composition, dG = −S dT + V dp. Each coefficient gives a partial derivative.",
+    "Hold temperature fixed so that dT = 0. The remaining equation is dG = V dp. Thus the pressure slope of G at fixed T is the volume.",
+    "At fixed pressure dp = 0. The coefficient of dT is −S, so the answer is −12 J/K."
+  ],
+  "2.1a": [
+    "A Maxwell relation follows by differentiating a smooth potential twice in opposite orders. From dG = −S dT + V dp, one first derivative is −S and the other is V. Their cross derivatives must agree.",
+    "Differentiate −S with respect to p at fixed T. Differentiate V with respect to T at fixed p. Equating the results gives (∂S/∂p)ₜ = −(∂V/∂T)ₚ.",
+    "The two slopes have opposite signs. A volume slope of +3 implies an entropy slope of −3."
+  ],
+  "2.2": [
+    "At fixed particle number dU = T dS − p dV. Hold T constant and divide by dV. A Maxwell relation from the Helmholtz energy replaces the entropy slope by the constant-volume pressure slope.",
+    "For an ideal gas p = nRT/V. At fixed V the slope is nR/V = p/T. Substitution into T(∂p/∂T)ᵥ − p gives zero.",
+    "Multiply 300 K by 2 Pa/K to get 600 Pa. Subtract 500 Pa to obtain 100 Pa."
+  ],
+  "2.2a": [
+    "The volume expansion coefficient α measures fractional volume change per kelvin at fixed pressure. The isothermal compressibility κT measures response to pressure. For a simple compressible system Cₚ − Cᵥ = TVα²/κT.",
+    "If α increases by a factor of three with everything else fixed, the squared term increases by 3² = 9. The heat capacity difference grows ninefold.",
+    "Replace α by 2α. The ratio (2α)²/α² equals 4."
+  ],
+  "2.3": [
+    "Throttling is flow through a restriction accompanied by a pressure drop. For steady insulated flow with negligible kinetic and potential energy changes and no shaft work, the inlet and outlet enthalpies are equal.",
+    "For an ideal gas with constant heat capacity, ΔH = CₚΔT. Setting ΔH = 0 forces ΔT = 0 even when the pressure changes. A real gas may warm or cool.",
+    "Ideal-gas enthalpy depends only on temperature. Equal enthalpies imply equal temperatures, so ΔT = 0 K."
+  ],
+  "2.4": [
+    "Integrating a partial derivative with respect to V determines the V-dependent part of the energy. The integration constant can depend on T. Use a second derivative condition or reference value to determine it.",
+    "If (∂U/∂V)ₜ = 4/V², integrating gives U = −4/V + f(T). If (∂U/∂T)ᵥ = 3, then f(T) = 3T plus a constant.",
+    "The term −4/V is identical at both endpoints. Only 3T changes, giving ΔU = 3 × 2 = 6."
+  ],
+  "2.5": [
+    "A characteristic function in its natural variables determines other equilibrium properties by differentiation. For thermal radiation, pressure is one third of energy density u. Using U = u(T)V in the internal energy equation gives T du/dT = 4u.",
+    "Separate the variables to get du/u = 4 dT/T. Integration gives u proportional to T⁴. Tripling T multiplies u by 3⁴ = 81.",
+    "The ratio u₂/u₁ equals (T₂/T₁)⁴. Doubling absolute temperature gives 2⁴ = 16."
+  ],
+  "3.1": [
+    "Stable equilibrium of an isolated system is an entropy maximum under the allowed changes. At fixed temperature and pressure the corresponding criterion is a minimum of Gibbs energy. Check the constraints before choosing the function.",
+    "For S = 8 − x² the slope is −2x and vanishes at zero. The second derivative is −2, so the stationary point is a maximum.",
+    "Evaluate both states. S(0) = 10 and S(1) = 8. The change is 8 − 10 = −2."
+  ],
+  "3.2": [
+    "Chemical potential μ measures the change in Gibbs energy per added mole at fixed temperature and pressure, with other component amounts fixed. For a pure homogeneous bulk phase it equals the molar Gibbs energy.",
+    "For 2 mol of a pure phase with G = 960 J, divide by the amount. The chemical potential is 480 J/mol.",
+    "Use μ = G/n. Dividing 1500 J by 5 mol gives 300 J/mol."
+  ],
+  "3.2a": [
+    "When a system can exchange particles, the grand potential Ω accounts for the energy associated with that exchange. For one species Ω = U − TS − μN, where μ is per particle if N counts particles.",
+    "In a homogeneous bulk phase Ω = −pV. At 200 kPa and 2 L the product pV is 400 J. The potential is therefore −400 J.",
+    "A kilopascal litre is a joule. Apply the minus sign to 120 × 3 to obtain −360 J."
+  ],
+  "3.3": [
+    "A phase is a uniform region with well-defined properties. At common temperature and pressure a substance tends to transfer from higher to lower chemical potential. Coexistence requires equality for each transferable component.",
+    "If the liquid has μ = 500 J/mol and the vapour has μ = 480 J/mol, transferring one small amount to the vapour lowers G. At equilibrium this driving difference vanishes.",
+    "Set the two chemical potentials equal. The coexisting phase also has μ = 360 J/mol."
+  ],
+  "3.4": [
+    "Along a coexistence curve the two molar Gibbs energies remain equal. Their differentials −s dT + v dp are also equal. Subtracting gives Δv dp = Δs dT. The molar latent heat is L = TΔs.",
+    "Divide through to get dp/dT = L/(TΔv). For L = 3000 J/mol, T = 300 K and Δv = 0.02 m³/mol, the slope is 3000/6 = 500 Pa/K.",
+    "First form TΔv = 300 × 0.01 = 3. Divide 6000 by 3 to get 2000 Pa/K."
+  ],
+  "3.5": [
+    "At the liquid–vapour critical point the two phases become indistinguishable. On the critical isotherm the first and second volume derivatives of pressure vanish. In the van der Waals model b is the excluded volume parameter per mole.",
+    "For p = RT/(v − b) − a/v² the two derivative conditions give RT/(v − b)² = 2a/v³ and RT/(v − b)³ = 3a/v⁴. Their ratio gives 1/(v − b) = 3/(2v), hence v = 3b.",
+    "Use the van der Waals result vc = 3b. Multiplying 0.04 by 3 gives 0.12 L/mol."
+  ],
+  "3.7": [
+    "At a first-order transition the Gibbs energies of the two phases agree but a first derivative, such as molar entropy or volume, jumps. At nonzero temperature a jump in entropy gives a latent heat.",
+    "If Δs = 2 J/(mol K) at 350 K, then L = TΔs = 700 J/mol. The positive sign means heat enters the material during the transition.",
+    "Use 400 K × 3 J/(mol K) = 1200 J/mol. The kelvin units cancel."
+  ],
+  "3.10": [
+    "For a perfect crystal with a unique ground state, entropy approaches zero as temperature approaches absolute zero. Integrate heat capacity divided by temperature to find the change in entropy at fixed volume.",
+    "If Cᵥ = aT³ near zero, then Cᵥ/T = aT². Integrating from zero to T gives S(T) − S(0) = aT³/3.",
+    "The constant a/3 cancels in the ratio. Doubling T multiplies the entropy by 2³ = 8."
+  ],
+  "6.1": [
+    "A point in phase space specifies positions and momenta. Momentum describes motion and is mass times velocity for a free nonrelativistic particle. Each independent position coordinate has a matching momentum coordinate.",
+    "In a plane the position is (x,y) and momentum is (pₓ,pᵧ). Together these give four coordinates for one particle.",
+    "Motion along a line needs x and pₓ. The phase space therefore has two dimensions."
+  ],
+  "6.2": [
+    "The density of states g(ε) counts available states per unit energy near ε. For a free particle ε = p²/(2m). In three dimensions the number of momentum states inside a sphere scales as p³.",
+    "Substituting p proportional to √ε gives a cumulative count proportional to ε raised to 3/2. Differentiating with respect to ε gives g proportional to √ε.",
+    "Take the ratio √(9ε)/√ε = 3. The cumulative count and the density have different powers."
+  ],
+  "6.3": [
+    "A microstate specifies the detailed configuration. An occupation number nᵢ counts particles in level i. For independent particles, sum nᵢ to obtain particle number and sum nᵢεᵢ to obtain energy.",
+    "Two particles at energy 3 and one at energy 7 give N = 2 + 1 = 3 and E = 2 × 3 + 1 × 7 = 13.",
+    "The lower level contributes 3 × 1 = 3 and the upper level contributes 2 × 4 = 8. The total is 11."
+  ],
+  "6.4": [
+    "A macrostate groups microstates with the same observed properties. Under equal a priori probabilities, each accessible microstate has the same weight. The probability of an event is its count divided by the total count.",
+    "With ten equally probable states, an event containing four has probability 4/10 = 0.4. The remaining six have combined probability 0.6.",
+    "Two favourable states out of eight give 2/8 = 1/4 = 0.25."
+  ],
+  "6.5": [
+    "Multiplicity is the number of microscopic arrangements consistent with specified occupation numbers. For distinguishable particles, choosing which r of N particles go left gives N!/[r!(N − r)!] possibilities.",
+    "For three labelled particles, the counts for zero, one, two and three on the left are 1, 3, 3 and 1. The middle occupations are the most probable.",
+    "Choose one of four labels for the left side. The other three must go right, giving four arrangements."
+  ],
+  "6.6": [
+    "The Boltzmann constant k converts temperature to an energy scale kT. A level with energy ε contributes a factor exp(−ε/kT) per state. Degeneracy counts how many states share that energy.",
+    "Let the upper level lie kT ln 3 above the lower one. With equal degeneracies, the ratio is exp(−ln 3) = 1/3. The higher level is less populated.",
+    "Divide the gap by kT to get ln 2. The negative exponent gives exp(−ln 2) = 1/2."
+  ],
+  "6.7": [
+    "A complete state includes all quantum labels, including spin. Bosons may share one state. The Pauli exclusion principle restricts a fermion state to occupancy zero or one. Identical particles carry no distinguishing labels.",
+    "Two bosons in two states have occupations (2,0), (1,1) or (0,2). Two identical fermions in the same two available states allow only (1,1).",
+    "Choose two different states out of three. The pairs are 12, 13 and 23, giving three arrangements."
+  ],
+  "6.8": [
+    "Write x = exp[(ε − μ)/(kT)]. The mean occupation per state is 1/(x + 1) for fermions and 1/(x − 1) for bosons. For very large x the extra one has little effect.",
+    "At x = 100 the Fermi value is 1/101 and the Bose value is 1/99. Both are close to the classical estimate 1/100.",
+    "Use the exact plus sign for fermions. The occupation is 1/(4 + 1) = 0.2."
+  ],
+  "7.1": [
+    "A partition function is the total statistical weight. Divide a state’s weight by this sum to get its probability. A level containing g states of the same energy contributes g times one state’s weight.",
+    "For a ground state of weight 1 and three states of weight 0.2, the sum is 1 + 3 × 0.2 = 1.6. The ground-state probability is 1/1.6.",
+    "Count the two excited states separately. The sum is 1 + 0.5 + 0.5 = 2."
+  ],
+  "7.2": [
+    "In the canonical ensemble F = −kT ln Z, where Z refers to the whole system. Pressure is minus the volume slope of F at fixed T and N. Thus p = kT(∂ ln Z/∂V) at fixed T,N.",
+    "For an ideal gas Z contains V raised to the power N. Its logarithm contains N ln V. The volume derivative is N/V, giving p = NkT/V.",
+    "Divide 600 J by 3 m³. Since a joule per cubic metre equals a pascal, the answer is 200 Pa."
+  ],
+  "7.3": [
+    "Speed is the magnitude of velocity. The Maxwell speed density is proportional to v² exp[−mv²/(2kT)]. The factor v² counts the increasing number of velocity directions in a shell of fixed thickness.",
+    "At the positive maximum, the slope of the logarithm is 2/v − mv/(kT) = 0. Solving gives v = √(2kT/m). This is the most probable speed.",
+    "At fixed mass the speed ratio is the square root of the temperature ratio. The result is √4 = 2."
+  ],
+  "7.4": [
+    "Equipartition applies to independent classical terms containing a squared coordinate or momentum. Each contributes kT/2 on average. Count energy terms carefully because one oscillation has both kinetic and potential energy.",
+    "For a free particle the three squared momentum components contribute 3kT/2. A one-dimensional harmonic oscillator has two quadratic terms and contributes kT.",
+    "Five terms each supply half a unit of kT. Their sum is 5/2 = 2.5 in the requested units."
+  ],
+  "7.5": [
+    "A degree of freedom is an independent way for the system to move or store energy. When thermal energy is too small to populate the next level, a mode contributes little to heat capacity. It is described as frozen out.",
+    "A linear diatomic molecule with vibration frozen has three translational and two rotational terms. Their mean energy per mole is 5RT/2. The temperature slope is 5R/2.",
+    "A fully excited vibration adds two terms. The total is 3 + 2 + 2 = 7, so the molar heat capacity is 7R/2 = 3.5R."
+  ],
+  "7.6": [
+    "Counting permutations of identical particles as different states would introduce an artificial mixing entropy. The classical dilute gas partition function includes a factor 1/N! to remove this overcounting.",
+    "For three identical particles there are 3! = 6 ways to exchange labels. They describe the same physical configuration. Dividing the labelled count by six counts it once.",
+    "The two samples have identical composition, temperature and pressure. Removing the partition introduces no distinguishable mixture, so ΔS of mixing is zero."
+  ],
+  "7.7": [
+    "In the Einstein model each atom vibrates about an equilibrium position in three independent directions. A large spacing between quantum levels suppresses thermal excitation at low temperature. At high temperature classical equipartition applies.",
+    "One classical oscillator has two quadratic terms and mean energy kT. Three oscillators per atom give 3kT. For one mole this becomes 3RT.",
+    "Differentiate the high-temperature molar energy 3RT with respect to T. The heat capacity is 3R, so enter 3."
+  ],
+  "8.1": [
+    "A level can contain many distinct quantum states. Its degeneracy g counts these states. A mean occupation is an average and may be fractional even when every measurement gives an integer.",
+    "For g = 3 and mean occupation 0.4, the level contains 1.2 particles on average. At energy 10 per particle the mean energy contribution is 12.",
+    "First compute the population 4 × 0.3 = 1.2. Multiply by the energy 5 to get 6."
+  ],
+  "8.2": [
+    "The thermal wavelength λ measures a particle’s quantum length scale. With number density n = N/V, the parameter nλ³ estimates the number of particles in a cube of side λ. Small values favour classical statistics.",
+    "For a fixed species λ scales as 1/√T. Raising T by a factor of four halves λ and reduces nλ³ by a factor of eight at fixed density.",
+    "At fixed temperature and mass the wavelength is unchanged. Multiplying n by three multiplies nλ³ by three."
+  ],
+  "8.3": [
+    "For a uniform three-dimensional ideal Bose gas, the excited states can hold only a limited population at a given temperature. Below the critical temperature Tc the excess particles accumulate in the ground state.",
+    "Below Tc the condensate fraction is 1 − (T/Tc)^(3/2). For T/Tc = 1/4 the excited fraction is (1/4)^(3/2) = 1/8, leaving 7/8 condensed.",
+    "At the threshold T/Tc = 1. The excited fraction reaches one, so the condensate fraction is 1 − 1 = 0."
+  ],
+  "8.4": [
+    "A photon carries energy and momentum. In isotropic thermal radiation the three spatial directions contribute equally to momentum transfer, giving pressure p = u/3, where u is energy per volume. Photons can be created and absorbed.",
+    "If 18 J of radiation occupies 2 m³, first find u = 18/2 = 9 J/m³. Divide by three to get the radiation pressure 3 Pa.",
+    "The energy density is already given. Use p = 12/3 = 4 Pa."
+  ],
+  "8.5": [
+    "The Fermi energy is the upper edge of the occupied states at zero temperature. Lower energies are occupied as well. The mean requires weighting the energies by the density of available states.",
+    "For a three-dimensional free gas integrate ε√ε and divide by the integral of √ε from zero to the Fermi energy. The coefficients give (2/5)/(2/3) = 3/5, leaving a mean of 3E_F/5.",
+    "Multiply the Fermi energy by 3/5. The result is 10 × 3/5 = 6 eV."
+  ],
+  "8.5a": [
+    "Deep below the Fermi energy most nearby states are occupied, preventing small energy changes. Only a narrow range near the Fermi energy participates in thermal excitation. Its width grows in proportion to kT.",
+    "At low T the excess energy scales as T². Differentiating with respect to T gives an electronic heat capacity proportional to T. Doubling T therefore doubles this contribution.",
+    "Write the electronic contribution as γT with γ fixed. The ratio γ(3T)/(γT) is 3."
+  ],
+  "9.1": [
+    "A phase-space trajectory traces the positions and momenta of all particles through time. Liouville’s theorem says that Hamiltonian evolution preserves phase-space volume. A moving region may change shape while keeping its volume.",
+    "Two particles moving in three dimensions require six position coordinates and six momentum coordinates. One point in the resulting 12-dimensional space specifies the joint state.",
+    "Each particle contributes three positions and three momenta. Four particles give 4 × 6 = 24 dimensions."
+  ],
+  "9.2": [
+    "An ensemble is a collection of possible copies of a system under the same constraints. For the microcanonical ensemble energy, volume and particle number are fixed. Let Ω count accessible microstates in the allowed energy shell.",
+    "If Ω = 20, each state has probability 1/20. A group of five states then has probability 5/20 = 0.25.",
+    "One specified state has probability 1/Ω. Substituting 50 gives 1/50 = 0.02."
+  ],
+  "9.3": [
+    "At fixed volume and particle number, a small energy change satisfies dU = T dS. Invert the slope to get (∂S/∂U) = 1/T. The slope has units of inverse kelvin.",
+    "If entropy increases by 1 J/K for a small energy increase of 250 J, the local slope is about 1/250 per kelvin. The temperature is about 250 K.",
+    "Take the reciprocal of 0.005 K⁻¹. This gives 200 K."
+  ],
+  "9.4": [
+    "A canonical system exchanges energy with a reservoir while keeping its volume and particle number fixed. Different microstates can have different energies. Normalize their Boltzmann weights by the partition function Z.",
+    "For weights 1 and 0.5, Z = 1.5. The probabilities are 1/1.5 and 0.5/1.5, or 2/3 and 1/3. Their sum is one.",
+    "The total weight is 1.25. Divide the higher-energy weight 0.25 by 1.25 to get 0.2."
+  ],
+  "9.5": [
+    "The statistical entropy is S = −k Σ pᵢ ln pᵢ. For canonical probabilities pᵢ = exp(−Eᵢ/kT)/Z, taking the logarithm gives ln pᵢ = −Eᵢ/(kT) − ln Z.",
+    "Substitute into the entropy sum. The probabilities sum to one and the mean energy is U. This gives S/k = ln Z + U/(kT). For two equally probable zero-energy states this reduces to ln 2.",
+    "Both terms enter with plus signs. Add 2 and 3 to get S/k = 5."
+  ],
+  "9.5a": [
+    "A fluctuation is a deviation from the mean. Squaring prevents positive and negative deviations from cancelling. The variance is ⟨E²⟩ − ⟨E⟩² and has units of energy squared.",
+    "Equal probabilities at energies 1 and 7 give a mean of 4. The deviations are −3 and 3. Both squares are 9, so the variance is 9 and the standard deviation is 3.",
+    "The mean is (2 + 6)/2 = 4. Each deviation has magnitude 2, so the mean squared deviation is 4."
+  ],
+  "9.6": [
+    "The number density ρ is N/V. The virial expansion describes how pressure departs from the ideal value at low density. Its first correction involves a temperature-dependent coefficient B₂ describing pair interactions.",
+    "Keeping only the first correction gives p/(ρkT) ≈ 1 + B₂ρ. A value B₂ρ = 0.03 makes the pressure 1.03 times the ideal prediction.",
+    "Add the signed correction to one. The result is 1 − 0.04 = 0.96."
+  ],
+  "9.10": [
+    "In a grand canonical ensemble the system exchanges particles and energy with a reservoir. Temperature T, volume V and chemical potential μ are fixed. Each state has weight exp[(μN − E)/(kT)].",
+    "For particle numbers 0 and 2 with weights 1 and 4, the probabilities are 1/5 and 4/5. Their weighted mean particle number is 0 × 1/5 + 2 × 4/5 = 1.6.",
+    "Normalize the weights by 1 + 3 = 4. Only the occupied state contributes to the mean, giving 1 × 3/4 = 0.75."
+  ],
+  "9.11": [
+    "The grand partition function Ξ is the sum of weights over energies and particle numbers. A normalized state has log probability (μN − E)/(kT) − ln Ξ. Entropy is minus k times the mean of that logarithm.",
+    "Averaging replaces E with U and N with ⟨N⟩. Reversing the signs gives S/k = ln Ξ + U/(kT) − μ⟨N⟩/(kT). At μ = 0 the last term vanishes.",
+    "Subtract the chemical potential term. In dimensionless units the sum is 4 + 5 − 2 = 7."
+  ],
+  "9.11a": [
+    "Relative fluctuation means the standard deviation divided by the mean. For a large system with short-range correlations away from criticality, the variance typically grows with the mean number, so its square root grows more slowly.",
+    "If the mean increases ninefold, the standard deviation grows threefold. The relative fluctuation changes by 3/9 = 1/3.",
+    "For a factor of 25 the standard deviation grows by 5. Dividing by the new mean gives 5/25 = 0.2 of the original ratio."
+  ],
+  "9.12": [
+    "For a single state define x = exp[(μ − ε)/(kT)]. A fermion permits only occupations zero and one, giving a sum 1 + x. A boson permits every nonnegative integer, giving the geometric sum 1/(1 − x) when x is below one.",
+    "The mean occupation equals x times the derivative of the logarithm of the sum with respect to x. For bosons this gives x/(1 − x). At x = 0.5 the mean is 1.",
+    "Use the Bose denominator 1 − 0.8 = 0.2. Dividing 0.8 by 0.2 gives 4 particles on average."
+  ]
+};
+    const answerNotes = {
+  "q1": "For fixed composition, U is a state function of S and V. Its two slopes are T and −p. This gives the relation between nearby equilibrium states. Identifying actual heat with T dS requires additional reversibility conditions.",
+  "q2": "Work delivered is the area under the pressure versus volume curve. The adiabatic gas cools during expansion, so its pressure falls below the isothermal curve. At a common final volume the isothermal path encloses more area.",
+  "q3": "The external pressure is zero and no heat enters. Hence ΔU = 0 and the ideal gas stays at the same final temperature. Evaluate ΔS along a reversible isothermal path to get nR ln(3V/V) = nR ln 3.",
+  "q4": "Reversibility gives Qcold/Qhot = 300/600. The rejected heat is 500 J. Subtract this from the 1000 J input to obtain 500 J of net work.",
+  "q5": "Adiabatic means zero heat transfer. Reversibility means zero entropy production. A closed system has no entropy transport by matter, so together these conditions give ΔS = 0.",
+  "q6": "At fixed T and p with only volume work, a spontaneous change lowers G. The stable state therefore minimizes G subject to the imposed constraints.",
+  "q7": "From the differential, G has temperature slope −S and pressure slope V. Equate their cross derivatives to obtain (∂S/∂p) at fixed T equal to −(∂V/∂T) at fixed p.",
+  "q8": "Use (∂U/∂V) at fixed T = T(∂p/∂T) at fixed V minus p. Here the pressure slope is nR/(V − nb) = p/T. Substitution gives p − p = 0.",
+  "q9": "The steady-flow energy balance reduces to equal inlet and outlet enthalpy per unit mass after the stated transfers and energy changes vanish. Temperature may change in a real gas.",
+  "q10": "Photon number is unconstrained, so μ = 0. The bulk Euler relation becomes Ts = u + p. Using p = u/3 gives Ts = 4u/3 and s = 4u/(3T).",
+  "q11": "For a pure homogeneous phase at fixed T and p, G scales linearly with mole number n. Its derivative with respect to n equals G/n. This molar Gibbs energy is μ.",
+  "q12": "Write U = n u(S/n,V/n). At fixed total S and V, increasing n changes both arguments of u. The product rule gives an additional derivative term. For a pure phase μ = u + pv − Ts.",
+  "q13": "Entropy and volume are first derivatives of G. In the Ehrenfest classification a second-order transition keeps both continuous while second derivatives, such as those entering heat capacity, can jump.",
+  "q14": "A critical isotherm has a horizontal inflection point. Set both the first and second derivatives of p with respect to molar volume to zero at fixed temperature, then solve with the equation of state.",
+  "q15": "The entropy of an ordinary condensed phase approaches a temperature-independent limit with vanishing differences between pressures. In the usual regular low-temperature limit the heat capacity and thermal expansion coefficient both tend to zero.",
+  "q16": "The volume in phase space is the real-space volume V times a momentum sphere of volume 4πp³/3. Divide by h³ per state. The spinless particle has no extra spin factor.",
+  "q17": "A dilute gas at high temperature has very small mean occupation per state. The exponential in the denominator dominates the Bose or Fermi correction of one. Both distributions then reduce to the Boltzmann form.",
+  "q18": "There are three ways to occupy two different states. Bosons also allow both particles in one state, adding three more possibilities. Fermions exclude those cases. The counts are six and three.",
+  "q19": "Independent choices multiply, so Ωtotal = Ω₁Ω₂. Taking a logarithm gives ln Ω₁ + ln Ω₂. Multiplying by k now gives the sum of the two entropies.",
+  "q20": "Compare α + βε with (ε − μ)/(kT). Matching the energy coefficient gives β = 1/(kT). Matching the constant gives α = −μ/(kT).",
+  "q21": "Exchanging labels of identical particles leaves the physical state unchanged. Dividing the dilute classical count by N! removes this overcounting. Taking the logarithm subtracts k ln N! and restores extensive entropy in the thermodynamic limit.",
+  "q22": "Four quadratic terms each contribute kT/2 per oscillator. One mole has energy 2RT. Differentiating with respect to temperature at fixed volume gives 2R.",
+  "q23": "In three dimensions the low-frequency acoustic density of states grows as frequency squared. Thermal excitation up to frequencies proportional to T gives an energy proportional to T⁴. Its temperature derivative scales as T³.",
+  "q24": "At half the critical temperature the excited fraction is (1/2)^(3/2), approximately 0.354. Subtract this from one to obtain a condensate fraction of 0.646, about 65%.",
+  "q25": "Most electrons lie far below the Fermi energy and nearby final states are already occupied. Only electrons within an energy range of order kT around the Fermi energy can readily take up thermal energy.",
+  "q26": "The grand partition function sums over both energy and particle number. Taking −kT ln Ξ gives the grand potential J. For a homogeneous bulk phase J equals −pV.",
+  "q27": "With β = 1/(kT), the canonical variance is −dU/dβ. The chain rule gives −(dU/dT)(dT/dβ) = kT²Cᵥ at fixed volume and particle number.",
+  "q28": "Near the critical point a tiny pressure change can produce a large density response. The isothermal compressibility grows without bound in the thermodynamic limit. Large correlated density fluctuations scatter visible light.",
+  "q29": "Independent oscillator energies add, so their Boltzmann factors multiply. Each oscillator occupies a specified site. The product of N identical single-site sums gives Z₁ raised to N, with no permutation divisor.",
+  "q30": "In the exponent −αN − βE the two independent derivatives of ln Ξ yield −⟨N⟩ and −U. Substitute these into S/k = ln Ξ + α⟨N⟩ + βU to obtain both derivative terms with minus signs.",
+  "q31": "At fixed T the negative volume derivative gives p = aT⁴/3. At fixed V the negative temperature derivative gives S = 4aT³V/3. Then U = F + TS = aT⁴V.",
+  "q32": "For an isotropic gas pressure is one third of the momentum times speed summed per volume. With ε = cp the speed is c, so each product equals the particle energy. Therefore p = u/3.",
+  "q33": "Sum the two Boltzmann weights exp(βμ₀B) and exp(−βμ₀B) to obtain 2 cosh(βμ₀B). A nonzero field selects a unique ground state for each spin. As T approaches zero, S approaches k ln 1 = 0.",
+  "q34": "The volume slope of ln Z is N/V. Multiply by kT to get p = NkT/V. Its temperature slope is 3N/(2T). Multiplying by kT² gives U = 3NkT/2.",
+  "q35": "Halving V doubles number density. The Fermi energy scales as density to the power 2/3. The pressure contains one more power of density, so the factors are 2^(2/3) and 2^(5/3), respectively.",
+  "q36": "Exclusion shifts fermions toward higher momentum states, raising their pressure. Bose statistics favours shared low-energy states, lowering the pressure. Compare the two gases at the same density and temperature."
+};
+    const formulaNotes = {
+  "0.3": "dy/dx = slope of the tangent",
+  "0.4": "z = xy  ⇒  (∂z/∂x)ᵧ = y",
+  "1.1": "Extensive quantities add. Temperature is intensive.",
+  "1.4": "δW_on = −p_ext dV",
+  "1.8": "Reversible ideal gas, fixed γ = Cₚ/Cᵥ: pVᵞ = constant",
+  "1.9": "η = (Qₕ − Qc)/Qₕ",
+  "1.10": "A reversible process can restore both system and surroundings.",
+  "1.11": "ηmax = 1 − Tc/Tₕ",
+  "1.13": "dS = δQrev / T",
+  "1.14": "ΔStotal = ΔSsystem + ΔSsurroundings ≥ 0",
+  "2.1a": "df = A dx + B dy  ⇒  (∂A/∂y)ₓ = (∂B/∂x)ᵧ",
+  "2.4": "(∂U/∂V)ₜ = a/V²  ⇒  U = −a/V + f(T)",
+  "3.1": "Isolated system at stable equilibrium → maximum S",
+  "3.3": "Coexistence requires T₁ = T₂, p₁ = p₂, μ₁ = μ₂",
+  "3.7": "L = TΔs",
+  "3.10": "Perfect crystal with a unique ground state: S → 0 as T → 0",
+  "6.1": "Phase-space dimension = 2r for r independent coordinates",
+  "6.2": "States in a narrow interval ≈ D(ε) Δε",
+  "6.5": "Multiplicity = N! × ∏ᵢ [gᵢ^(aᵢ) / aᵢ!]",
+  "6.6": "aᵢ ∝ gᵢ exp(−βεᵢ)",
+  "6.7": "Bose count C(g+a−1,a) · Fermi count C(g,a)",
+  "6.8": "Bose f = 1/(eˣ−1) · Fermi f = 1/(eˣ+1)",
+  "7.3": "Speed density ∝ v² exp[−mv²/(2kT)]",
+  "7.4": "Mean energy per particle = active quadratic terms × kT/2",
+  "7.5": "Molar heat capacity at fixed V = active quadratic terms × R/2",
+  "7.6": "Dilute gas of identical particles · Z(N) = Z₁ᴺ/N!",
+  "8.1": "⟨N⟩ = Σᵢ gᵢfᵢ, U = Σᵢ εᵢgᵢfᵢ",
+  "8.2": "λ = h/√(2πmkT), degeneracy parameter = ρλ³/g",
+  "8.3": "For T ≤ Tc, N₀/N = 1 − (T/Tc)^(3/2)",
+  "8.4": "Mean occupation = 1/[exp(hν/kT)−1]",
+  "8.5a": "Low T · Cₑ ∝ T",
+  "9.1": "Phase-space dimension in three dimensions = 6N",
+  "9.2": "Each accessible state has Pᵢ = 1/Ω",
+  "9.11a": "Var(N) = ∂²ln Ξ/∂α² = kT(∂⟨N⟩/∂μ)ₜ,ᵥ",
+  "9.12": "Fermi mean = x/(1+x) · Bose mean = x/(1−x)"
+};
+
     // Helper for clean stacked fractions in formulas
     const fr = (n, d) => `<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
     const pd = (n, d, c) => `(${fr('∂' + n, '∂' + d)})<sub>${c}</sub>`;
@@ -2300,7 +2751,7 @@
       {"id": "9.11a", "ch": "9", "name": "粒子数涨落与系综等价", "def": "在巨正则系综中，实际粒子数可以偏离平均值。能量涨落用 β 求导，粒子数涨落可改用 α=−βμ 求导，固定另一个独立变量和体积。", "formula": "粒子数方差 = ∂²ln Ξ/∂α² = kT(∂⟨N⟩/∂μ)ₜ,ᵥ", "method": "先用 −∂ln Ξ/∂α 求平均粒子数，再取一次负偏导。由 ∂μ/∂α=−kT 得右边形式。对普通短程系统，远离临界点时相对涨落往往很小，三种系综给出的宏观平均趋于一致。", "example": "若相对涨落按 1/√N 缩放，粒子数变成原来的 100 倍，相对涨落只剩 1/10。系综等价不意味着受约束量的方差相同。", "zh": "若粒子数变成 25 倍，相对涨落按上述规律变为原来的几倍？", "answer": "0.2", "why": "1/√25=1/5。正则系综中粒子数本来就是固定的。", "en": "Particle-number fluctuations", "note": "Away from criticality, relative fluctuations typically scale as the inverse square root of the mean number of particles.", "question": "The particle number increases by a factor of 25. What fraction of the original relative fluctuation remains?"},
       {"id": "9.12", "ch": "9", "name": "从单态权重推回两种分布", "def": "只看一个能量为 ε 的单粒子态。每多放一颗粒子，权重乘一次 x=exp[−β(ε−μ)]。费米子只能放零或一颗；玻色子可放任意非负整数颗。", "formula": "费米平均占据=x/(1+x)，玻色平均占据=x/(1−x)", "method": "费米总权重 1+x，单占概率就是均值。玻色总权重为等比级数 1+x+x²+…=1/(1−x)，需要 x 小于 1。将总权重对 x 求导乘 x 再除以总权重，就得到平均占据。", "example": "x=1/2 时，费米平均占据为 1/3，玻色为 1。两式分子分母同除以 x，就得到第六章的指数形式。", "zh": "若 x=0.8，玻色平均占据是多少？", "answer": "4", "why": "0.8/(1−0.8)=4。玻色子可以共用同一个单粒子态。", "en": "Single-state partition sums", "note": "Sum over the allowed occupation numbers of one quantum state. The Bose sum is a geometric series.", "question": "If the weight ratio x is 0.8, find the mean occupation of a single Bose state."}];
     const exam=[["When does dU=T dS−p dV hold for a simple compressible system of fixed composition?", "Only for reversible paths", "Only for ideal gases", "Between neighboring equilibrium states, irrespective of the actual path", "Only at fixed volume under adiabatic conditions"],
-      ["One mole of ideal gas expands reversibly from the same initial state to the same larger volume by two paths. Which path delivers more work?", "Isothermal", "Adiabatic", "Equal work", "It depends on whether the molecules are monatomic or diatomic"],
+      ["One mole of ideal gas expands reversibly from the same initial state to the same larger volume along two paths, one isothermal and one adiabatic. Which path delivers more work?", "Isothermal", "Adiabatic", "Equal work", "It depends on whether the molecules are monatomic or diatomic"],
       ["An ideal gas expands freely into vacuum from V to 3V in a rigid insulated vessel. Find ΔS.", "Zero because Q=0", "nR ln 3", "−nR ln 3", "Cᵥ ln 3"],
       ["A reversible engine takes 1000 J per cycle from a 600 K source and rejects heat to a 300 K sink. Find the heat rejected and net work in J, in that order.", "250, 750", "600, 400", "300, 700", "500, 500"],
       ["Which statement about the second law is correct?", "Entropy never decreases in any system.", "A reversible adiabatic process in a closed system is isentropic.", "The T in the Clausius inequality always denotes the instantaneous bulk temperature of the system.", "A refrigerator violates the second law."],
@@ -2340,9 +2791,9 @@
     try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
     let lesson=lessons.find(u=>u.id===saved.page)||lessons[0];
     const passed=new Set(saved.done||[]);
-    let english=!!saved.english;
+    let english=saved.englishFirst ? !!saved.english : true;
     function saveLesson(){
-      try{localStorage.setItem(storeKey,JSON.stringify({page:lesson.id,done:[...passed],english}));}catch{}
+      try{localStorage.setItem(storeKey,JSON.stringify({page:lesson.id,done:[...passed],englishFirst:true,english}));}catch{}
     }
     const wordList=`Δ d δ ∂|Change and differential|Δ 是末值减初值，d 表示微分，δQ 是沿过程传递的微小热量，∂ 表示只对指定变量求导。
 T p V|Temperature, pressure, volume|温度用 K，压强用 Pa，体积用 m³。统计物理里 p 也可以表示动量，需看上下文。
@@ -2369,41 +2820,76 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     }
     byId('look').oninput=findTerms;
     // Each plot computes both the curve and the numerical reading from the same function.
+    const plotNotes = [
+  "The initial temperature is 300 K. Move the final temperature below it and watch the sign change.",
+  "The orange line is tangent to y = x². Its slope at the selected point is 2x.",
+  "The shaded area under 2x from zero to x equals x².",
+  "The natural logarithm crosses zero at x = 1.",
+  "There are 20 equally likely outcomes. Select how many satisfy the condition.",
+  "Choose how many of four labelled particles occupy the left state. The peak is at two.",
+  "Add 273.15 to the Celsius reading to obtain kelvin.",
+  "Keep pV at 240 kPa L. Doubling volume halves pressure.",
+  "Start at 1 L against 100 kPa. The shaded area gives the work done by the gas.",
+  "The system absorbs 100 J. Move the slider to change work done on the system.",
+  "The heat capacity at fixed volume is 25 J/K. The slope gives the heat capacity.",
+  "Both paths begin at 200 kPa and 1 L. The solid adiabat falls faster than the dashed isotherm.",
+  "Keep the cold reservoir at 300 K and change the hot reservoir temperature.",
+  "Heat enters a reservoir at 300 K when Q is positive.",
+  "For isothermal expansion, divide the final volume by the initial volume before taking the logarithm.",
+  "With H = 600 J, increasing TS lowers G by the same amount.",
+  "Hold temperature, volume and compressibility fixed. Change the expansion coefficient relative to its reference value.",
+  "This real-gas example assumes a constant throttling coefficient of 2 K/MPa.",
+  "Doubling absolute temperature multiplies radiation energy per volume by sixteen.",
+  "Moving away from zero lowers the entropy of this isolated system.",
+  "The slope gives the chemical potential of 400 J/mol.",
+  "Compare the low-temperature Debye prediction with the Einstein model. The curve shows the Debye cubic law.",
+  "The density grows as the square root of energy in three dimensions.",
+  "For equal degeneracies the ratio falls exponentially as the gap increases.",
+  "This curve shows fermions. The occupation is one half at ε = μ.",
+  "The peak occurs where the speed equals the most probable speed.",
+  "Count each active quadratic energy term once. Each contributes half a unit of kT.",
+  "At fixed density the degeneracy parameter falls as T^(−3/2).",
+  "The ground-state fraction vanishes at and above the critical temperature.",
+  "Increasing the mean particle number reduces relative fluctuations as 1/√N.",
+  "The empty state has weight one. Change the weight of the occupied state."
+];
+    let plotIndex=0;
     const curves={};
     function plot(ids,title,xName,yName,min,max,x0,fn,caption,shade=false) {
-      for(const id of ids.split(' ')) curves[id]={title,xName,yName,min,max,x0,fn,caption,shade};
+      const noteEn=plotNotes[plotIndex++];
+      for(const id of ids.split(' ')) curves[id]={noteEn,title,xName,yName,min,max,x0,fn,caption,shade};
     }
     plot('0.1','温度变化 · Temperature change','T₂ / K','ΔT / K',260,340,280,x=>x-300,'初温固定为 300 K。点在零线下方时，温度降低。');
     plot('0.3 0.4 0.5','切线斜率 · Tangent slope','x','y',0,5,2,x=>x*x,'取 y=x²，橙线是切线。横坐标越大，切线越陡。');
     plot('0.6','从零开始累加 · Area under the curve','x','2x',0,5,3,x=>2*x,'阴影面积等于从 0 到当前 x 的积分。',true);
     plot('0.7','自然对数 · Natural logarithm','x','ln x',0.1,5,2,Math.log,'当 x 经过 1 时，ln x 从负值变成正值。');
-    plot('0.8 6.4 9.2','等可能的状态 · Equal weights','符合条件的状态数','概率',0,20,5,x=>x/20,'总共 20 个等可能状态。符合条件的个数除以 20，就是概率。');
-    plot('0.9 6.5','分布的权重 · Multiplicity','左态粒子数','排法数',0,4,2,x=>[1,4,6,4,1][Math.round(x)],'四个可区分粒子，每个占左态或右态。横轴只取整数。');
+    plot('0.8 6.4 9.2','等可能的状态 · Equal weights','Favourable states','Probability',0,20,5,x=>x/20,'总共 20 个等可能状态。符合条件的个数除以 20，就是概率。');
+    plot('0.9 6.5','分布的权重 · Multiplicity','Particles on left','Arrangements',0,4,2,x=>[1,4,6,4,1][Math.round(x)],'四个可区分粒子，每个占左态或右态。横轴只取整数。');
     plot('1.2','温标换算 · Temperature scales','t / °C','T / K',-100,100,0,x=>x+273.15,'同一段温差用两种温标表示，数值相等。');
     plot('1.3 1.3a 7.2','等温线 · Isotherm','V / L','p / kPa',1,8,3,x=>240/x,'固定物质的量和温度，pV=240 J。向右移，体积增大，压强下降。');
-    plot('1.4','恒外压下的膨胀 · Expansion','V / L','p外 / kPa',1,6,3,x=>100,'从 1 L 开始膨胀。面积是系统对外做功，外界对系统做功为负。',true);
+    plot('1.4','恒外压下的膨胀 · Expansion','V / L','External p / kPa',1,6,3,x=>100,'从 1 L 开始膨胀。面积是系统对外做功，外界对系统做功为负。',true);
     plot('1.5','第一定律 · First law','W / J','ΔU / J',-200,200,-50,x=>100+x,'吸热 100 J。横坐标是外界对系统做功，负值表示系统对外做功。');
     plot('1.6 1.7','恒定热容 · Constant heat capacity','ΔT / K','ΔU / J',0,10,4,x=>25*x,'取定容热容 25 J/K。直线的斜率就是热容。');
     plot('1.8','可逆绝热线 · Adiabat','V / L','p / kPa',1,5,2,x=>200/x**1.4,'初态 1 L、200 kPa，热容比 1.4。细虚线为通过初态的等温线。');
-    plot('1.9 1.11','卡诺效率上限 · Carnot limit','T热 / K','η',300,1200,600,x=>1-300/x,'冷端固定为 300 K。热端温度越高，理论上限越接近 1。');
+    plot('1.9 1.11','卡诺效率上限 · Carnot limit','Hot T / K','η',300,1200,600,x=>1-300/x,'冷端固定为 300 K。热端温度越高，理论上限越接近 1。');
     plot('1.13 1.14','热源熵变 · Reservoir entropy','Q / J','ΔS / (J/K)',-900,900,600,x=>x/300,'热源温度保持 300 K。吸热和放热的熵变符号相反。');
     plot('1.15','定温理想气体 · Entropy change','V₂/V₁','ΔS/(nR)',0.25,4,2,Math.log,'体积增为两倍与压缩到一半的熵变大小相等、方向相反。');
     plot('2.0 2.1','定温定压下比较 · Gibbs energy','TS / J','G / J',0,800,300,x=>600-x,'比较焓同为 600 J 的候选状态。由 G=H−TS 逐点计算。');
-    plot('2.2a','热容差 · Heat capacity difference','α / α₀','相对热容差',0,3,2,x=>x*x,'保持其余系数相同，纵轴是热容差除以参考热容差。');
+    plot('2.2a','热容差 · Heat capacity difference','α / α₀','Ratio of differences',0,3,2,x=>x*x,'保持其余系数相同，纵轴是热容差除以参考热容差。');
     plot('2.3','节流近似 · Throttling','Δp / MPa','ΔT / K',-3,0,-1,x=>2*x,'在小范围内取焦耳–汤姆孙系数为 2 K/MPa。');
     plot('2.5 8.4','辐射能量密度 · Radiation','T/T₀','u/u₀',0,2,1.5,x=>x**4,'下标 0 表示参考值。温度比的四次方给出能量密度比。');
-    plot('3.1','孤立系稳定性 · Stability','偏离量 x','S',-2,2,0,x=>10-2*x*x,'熵在 x=0 处最大。向两侧偏离，熵都会减小。');
+    plot('3.1','孤立系稳定性 · Stability','Deviation x','S',-2,2,0,x=>10-2*x*x,'熵在 x=0 处最大。向两侧偏离，熵都会减小。');
     plot('3.2 3.3','定温定压 · Chemical potential','n / mol','G / J',0,6,3,x=>400*x,'均匀单元系，直线斜率为每摩尔 400 J。');
     plot('3.10 7.7','低温德拜极限 · Debye law','T/T₀','Cᵥ/C₀',0,2,1,x=>x**3,'低温下德拜模型的热容与 T³ 成正比。爱因斯坦单频模型则按指数衰减。');
     plot('6.2 8.5','三维自由粒子 · Density of states','ε/ε₀','D/D₀',0,9,4,Math.sqrt,'能量按参考值归一化，态密度按平方根增大。');
-    plot('6.6 7.1 9.4','能级权重比 · Boltzmann factor','Δε/(kT)','高低权重比',0,5,1,x=>Math.exp(-x),'两能级简并度相同。能隙增大或温度降低时，较高能级的相对权重减小。');
+    plot('6.6 7.1 9.4','能级权重比 · Boltzmann factor','Δε/(kT)','Weight ratio',0,5,1,x=>Math.exp(-x),'两能级简并度相同。能隙增大或温度降低时，较高能级的相对权重减小。');
     plot('6.8 8.1 9.12','单态占据 · Fermi occupation','(ε−μ)/(kT)','f',-6,6,0,x=>1/(Math.exp(x)+1),'费米分布在 ε=μ 时恰为 1/2。横坐标为能量差与 kT 的比值。');
-    plot('7.3','速率密度 · Maxwell distribution','v/v最','相对峰高',0,3,1,x=>x*x*Math.exp(1-x*x),'曲线除以最高点的值。峰值出现在最概然速率处。');
-    plot('7.4 7.5','能量均分 · Equipartition','平方项数','平均能量/kT',1,8,5,x=>x/2,'经典极限下每多一个独立平方项，就增加半份 kT。');
-    plot('8.2','量子简并 · Degeneracy','T/T₀','简并参数比',0.5,4,2,x=>x**(-1.5),'固定数密度，热波长的三次方随温度比的 −3/2 次方变化。');
-    plot('8.3','基态比例 · Condensate fraction','T/T临','N₀/N',0,1.5,0.5,x=>Math.max(0,1-x**1.5),'三维均匀理想气体在热力学极限下，达到临界温度后宏观凝聚消失。');
-    plot('9.5a 9.11a','相对涨落 · Relative fluctuations','N/N₀','相对涨落之比',1,100,25,x=>1/Math.sqrt(x),'假定涨落按粒子数平方根的倒数缩小。');
-    plot('9.10','单占概率 · Single occupancy','单占权重','平均粒子数',0,9,3,x=>x/(1+x),'只允许空态和单占态，空态权重固定为 1。');
+    plot('7.3','速率密度 · Maxwell distribution','v/v_peak','Relative density',0,3,1,x=>x*x*Math.exp(1-x*x),'曲线除以最高点的值。峰值出现在最概然速率处。');
+    plot('7.4 7.5','能量均分 · Equipartition','Quadratic terms','Mean energy/kT',1,8,5,x=>x/2,'经典极限下每多一个独立平方项，就增加半份 kT。');
+    plot('8.2','量子简并 · Degeneracy','T/T₀','Degeneracy ratio',0.5,4,2,x=>x**(-1.5),'固定数密度，热波长的三次方随温度比的 −3/2 次方变化。');
+    plot('8.3','基态比例 · Condensate fraction','T/Tc','N₀/N',0,1.5,0.5,x=>Math.max(0,1-x**1.5),'三维均匀理想气体在热力学极限下，达到临界温度后宏观凝聚消失。');
+    plot('9.5a 9.11a','相对涨落 · Relative fluctuations','N/N₀','Fluctuation ratio',1,100,25,x=>1/Math.sqrt(x),'假定涨落按粒子数平方根的倒数缩小。');
+    plot('9.10','单占概率 · Single occupancy','Occupied weight','Mean count',0,9,3,x=>x/(1+x),'只允许空态和单占态，空态权重固定为 1。');
     function drawGraph(c,x){
       const {fn,min,max,xName,yName,shade}=c;
       const fmt=v=>Number(v.toFixed(4));
@@ -2423,7 +2909,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         ${slope?`<path d="${path(v=>point+2*x*(v-x))}" stroke="var(--warm)" clip-path="url(#plotClip)"/>`:''}
         <path d="M${X(x)} 158V${Y(point)}H52" stroke="var(--warm)" stroke-dasharray="3 4" stroke-width="1.3"/></g>
         <circle fill="var(--warm)" stroke="var(--surface)" stroke-width="2" cx="${X(x)}" cy="${Y(point)}" r="5.5"/></svg>`;
-      byId('values').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　斜率 = '+fmt(2*x):shade?lesson.id==='1.4'?'　W = '+fmt(-100*(x-1))+' J':'　面积 = '+fmt(x*x):'');
+      byId('values').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　Slope = '+fmt(2*x):shade?lesson.id==='1.4'?'　W = '+fmt(-100*(x-1))+' J':'　Area = '+fmt(x*x):'');
     }
     function rail(){
       byId('basicScore').textContent=passed.size+' / '+lessons.length;
@@ -2433,7 +2919,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         const units=lessons.filter(u=>u.ch===ch);
         const first=units.find(u=>!passed.has(u.id))||units[0];
         return `<button class="chapter ${here?'on':''}" data-go="${first.id}"><small>${ch.padStart(2,'0')}</small>${name}<i>${readModules.has('ch'+ch)?'✓':here?'−':'+'}</i></button>`+
-        (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}">${u.id} ${u.name}</button>`).join(''):'');
+        (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}">${u.id} ${u.en}</button>`).join(''):'');
       }).join('');
     }
     function renderTutorial(){
@@ -2441,31 +2927,36 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       const u=lesson,idx=lessons.indexOf(u),prev=lessons[idx-1],next=lessons[idx+1];
       const m=TUTORIAL_MODULES.find(v=>v.id===activeTutorialId);
       const c=curves[u.id];
+      const [intro,example,solution]=englishLessons[u.id];
       rail();
       byId('backToQuizBtn').classList.toggle('hidden',!returnState);
       byId('tutorialContent').innerHTML=`
         <article class="lesson">
-          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${sections[u.ch]} <span id="doneTag">${passed.has(u.id)?'✓ 已通过':''}</span></div>
+          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${sections[u.ch]} <span id="doneTag">${passed.has(u.id)?'✓ Passed':''}</span></div>
             <select id="basicJump" aria-label="课程目录"><option value="">目录 ${idx+1}/${lessons.length}</option>
-            ${Object.entries(sections).map(([ch,name])=>`<optgroup label="${ch} · ${name}">${lessons.filter(v=>v.ch===ch).map(v=>`<option value="${v.id}">${passed.has(v.id)?'✓ ':''}${v.id} ${v.name}</option>`).join('')}</optgroup>`).join('')}</select>
+            ${Object.entries(sections).map(([ch,name])=>`<optgroup label="${ch} · ${name}">${lessons.filter(v=>v.ch===ch).map(v=>`<option value="${v.id}">${passed.has(v.id)?'✓ ':''}${v.id} ${v.en}</option>`).join('')}</optgroup>`).join('')}</select>
           </div>
-          <h1>${u.name}</h1><strong class="enName" lang="en">${u.en}</strong>
-          <p class="lead">${u.def}</p>
-          <div class="equation">${u.formula}</div><p>${u.method}</p>
-          <p class="translation" lang="en">${u.note}</p>
-          ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${c.title}</strong><button id="resetPlot" class="textLink">复位</button></div><div id="diagram"></div>
+          <h1 lang="en">${u.en}</h1>
+          <p class="lead" lang="en">${intro}</p>
+          <div class="equation" lang="en">${formulaNotes[u.id]||u.formula}</div>
+          <p class="principle" lang="en">${u.note}</p>
+          <details class="support" ${english?'':'open'}><summary>中文讲解 · ${u.name}</summary>
+            <p>${u.def}</p><p>${u.formula}</p><p>${u.method}</p>
+          </details>
+          ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${c.title.split(" · ").pop()}</strong><button id="resetPlot" class="textLink">Reset</button></div><div id="diagram"></div>
             <input type="range" aria-label="${c.xName}" min="${c.min}" max="${c.max}" value="${c.x0}" step="${['0.9','6.5','7.4','7.5','0.8','9.2','6.4','9.5a','9.11a'].includes(u.id)?1:(c.max-c.min>=30?1:0.01)}"/>
-            <div id="values" aria-live="polite"></div></div><output>${c.caption}</output></div>`:''}
-          <div class="worked"><b>例题推导 · Worked example</b><p>${u.example}</p></div>
-          <form class="check"><h2>独立作答 · Check yourself</h2>
+            <div id="values" aria-live="polite"></div></div><output>${c.noteEn}<span class="bilingual"><br>${c.caption}</span></output></div>`:''}
+          <div class="worked"><b>Worked example</b><p lang="en">${example}</p></div>
+          <details class="support" ${english?'':'open'}><summary>中文例题</summary><p>${u.example}</p></details>
+          <form class="check"><h2>Check yourself</h2>
             <label for="response" lang="en">${u.question}</label>
-            <details ${english?'':'open'}><summary>中文题意</summary>${u.zh}</details>
-            <div class="row"><input id="response" required placeholder="数值或分数 · Number" autocomplete="off" maxlength="36"><button type="submit">核对答案</button></div>
+            <details class="support" ${english?'':'open'}><summary>中文题意</summary>${u.zh}</details>
+            <div class="row"><input id="response" required placeholder="Number or fraction" autocomplete="off" maxlength="36"><button type="submit">Check</button></div>
             <output aria-live="polite"></output>
-            <details><summary>答案与推导</summary><p>${u.answer}　${u.why}</p></details>
+            <details class="solution"><summary>Show solution</summary><p lang="en"><b>${u.answer}</b> · ${solution}</p><details class="support" ${english?'':'open'}><summary>中文解析</summary><p>${u.why}</p></details></details>
           </form>
-          <div id="courseActions">${prev?`<button data-go="${prev.id}">← 上一节</button>`:'<span></span>'}
-          ${next?`<button data-go="${next.id}">下一节 · ${next.id} →</button>`:'<button data-filter-jump="comp">综合题 →</button>'}</div>
+          <div id="courseActions">${prev?`<button data-go="${prev.id}">← Previous</button>`:'<span></span>'}
+          ${next?`<button data-go="${next.id}">Next · ${next.id} →</button>`:'<button data-filter-jump="comp">综合题 →</button>'}</div>
         </article>
         ${m?`<details class="extra" ${highlightSecIdx!==null?'open':''}><summary>本章进阶 · 图解与公式推导</summary>
           ${m.sections.map((s,j)=>`<div id="tut-sec-${j}">${renderSectionBlock(s,highlightSecIdx===j)}</div>`).join('')}</details>
@@ -2484,10 +2975,10 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         const [a,b='1']=raw.split('/');
         const result=Number(a)/Number(b);
         const ok=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:\/[+-]?\d*\.?\d+)?$/.test(raw)&&Math.abs(result-Number(u.answer))<1e-7;
-        form.querySelector('output').textContent=ok?'✓ Correct · '+u.why:'Try again · 检查正负号与单位，输入数字或分数。可展开下方推导。';
+        form.querySelector('output').textContent=ok?'✓ Correct. '+solution:'Try again. Check the sign and units. Enter a number or fraction, or open the solution below.';
         if(!ok)return;
-        passed.add(u.id);saveLesson();rail();byId('doneTag').textContent='✓ 已通过';
-        byId('basicJump').options[idx+1].textContent='✓ '+u.id+' '+u.name;
+        passed.add(u.id);saveLesson();rail();byId('doneTag').textContent='✓ Passed';
+        byId('basicJump').options[idx+1].textContent='✓ '+u.id+' '+u.en;
       };
       if(highlightSecIdx!==null)byId('tut-sec-'+highlightSecIdx)?.scrollIntoView();
       updateTabSubtitles();
@@ -2498,7 +2989,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       window.scrollTo({top:0,behavior:'instant'});
     }
     function language(){
-      byId('lang').textContent=english?'英文题面':'中英对照';
+      byId('lang').textContent=english?'中文辅助':'English';
       byId('lang').setAttribute('aria-pressed',String(english));
       document.body.classList.toggle('enTest',english);
     }
@@ -2509,7 +3000,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       if(b.id==='lang'){
         english=!english;language();saveLesson();
         if(currentMode==='quiz'&&deck.length)renderQuestion();
-        const zh=document.querySelector('.check details');if(zh)zh.open=!english;
+        document.querySelectorAll('.lesson .support').forEach(n=>n.open=!english);
       }
     });
 
@@ -2660,16 +3151,16 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         fb.classList.remove('hidden', 'ok', 'bad');
         fb.classList.add(ok ? 'ok' : 'bad');
         document.getElementById('feedbackTitle').innerHTML = ok
-          ? '<span style="color:var(--success)">✓ 回答正确</span>'
-          : '<span style="color:var(--error)">✗ 回答有误，看一眼解析</span>';
-        document.getElementById('feedbackExplain').innerHTML = q.explain;
-        document.getElementById('feedbackTrick').innerHTML = '💡 ' + q.trick;
+          ? '<span style="color:var(--success)">✓ Correct</span>'
+          : '<span style="color:var(--error)">✗ Review the solution</span>';
+        document.getElementById('feedbackExplain').textContent = answerNotes[q.id];
+        document.getElementById('feedbackTrick').innerHTML = english ? '' : q.explain+'<br>'+q.trick;
       } else {
         fb.classList.add('hidden');
       }
 
       document.getElementById('prevBtn').disabled = currentIndex === 0;
-      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? '查看本轮成绩 →' : '下一题 →';
+      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? 'Results →' : 'Next →';
       updateStats();
     }
 

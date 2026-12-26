@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>热力学与统计物理 · 极简互动复习</title>
+  <title>热统讲义 · Thermodynamics & Statistical Physics</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='serif' font-weight='bold' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="热力学与统计物理（热统）极简图文互动复习网站：对齐 Ch.1–3 & 6–9 讲义与白板推导，含 7 章白话+理论精讲、8 张自适应 SVG 图解、36 道高频题与考前公式速查。" />
+  <meta name="description" content="热统中英双语讲义，含数学预备、分节自测、交互曲线和英文训练。" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -767,54 +767,133 @@
       .sec-block { padding: 13px; }
     }
   </style>
+  <style>
+
+    :root {--background:var(--bg);--card:var(--surface);--foreground:var(--text);--muted-foreground:var(--muted);--primary-foreground:var(--primary-fg);--primary:#933e18;--pop:var(--warm);--mint:var(--primary-soft);--primary-soft:#bd663817;--primary-hover:#a4532e}
+    [data-theme="dark"] {color-scheme:dark;--primary:#f5b481;--bg:#10151c;--surface:#171f29;--surface-alt:#202a36;--text:#e2e7eb;--text-secondary:#c4d0da;--muted:#a4b4c6;--border:#303c49;--border-strong:#506072;--primary-soft:#f8bc8517;--primary-hover:#ffd4af;--warm:#ffbb83;--primary-border:#956a50}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--foreground);background:var(--background)}
+    button,summary,select{cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9860;outline-offset:2px}
+    button{font:inherit;color:inherit}button:disabled{cursor:default}
+    .hidden,[hidden]{display:none!important}
+    .frame{width:min(1176px,94%);margin:auto}
+    #mast{background:var(--surface);border-bottom:1px solid var(--border)}
+    #mast .frame,.tools,.row,.brand,#mast nav,.tools button,#courseActions,.feed,.switches,.bits,.titles,#categories{display:flex;align-items:center;gap:12px}
+    .row,#mast .frame,#courseActions{justify-content:space-between}
+    #mast .frame{min-height:76px}#mast nav{gap:28px}
+    .brand{font-size:21px;font-weight:800;letter-spacing:1px;gap:10px}
+    #mast nav button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:24px 3px 21px;color:var(--muted-foreground);font-size:15px;font-weight:600}
+    #mast nav .active{color:var(--primary);border-color:var(--primary)}
+    .tools button,#backToQuizBtn,#courseActions button,.mild,.switches button,#categories button{font-size:14px;line-height:1.4;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);gap:6px;color:var(--primary);font-weight:600}
+    .tools button:last-child,#courseActions button:last-child,.check button{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+    #workspace{padding:28px 0 64px}
+    #tutorialView{display:grid;grid-template-columns:258px minmax(0,1fr);gap:32px;align-items:start}
+    #rail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:14px 16px 22px 0;scrollbar-width:thin}
+    #rail .row{padding:0 10px}#basicScore,#saveStatusBadge,#tutorialTabSub{font-size:13px;color:var(--muted-foreground)}
+    #tutorialTabSub,#saveStatusBadge{padding-left:11px}
+    #courseBar{display:block;width:calc(100% - 20px);height:6px;margin:15px 10px 22px;accent-color:var(--primary);border:0;background:var(--border);border-radius:4px;overflow:hidden}
+    progress::-webkit-progress-bar{background:var(--border)}progress::-webkit-progress-value{background:var(--primary)}
+    #tutorialNavBar{padding:0 0 15px}
+    .chapter,.subunit{display:flex;width:100%;text-align:left;align-items:center;border-radius:9px;gap:11px;padding:10px;font-size:15px;font-weight:600;margin-bottom:3px}
+    .chapter small,.lessonId,.eyebrow,.bits b{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.03em}
+    .chapter small{color:var(--muted-foreground)}.chapter i{margin-left:auto;font:normal 16px system-ui}
+    .chapter.on,.chapter:hover,.subunit:hover,.mild:hover{background:var(--mint);color:var(--primary)}
+    .subunit{font-size:13px;font-weight:400;color:var(--muted-foreground);padding:6px 5px 6px 19px;line-height:1.6}
+    .subunit:before{content:'';width:7px;height:7px;flex:none;border-radius:50%;box-shadow:0 0 0 1px #a7b7af}
+    .subunit.done:before{background:var(--primary)}.subunit.active{color:var(--primary);font-weight:700}.subunit.active:before{box-shadow:none;background:#da642a}
+    .reading{min-width:0}
+    #tutorialContent,.quizTop~div:not(#topicFilterBar),#quizCard,#summaryCard,#emptyStateCard{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 4px 14px #152e2610}
+    #tutorialContent{padding:30px clamp(22px,3.6vw,54px);overflow-wrap:anywhere}
+    .lessonId,.eyebrow{color:var(--pop)}.lessonId{display:inline-block;background:var(--primary-soft);border-radius:6px;padding:4px 9px}
+    .titles{font-size:14px;color:var(--muted-foreground)}
+    #basicJump{font:inherit;color:var(--primary);font-size:14px;max-width:155px;background:var(--surface);border:1px solid var(--border);padding:6px;border-radius:8px}
+    .lesson h1,.quizTop h2{font-size:clamp(25px,2.5vw,34px);font-weight:780;line-height:1.38;letter-spacing:-.02em;margin:19px 0 14px}
+    .lesson p{margin:10px 0;line-height:1.98}.lead{font-size:17px}
+    .lesson h2,.extra>summary{font-size:20px;font-weight:700;line-height:1.5}
+    .lesson h2{margin:29px 0 10px;display:flex;align-items:center;gap:10px}
+    .lesson h2:before{content:"";display:block;width:4px;height:20px;border-radius:3px;background:var(--primary)}
+    .theory{padding-top:4px}.theory .row{border-top:1px solid var(--border);margin-top:22px;padding-top:19px}
+    .theory .row h2{margin:0}.textLink{font-size:14px;color:var(--primary);font-weight:650}
+    .figure{border:1px solid var(--border);border-radius:15px;overflow:hidden;margin:22px 0;background:var(--surface-alt)}
+    .sheet{background-image:radial-gradient(#8695ab33 1px,transparent 1px);background-size:17px 17px;padding:20px 22px}
+    .sheet .row{font-size:14px;font-weight:600;color:var(--primary)}
+    .sheet svg{width:100%;max-height:172px;display:block;margin:12px auto}
+    .figure output{background:var(--surface);display:block;padding:14px 22px;font-size:15px;border-top:1px solid var(--border)}
+    .figure output strong{color:var(--primary)}.figure .switches{gap:7px;margin-top:12px}
+    .worked,.check{border-radius:12px;padding:18px 22px;margin:22px 0}.worked{background:var(--warm-soft)}.worked b{color:var(--warm)}
+    .worked p{margin:5px 0}.check{border:1px solid var(--border);background:var(--surface-alt)}
+    .check h2{margin-top:0}.check label{display:block;margin:10px 0 15px}
+    .check input,#look{flex:1;min-width:0;background:var(--surface);padding:10px 13px;border:1px solid var(--border-strong);border-radius:9px;font-size:16px}
+    .check button{border-radius:9px;padding:11px 17px}.check output:not(:empty){display:block;margin:12px 0;color:var(--primary);font-weight:600}
+    .check summary{color:var(--primary);margin-top:13px;font-size:14px}
+    .extra{margin-top:24px;border-top:1px solid var(--border);padding:18px 0}
+    .extra>summary{font-size:16px}.extra>div{margin:14px 0;line-height:1.9}
+    #courseActions,.feed{flex-wrap:wrap}.feed{padding-top:18px}.feed button{font-size:14px;color:var(--primary)}
+    #lexicon{width:min(610px,96vw);height:min(740px,90dvh);margin:auto;border:none;background:var(--surface);color:var(--foreground);border-radius:20px;padding:0;overscroll-behavior:contain}
+    #lexicon::backdrop{background:#0c292580}body:has(dialog[open]){overflow:hidden}
+    .dictTop{padding:17px 24px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0}
+    .dictTop strong{font-size:20px}.dictTop .row button{font-size:26px;width:40px}#look{width:100%;margin:12px 0}
+    #categories{gap:7px}#categories button{padding:7px 12px}#entries{padding:0 24px 24px}
+    #entries div,.readingNote{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+    #entries b,.readingNote b{color:var(--primary);display:block}#backToQuizBtn{margin-bottom:14px}
+    .svg-box{overflow:auto!important}.svg-box svg{min-width:510px}
+    @media(max-width:850px){
+      #tutorialView{display:block}#rail{display:none}
+      #mast .frame{flex-wrap:wrap;gap:0;padding-top:12px}#mast nav{order:3;width:100%;gap:0;margin-top:5px}
+      #mast nav button{flex:1;padding:10px 0 9px}
+      .brand{font-size:18px;gap:7px}.brand svg{width:29px}
+      .tools{gap:6px}.tools button{padding:8px 9px;font-size:13px}
+      #workspace{padding-top:13px}.frame{width:94%}
+      #tutorialContent{padding:18px 16px;border-radius:14px}.lesson h1{font-size:24px;margin:13px 0}
+      .titles{font-size:13px;gap:6px}.lead{font-size:16px}.lesson p{line-height:1.85}
+      #basicJump{max-width:118px;font-size:13px}.sheet,.check,.worked,.figure output{padding:13px}
+      .bits button,.bits span{min-width:45px;padding:9px 12px}.bits{gap:6px}
+      .lesson h2{font-size:18px}.lesson .row{flex-wrap:wrap;gap:5px}
+      .quizTop{flex-wrap:wrap}.quizTop h2{font-size:21px}
+      .dictTop,#entries{padding-left:15px;padding-right:15px}
+      .check button{padding:10px}.feed{gap:10px}#courseActions button{padding:10px}
+    }
+      html{scroll-behavior:auto}#mast .brand{align-items:center;flex-direction:row;display:flex;font-weight:700}
+    #quizView,#cheatView{max-width:920px;margin:auto;overflow-wrap:anywhere}
+    .mode-tab-sub{display:none}
+    #mast nav .active{color:var(--primary);border-bottom:3px solid var(--primary)}
+    .check input{width:0;color:var(--text)}.check details{margin-bottom:10px}
+    .lesson h1{margin-bottom:4px}.enName{color:var(--primary);font-size:17px}
+    #values,.equation{font:600 16px/1.8 var(--font-mono);color:var(--primary);overflow-wrap:anywhere}
+    .equation{padding:14px 16px;background:var(--surface-alt);border-radius:10px;margin:18px 0}
+    .translation,.optZh{color:var(--text-secondary);font-weight:400;display:block;font-size:15px;line-height:1.75}
+    .translation{border-left:2px solid var(--primary);padding-left:15px;margin:14px 0}
+    .sheet input{width:100%;accent-color:var(--primary);height:26px}
+    .sheet svg{max-height:235px}.sheet .row{font-size:15px}
+    .sheet strong{flex:1}.check button{white-space:nowrap}
+    .enTest .bilingual{display:none}#retryWrongBtn{margin:0 0 12px}
+    .opt-btn{border-radius:11px;padding:14px;font-size:16px}
+    #qPrompt{font-size:18px;line-height:1.7}
+    .sec-block,.cheat-card,.theory-item>div,.table-wrap,.opt-btn>span{min-width:0;overflow-wrap:anywhere}
+    .m{white-space:normal}
+    .lesson .row{flex-wrap:nowrap}.lesson .titles{flex-wrap:wrap}
+    #saveStatusBadge{display:block}
+    #look{color:var(--text)}
+    #mast .frame{gap:6px}
+    @media(max-width:950px){#mast nav{gap:12px}.tools{gap:6px}.tools button{font-size:13px;padding:9px}}
+    @media(max-width:520px){#mast .brand{font-size:16px;gap:4px}#mast .brand svg{width:26px}#mast .tools button{font-size:12px;padding:7px}#mast .tools{gap:4px}.sheet{padding:12px}.equation{font-size:15px}.lesson h1{font-size:23px}}
+    </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="site-header">
-      <div class="brand">
-        <h1>
-          热力学与统计物理
-          <span class="brand-sub">| 极简互动复习</span>
-        </h1>
-        <p class="meta-row">
-          <span>Ch.1–3 &amp; 6–9（7 章核心）· 8 张图解 · 36 题实战 · 公式速查</span>
-          <span id="saveStatusBadge" class="badge">进度自动保存</span>
-        </p>
-      </div>
-      <div class="header-actions">
-        <button id="themeToggleBtn" type="button" class="btn" aria-label="切换明暗主题">主题</button>
-        <button id="retryWrongBtn" type="button" class="btn btn-danger hidden">
-          重练错题 (<span id="wrongCountBadge">0</span>)
-        </button>
-      </div>
-    </header>
-
-    <nav class="mode-nav" aria-label="复习模式切换">
-      <button id="modeTutorialBtn" type="button" data-mode="tutorial" class="mode-tab">
-        <div class="mode-tab-title">1. 图文精讲</div>
-        <div class="mode-tab-sub" id="tutorialTabSub">7 章核心 · 已学 0/7</div>
-      </button>
-      <button id="modeQuizBtn" type="button" data-mode="quiz" class="mode-tab">
-        <div class="mode-tab-title">2. 刷题自测</div>
-        <div class="mode-tab-sub" id="quizTabSub">36 道高频题 · 已做 0/36</div>
-      </button>
-      <button id="modeCheatBtn" type="button" data-mode="cheat" class="mode-tab">
-        <div class="mode-tab-title">3. 公式速查</div>
-        <div class="mode-tab-sub">考前 3 分钟一页总览</div>
-      </button>
-    </nav>
-
-    <!-- View 1: Tutorial -->
+  <header id="mast"><div class="frame">
+    <button class="brand" data-mode="tutorial"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#f6ad72"/><path d="M5 27C12 27 10 8 17 8S23 27 31 27M5 27H31" fill="none" stroke="#262234" stroke-width="2.4"/></svg>热统讲义</button>
+    <nav aria-label="学习模式"><button id="modeTutorialBtn" data-mode="tutorial">学理论</button><button id="modeQuizBtn" data-mode="quiz">英文练习</button><button id="modeCheatBtn" data-mode="cheat">公式速查</button></nav>
+    <div class="tools"><button id="themeToggleBtn"></button><button id="lang" title="切换中英对照或英文题面"></button><button id="dictBtn">查术语</button></div>
+  </div></header>
+  <dialog id="lexicon" aria-label="中英术语"><div class="dictTop"><div class="row"><strong>符号与术语 · Glossary</strong><button onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div><input id="look" type="search" placeholder="搜关键词，例如 β、熵、entropy" aria-label="查找术语"></div><div id="entries"></div></dialog>
+  <div class="frame" id="workspace">
+    <button id="retryWrongBtn" class="btn btn-danger hidden">重练错题 (<span id="wrongCountBadge">0</span>)</button>
     <section id="tutorialView">
-      <div class="bar-row">
-        <div id="tutorialNavBar" class="pill-scroll"></div>
-        <button id="backToQuizBtn" type="button" class="btn btn-primary hidden">← 返回刚才那道题</button>
-      </div>
-      <div id="tutorialContent"></div>
+      <aside id="rail"><div class="row"><strong>课程目录</strong><span id="basicScore"></span></div><progress id="courseBar" max="72" value="0"></progress><div id="tutorialNavBar"></div><div id="tutorialTabSub"></div><span id="saveStatusBadge"></span></aside>
+      <div class="reading"><button id="backToQuizBtn" class="hidden">← 返回刚才那道题</button><div id="tutorialContent"></div></div>
     </section>
-
     <!-- View 2: Quiz -->
-    <section id="quizView" class="quiz-stack hidden">
+    <section id="quizView" class="quiz-stack hidden"><div id="quizTabSub"></div>
       <div id="topicFilterBar" class="pill-scroll"></div>
 
       <div class="card progress-card">
@@ -1263,7 +1342,7 @@
             intuition: '第零定律定义温度 T，第一定律算能量总账：想让系统内能 U 增加，只有传热 Q 或外界做功 W 两条路。区分状态函数与过程量的诀窍：看它“只认起点终点”（U, S, p, V, T）还是“看走哪条路”（Q, W）。',
             diagramKey: 'pvCarnot',
             steps: [
-              `三个热力学“脾气系数”：体胀 <span class="m">α = ${fr('1', '<i>V</i>')}${pd('V', 'T', 'p')}</span>、压强 <span class="m">β = ${fr('1', '<i>p</i>')}${pd('p', 'T', 'V')}</span>、等温压缩 <span class="m">κ<sub>T</sub> = −${fr('1', '<i>V</i>')}${pd('V', 'p', 'T')}</span>，循环关系锁死 <strong><span class="m">α = κ<sub>T</sub><i>p</i>β</span></strong>（反推物态方程必用 <span class="m">d<i>V</i> = <i>V</i>α d<i>T</i> − <i>V</i>κ<sub>T</sub> d<i>p</i></span>）。`,
+              `三个物态系数：体胀 <span class="m">α = ${fr('1', '<i>V</i>')}${pd('V', 'T', 'p')}</span>、压强 <span class="m">β = ${fr('1', '<i>p</i>')}${pd('p', 'T', 'V')}</span>、等温压缩 <span class="m">κ<sub>T</sub> = −${fr('1', '<i>V</i>')}${pd('V', 'p', 'T')}</span>，循环关系锁死 <strong><span class="m">α = κ<sub>T</sub><i>p</i>β</span></strong>（反推物态方程必用 <span class="m">d<i>V</i> = <i>V</i>α d<i>T</i> − <i>V</i>κ<sub>T</sub> d<i>p</i></span>）。`,
               `第一定律：<span class="m">d<i>U</i> = δ<i>Q</i> + δ<i>W</i> = δ<i>Q</i> − <i>p</i> d<i>V</i></span>。等容 <span class="m"><i>Q</i><sub>V</sub> = Δ<i>U</i></span>；等压定义焓 <span class="m"><i>H</i> = <i>U</i> + <i>pV</i></span>，<span class="m"><i>Q</i><sub>p</sub> = Δ<i>H</i></span>；理想气体迈耶公式 <span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = <i>nR</i></span>。`,
               `理想气体准静态绝热（<span class="m">δ<i>Q</i> = 0</span>）：<span class="m"><i>pV</i><sup>γ</sup> = const</span>（<span class="m">γ = <i>C</i><sub>p</sub>/<i>C</i><sub>V</sub> &gt; 1</span>），<i>p–V</i> 图上绝热线比等温线更陡；多方过程 <span class="m"><i>pV</i><sup>n</sup> = const</span> 的热容 <span class="m"><i>C</i><sub>n</sub> = <i>C</i><sub>V</sub>(<i>n</i>−γ)/(<i>n</i>−1)</span>。`
             ],
@@ -1485,7 +1564,7 @@
       },
       {
         id: 'q2', modId: 'ch1', secIdx: 0, module: 'Ch.1 热力学规律', tag: '高频计算',
-        prompt: '1 mol 理想气体从同一初态出发，分别经等温膨胀和绝热膨胀达到相同的末体积 <span class="m"><i>V</i>₂</span>，两过程对外做功大小关系为：',
+        prompt: '1 mol 理想气体从同一初态出发，分别经可逆等温膨胀和可逆绝热膨胀达到相同的末体积 <span class="m"><i>V</i>₂</span>，两过程对外做功大小关系为：',
         options: [
           '等温膨胀做功更大',
           '绝热膨胀做功更大',
@@ -1647,10 +1726,10 @@
         id: 'q14', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '临界点',
         prompt: '求范德瓦尔斯气体临界点坐标 <span class="m">(<i>p</i><sub>c</sub>, <i>V</i><sub>mc</sub>, <i>T</i><sub>c</sub>)</span> 时，除物态方程外，还需联立的两个数学条件是：',
         options: [
-          `<span class="m">${pd('p', 'T', 'v')} = 0</span> 与 <span class="m">${pd('²p', 'T²', 'v')} = 0</span>`,
-          `<span class="m">${pd('U', 'v', 'T')} = 0</span> 与 <span class="m">${pd('S', 'v', 'T')} = 0</span>`,
-          `<span class="m">${pd('v', 'T', 'p')} = 0</span> 与 <span class="m">${pd('p', 'v', 'S')} = 0</span>`,
-          `<span class="m">${pd('p', 'v', 'T')} = 0</span> 与 <span class="m">${pd('²p', 'v²', 'T')} = 0</span>`
+          `<span class="m">${pd('p', 'T', 'v')} = 0</span> and <span class="m">${pd('²p', 'T²', 'v')} = 0</span>`,
+          `<span class="m">${pd('U', 'v', 'T')} = 0</span> and <span class="m">${pd('S', 'v', 'T')} = 0</span>`,
+          `<span class="m">${pd('v', 'T', 'p')} = 0</span> and <span class="m">${pd('p', 'v', 'S')} = 0</span>`,
+          `<span class="m">${pd('p', 'v', 'T')} = 0</span> and <span class="m">${pd('²p', 'v²', 'T')} = 0</span>`
         ],
         answer: 3,
         explain: '临界等温线在临界点处切线水平且凹凸性改变（水平拐点），故 p 对 v 的一阶和二阶恒温偏导同时为零，由此解出 Vmc = 3b, Tc = 8a/(27Rb), pc = a/(27b²)。',
@@ -1667,7 +1746,7 @@
         ],
         answer: 0,
         explain: 'T→0 时等温过程 ΔS→0，意味着 (∂S/∂p)T → 0，结合麦克斯韦关系 (∂S/∂p)T = −(∂V/∂T)p ⇒ α → 0；同时为保证 S = ∫(Cp/T)dT 有限，Cp 和 CV 必须随 T→0 趋于 0。',
-        trick: '第三定律推论：T → 0 时 ΔS → 0，同时 CV, Cp, α 全趋于 0！'
+        trick: '常规凝聚系在 T → 0 时 ΔS → 0，同时 CV, Cp, α 全趋于 0！'
       },
 
       // Ch.6 (5)
@@ -1962,7 +2041,7 @@
         id: 'U', name: '内能 U', vars: '(S, V)',
         def: '基本能量函数',
         diff: 'd<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i>',
-        criterion: '绝热等容（S, V 固定）：平衡时 U 极小',
+        criterion: '等熵等容（S, V 固定）：平衡时 U 极小',
         maxwell: `${pd('T', 'V', 'S')} = −${pd('p', 'S', 'V')}`
       },
       {
@@ -1992,10 +2071,10 @@
     // STATE & PERSISTENCE
     // =========================================================================
     const STORAGE_KEY = 'thermo-stat-review-v2';
-    const THEME_KEY = 'thermo-stat-theme';
+    const THEME_KEY = 'thermo-bilingual-theme';
 
     let currentMode = 'tutorial'; // 'tutorial' | 'quiz' | 'cheat'
-    let activeTutorialId = 'ch1';
+    let activeTutorialId = 'ch0';
     let highlightSecIdx = null;
     let activePotentialId = 'F';
 
@@ -2016,16 +2095,14 @@
     function initTheme() {
       let theme = null;
       try { theme = localStorage.getItem(THEME_KEY); } catch {}
-      if (!theme) {
-        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
+      if (!theme) theme='dark';
       applyTheme(theme);
     }
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       const btn = document.getElementById('themeToggleBtn');
-      if (btn) btn.textContent = theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+      if (btn) btn.textContent = theme === 'dark' ? '切换浅色' : '切换深色';
       try { localStorage.setItem(THEME_KEY, theme); } catch {}
     }
 
@@ -2078,7 +2155,7 @@
           readModules = new Set(d.readIds.filter(id => valid.has(id)));
         }
         if (['tutorial', 'quiz', 'cheat'].includes(d.currentMode)) currentMode = d.currentMode;
-        if (TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
+        if (d.activeTutorialId==='ch0'||TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
         if (['all', 'comp', ...TUTORIAL_MODULES.map(m => m.id)].includes(d.selectedFilterId)) selectedFilterId = d.selectedFilterId;
         if (typeof d.currentIndex === 'number') currentIndex = d.currentIndex;
         return true;
@@ -2132,7 +2209,7 @@
         <div class="sec-block ${isHighlighted ? 'highlighted' : ''}">
           <h3 class="sec-title">${sec.heading}</h3>
           <div class="intuition-box">
-            <span class="label-tag label-warm">人话直觉</span>
+            <span class="label-tag label-warm">概念说明</span>
             <div>${sec.intuition}</div>
           </div>
           ${diagramHtml}
@@ -2147,56 +2224,294 @@
         </div>`;
     }
 
-    function renderTutorial() {
-      const nav = document.getElementById('tutorialNavBar');
-      nav.innerHTML = TUTORIAL_MODULES.map(m => {
-        const active = m.id === activeTutorialId;
-        const isRead = readModules.has(m.id);
-        return `<button type="button" data-tut-id="${m.id}" class="pill tut-nav-btn ${active ? 'active' : ''}">${isRead ? '✓ ' : ''}${m.shortTitle}</button>`;
+    const byId=id=>document.getElementById(id);
+    const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    const sections={0:'数学预备',1:'热力学定律',2:'热力学函数',3:'相变与平衡',6:'微观状态',7:'玻尔兹曼统计',8:'量子统计',9:'系综理论'};
+    const lessons=[{"id": "0.1", "ch": "0", "name": "变化量与下标", "def": "字母表示物理量，右下的小数字区分两次测量。T₁ 是开始的温度，T₂ 是结束的温度。三角形 Δ 读作“德尔塔”，写在一个量前面表示末值减初值。", "formula": "ΔT = T₂ − T₁", "method": "温度用开尔文 K 表示，数值等于摄氏温度加 273.15。算温差时，加上的两项互相抵消。算比值时必须先转成开尔文。", "example": "从 300 K 降到 280 K，变化量为 280 − 300 = −20 K。负号表示降低。若只问降低了多少，才答 20 K。", "zh": "温度从 320 K 降到 295 K，ΔT 是多少 K？", "answer": "-25", "why": "末值减初值，295 − 320 = −25。先判升降，再验正负。", "en": "Change in temperature", "note": "Subtract the initial value from the final value. A negative change means the temperature has fallen.", "question": "Temperature drops from 320 K to 295 K. Find ΔT in K."},
+      {"id": "0.2", "ch": "0", "name": "单位与数量级", "def": "力除以受力面积得到压强 p，单位帕斯卡 Pa。体积 V 用立方米 m³。能量用焦耳 J。前缀 k 表示一千，写在单位前。", "formula": "1 Pa · m³ = 1 J", "method": "1 Pa 是每平方米受力 1 牛顿。乘以立方米后剩下牛顿乘米，恰好是功的单位。1 升 L 是 0.001 m³，所以 1 kPa · L 也等于 1 J。", "example": "压强 200 kPa 乘体积 3 L，先算 200 × 3，再把 kPa · L 换成 J，得 600 J。", "zh": "80 kPa 乘 5 L 等于多少 J？", "answer": "400", "why": "千与千分之一抵消，80 × 5 = 400。只换一边会差一千倍。", "en": "Units and dimensions", "note": "Pressure times volume has units of energy. A kilopascal times a litre equals one joule.", "question": "Evaluate 80 kPa times 5 L in joules."},
+      {"id": "0.3", "ch": "0", "name": "斜率与导数", "def": "横轴放 x，纵轴放 y。两点间纵向变化除以横向变化，就是连线的斜率。把第二点移向第一点，若斜率趋于一个固定值，它就是第一点的导数。", "formula": "dy/dx = 曲线在该点的斜率", "method": "d 表示微分，dy/dx 整体读作“y 对 x 的导数”。正斜率说明局部上升。横轴单位若是 K，纵轴是 J，斜率的单位就是 J/K。", "example": "取 y=x²。把 x 增加 h，纵向多出 2xh+h²。除以 h 得 2x+h。让 h 接近零，就剩 2x，所以 x=3 处斜率为 6。", "zh": "y=x²，在 x=5 时导数是多少？", "answer": "10", "why": "先求一般的斜率 2x，再代入 5。25 是高度。", "en": "Slope and derivative", "note": "The derivative gives the slope of the tangent. For a square function the slope is twice the input.", "question": "Find the derivative of y=x² at x=5."},
+      {"id": "0.4", "ch": "0", "name": "偏导数与固定条件", "def": "一个结果若同时受两个量影响，必须说明只改变哪一个。符号 ∂ 读作“偏”，表示求导时把其他指定量固定。括号右下的字母就是要固定的量。", "formula": "若 z = xy，则 (∂z/∂x)ᵧ = y", "method": "把 y 当常数，z 就是过原点的直线，斜率等于 y。热统里 (∂p/∂T)ᵥ 表示体积固定时，温度变化一小点引起的压强变化率。这里下标 V 表示体积。", "example": "z=x²y，固定 y=3 就有 z=3x²。先求导得 6x，代入 x=2 得 12。", "zh": "z=x²y，固定 x=2，求 z 对 y 的偏导。", "answer": "4", "why": "固定 x 后 z=4y，直线的斜率为 4。换固定条件，结果就变了。", "en": "Partial derivative", "note": "Hold the subscripted variable constant and differentiate with respect to the indicated variable.", "question": "For z=x²y, find the partial derivative with respect to y at fixed x=2."},
+      {"id": "0.5", "ch": "0", "name": "全微分与乘积求导", "def": "当两个量都变一点时，先分别算每个量造成的变化，再把一阶部分加起来。这叫全微分。dx、dy 表示很小的改变量，dz 表示线性近似给出的变化。", "formula": "d(xy) = y dx + x dy", "method": "展开 (x+Δx)(y+Δy) 再减去 xy，除了两项还剩 ΔxΔy。两个小量相乘比一次项更快趋于零，写微分时略去。", "example": "pV 的微分写作 p dV + V dp。若 p=4，V=2，dV=0.1，dp=0.2，则 d(pV)=0.4+0.4=0.8。", "zh": "z=xy，x=3，y=5，dx=0.1，dy=0.2。求 dz。", "answer": "1.1", "why": "5×0.1+3×0.2=1.1。有限变化的精确值还会多出 0.02。", "en": "Total differential", "note": "Add the first-order changes due to each independent variable. Drop products of small changes.", "question": "For z=xy at x=3, y=5, find dz if dx=0.1 and dy=0.2."},
+      {"id": "0.6", "ch": "0", "name": "积分与曲线下面积", "def": "把横轴分成很多窄段，每段宽度乘对应高度，得到一个小长方形的面积。把它们加起来，再让每段越来越窄，就得到定积分。", "formula": "∫ₐᵇ f(x) dx", "method": "长符号 ∫ 读作“积分”。下端 a 是起点，上端 b 是终点。dx 指明沿 x 轴累加。曲线在横轴下方的部分记负，交换起点和终点也会变号。", "example": "从 0 到 3 积分 y=2x，图形是底 3、高 6 的三角形，面积是 3×6÷2=9。", "zh": "从 0 到 4 积分 y=2x，结果是多少？", "answer": "16", "why": "上端高度 8，三角形面积为 4×8÷2。不能把最高值当成全程高度。", "en": "Definite integral", "note": "The integral is the signed area under the curve. Reversing the limits changes its sign.", "question": "Integrate 2x from 0 to 4."},
+      {"id": "0.7", "ch": "0", "name": "指数和自然对数", "def": "常数 e 约为 2.718。e 的 x 次方写作 eˣ 或 exp(x)。反过来问 e 的多少次方等于 a，答案就写成 ln a，叫自然对数。", "formula": "ln(eˣ) = x，ln(ab) = ln a + ln b", "method": "a、b 要大于零。相乘变相加，相除变相减。ln x 的导数是 1/x，所以把 1/x 从 a 积到 b 得 ln(b/a)。对数内部常用同单位两量的比。", "example": "若体积从 2 L 变为 4 L，ln(V₂/V₁)=ln 2≈0.693。逆过程为 ln(1/2)=−0.693。", "zh": "ln(e³/e) 等于多少？", "answer": "2", "why": "指数相除时相减，e³/e=e²，取自然对数得 2。", "en": "Natural logarithm", "note": "The natural logarithm undoes exponentiation with base e. A quotient becomes a difference.", "question": "Evaluate ln(e³/e)."},
+      {"id": "0.8", "ch": "0", "name": "求和、概率和平均值", "def": "大写希腊字母 Σ 读“西格玛”，表示把列出的各项相加。下标 i 表示第几种情况。Pᵢ 是第 i 种情况的概率，所有互斥且完备的情况概率相加为 1。", "formula": "⟨E⟩ = Σᵢ Pᵢ Eᵢ", "method": "尖括号表示平均值。先把每种能量 Eᵢ 乘上它出现的概率，再相加。若只给相对权重，要先除以总权重，让概率之和等于 1。这一步叫归一化。", "example": "能量 0 和 6 的权重是 2 和 1，总权重 3。两概率为 2/3、1/3，平均能量为 0×2/3+6×1/3=2。", "zh": "能量 2 和 8 的概率分别为 1/3 和 2/3，平均能量是多少？", "answer": "6", "why": "2×1/3+8×2/3=6。较大的能量更常出现，平均值应大于 5。", "en": "Weighted mean", "note": "Normalize the weights to obtain probabilities, then multiply each value by its probability and sum.", "question": "Energies 2 and 8 occur with probabilities 1/3 and 2/3. Find the mean energy."},
+      {"id": "0.9", "ch": "0", "name": "计数与阶乘", "def": "n! 读“n 的阶乘”，把 1 到 n 的整数连乘。规定 0!=1。从 n 个不同对象中选 r 个，不计选取顺序，称为组合。", "formula": "C(n,r) = n! / [r!(n−r)!]", "method": "先给所有对象排序，共 n! 种。被选中的 r 个内部互换、其余对象内部互换，都不会改变被选集合，所以把两种重复数除掉。", "example": "从 4 个位置中选 2 个，4!/(2!2!)=24/4=6。若改问先后顺序，就要区分两种次序。", "zh": "5 个位置中选 2 个，不计顺序，有几种选法？", "answer": "10", "why": "先选一个有 5 种，再选有 4 种。每对被数两次，20÷2=10。", "en": "Factorials and combinations", "note": "Count each selection once. Divide by the number of ways of ordering the chosen objects.", "question": "How many unordered pairs can be selected from five positions?"},
+      {"id": "1.1", "ch": "1", "name": "系统、边界与平衡", "def": "选定要研究的物质，称为系统。边界之外叫外界。能交换物质的叫开系；不能交换物质但可以交换能量的叫闭系；两者都不能交换的叫孤立系。", "formula": "广延量相加，强度量看状态", "method": "平衡时，宏观性质不随时间改变，内部没有持续的净传输。体积、粒子数等随系统份数相加，叫广延量。温度、压强等不因复制一份相同系统而倍增，叫强度量。", "example": "两份同种、同温同压的均匀气体各占 2 L，合在同样状态下体积为 4 L，温度仍为原值。", "zh": "两份均为 300 K 的相同平衡系统并在一起，无其他变化，温度是多少 K？", "answer": "300", "why": "温度是强度量。把温度相加会错误地得到 600 K。", "en": "Thermodynamic equilibrium", "note": "Extensive quantities add when identical systems are combined. Intensive quantities such as temperature remain unchanged.", "question": "Two identical systems at 300 K are combined without any other change. Find the final temperature in K."},
+      {"id": "1.2", "ch": "1", "name": "热平衡与绝对温度", "def": "两个系统允许传热，若没有净热量交换，就处于热平衡。若甲、乙各自与丙热平衡，那么甲乙彼此也热平衡，这就是热力学第零定律。", "formula": "T / K = t / ℃ + 273.15", "method": "用同一温标给热平衡状态指定相同温度。T 表示绝对温度，t 这里表示摄氏温度。绝对零度为 0 K。温度比要有共同的物理零点。", "example": "26.85 ℃ 是 300 K；升温 10 ℃ 后是 310 K。温升数值相同，但两个温标的起点不同。", "zh": "−73.15 ℃ 对应多少 K？", "answer": "200", "why": "−73.15+273.15=200。开尔文的单位直接写 K。", "en": "Zeroth law", "note": "Systems in thermal equilibrium have the same temperature. Use absolute temperatures in ratios.", "question": "Convert −73.15 degrees Celsius to kelvin."},
+      {"id": "1.3", "ch": "1", "name": "理想气体与物态方程", "def": "物态方程把平衡状态下的压强 p、体积 V、温度 T 联系起来。物质的量 n 用摩尔 mol 表示，一摩尔约含 6.022×10²³ 个指定粒子。", "formula": "pV = nRT = NkT", "method": "理想气体模型忽略粒子本身体积和相互作用对状态方程的影响。R≈8.314 J/(mol·K) 是摩尔气体常数。N 是粒子个数，k 是每个粒子对应的玻尔兹曼常数。", "example": "同一份理想气体温度不变，两端 nRT 相同，所以 p₁V₁=p₂V₂。体积增为两倍，压强减半。", "zh": "初压 120 kPa，恒温下体积变为原来三倍，末压多少 kPa？", "answer": "40", "why": "120÷3=40。温度和物质的量都固定时才能这样约分。", "en": "Equation of state", "note": "For a fixed amount of ideal gas at constant temperature, pressure is inversely proportional to volume.", "question": "At constant temperature the volume triples from an initial pressure of 120 kPa. Find the final pressure in kPa."},
+      {"id": "1.3a", "ch": "1", "name": "三个物态系数", "def": "定压升温，体积相对变化率叫膨胀系数 α。定容升温，压强相对变化率叫压强系数 β。定温增压，体积相对减小率叫等温压缩系数 κₜ。", "formula": "dV/V = α dT − κₜ dp", "method": "把 V 看成 T 和 p 的函数，分别取偏导再除以 V，得到 α 与 −κₜ。固定 V 时左边为零，而 dp/dT=pβ，因此 α=pβκₜ。这里的 β 和统计物理里的 β 定义不同。", "example": "理想气体 V=nRT/p。定压求 T 的偏导得 nR/p，再除以 V 得 α=1/T。定温同理得 κₜ=1/p。", "zh": "理想气体压强 200 kPa，κₜ 以每 kPa 为单位是多少？", "answer": "0.005", "why": "取倒数 1/200。定义里的负号让通常的压缩系数为正。", "en": "Response coefficients", "note": "Isothermal compressibility measures the fractional decrease in volume per unit increase in pressure at fixed temperature.", "question": "An ideal gas is at 200 kPa. Find its isothermal compressibility in inverse kPa."},
+      {"id": "1.4", "ch": "1", "name": "体积改变时的功", "def": "能量因力作用并产生位移而转移，叫做功。本讲义把外界对系统做的功 W 记为正。外界压强记作 p外，体积增加时系统向外做功。", "formula": "δW = −p外 dV", "method": "压强乘面积得到力，面积乘位移得到体积变化。δ 表示这里算的是沿途传递的一小份功。只有力学上近乎平衡时才能用系统压强代替外压。", "example": "恒外压 100 kPa，体积从 2 L 增至 5 L。外界做功是 −100×3=−300 J。图中横轴为体积、纵轴为外压，向右的面积是系统对外做功。", "zh": "在 80 kPa 恒外压下从 5 L 压到 3 L，外界做功多少 J？", "answer": "160", "why": "体积变化为 −2 L，所以 W=−80×(−2)=160 J。", "en": "Pressure–volume work", "note": "Work done on the system is positive for compression. For constant external pressure multiply the volume change by minus that pressure.", "question": "A gas is compressed from 5 L to 3 L against 80 kPa. Find the work done on it in J."},
+      {"id": "1.5", "ch": "1", "name": "内能与第一定律", "def": "内能 U 是系统内部各种微观运动和相互作用等对应的能量。因温差传入系统的能量叫热量 Q，吸热为正。固定物质量且忽略整体动能和势能变化时，可以直接列能量守恒。", "formula": "ΔU = Q + W", "method": "内能由状态确定，叫状态函数。热量和功依赖经历的过程。若题目给“系统对外做功”，把它改成负的外界做功再代入。", "example": "吸热 500 J，对外做功 180 J。代入 Q=500、W=−180，得 ΔU=320 J。", "zh": "放热 100 J，同时外界做功 240 J，内能变化多少 J？", "answer": "140", "why": "放热取负，−100+240=140。看清谁对谁做功。", "en": "First law", "note": "Heat absorbed and work done on a closed system both increase its internal energy.", "question": "A system releases 100 J of heat and receives 240 J of work. Find the change in internal energy in J."},
+      {"id": "1.6", "ch": "1", "name": "热容与焓", "def": "按指定过程使系统升温一开尔文需要的热量称为该过程的热容。Cᵥ 指体积不变，Cₚ 指压强不变。这里用整份系统的热容，单位 J/K。", "formula": "H = U + pV", "method": "H 叫焓，读“含”。闭系只有体积功且外压与系统压强相同并保持不变时，Q=ΔU+pΔV=ΔH。恒容且只有体积功时 Q=ΔU。", "example": "定压吸热 80 J，其中 30 J 用于对外做功。内能增加 50 J，焓增加 80 J。", "zh": "恒容热容恒为 25 J/K，升温 4 K，只有体积功。吸热多少 J？", "answer": "100", "why": "恒容时温差乘恒容热容，25×4=100。", "en": "Heat capacity and enthalpy", "note": "At fixed volume with only pressure–volume work, heat absorbed equals the increase in internal energy.", "question": "At constant volume, a heat capacity of 25 J/K and a temperature rise of 4 K require how many joules of heat?"},
+      {"id": "1.7", "ch": "1", "name": "理想气体内能与热容差", "def": "固定物质量的理想气体，内能只随温度变，这称为焦耳定律。于是无论沿什么路径到达同一个末温，内能变化都一样。", "formula": "Cₚ − Cᵥ = nR", "method": "理想气体 H=U+nRT。两边对温度求导，因为 U、H 都只依赖 T，得到 Cₚ=Cᵥ+nR。定压升温还要提供气体膨胀所需的能量。", "example": "2 mol 气体若定容热容为 3×8.314 J/K，定压热容就为 5×8.314 J/K。按摩尔热容计算，两者总相差 R。", "zh": "一摩尔理想气体的定容摩尔热容是 1.5R，定压摩尔热容是 R 的几倍？", "answer": "2.5", "why": "1.5+1=2.5。若改成整份气体，则需再乘物质的量。", "en": "Ideal-gas heat capacities", "note": "At constant pressure, heating an ideal gas also supplies expansion work. The molar heat capacities differ by R.", "question": "For an ideal gas with molar heat capacity 1.5R at fixed volume, find the constant-pressure value in units of R."},
+      {"id": "1.8", "ch": "1", "name": "绝热与多方过程", "def": "绝热表示没有热量穿过边界。准静态表示过程经过一系列极接近平衡的状态。可逆还要求没有摩擦等耗散。绝热不要求温度恒定。", "formula": "pVᵞ = 常数，γ = Cₚ/Cᵥ", "method": "固定量理想气体可逆绝热且热容恒定时，Cᵥ dT=−p dV。代入 p=nRT/V，分离变量再积分得 TV^(γ−1) 不变。用物态方程消去 T 就得到上式。更一般的 pVᵐ 不变叫多方过程。", "example": "等温时 m=1，等压时 m=0，可逆绝热时 m=γ。m≠1 时，把过程方程微分并代入第一定律，过程热容为 Cᵥ(m−γ)/(m−1)。", "zh": "理想气体可逆绝热膨胀，对外做功 70 J。内能变化多少 J？", "answer": "-70", "why": "Q=0，W=−70 J。内能下降，温度也下降。", "en": "Adiabatic processes", "note": "No heat crosses an adiabatic boundary. An expanding gas that does positive work loses internal energy.", "question": "An ideal gas does 70 J of work during adiabatic expansion. Find ΔU in J."},
+      {"id": "1.9", "ch": "1", "name": "循环、热机与制冷", "def": "过程结束回到初态叫循环，因此内能总变化为零。热机从高温端吸热 Q热，向低温端放热 Q冷，这两个量都用正的大小。净输出功是两者之差。", "formula": "η = (Q热 − Q冷)/Q热", "method": "希腊字母 η 读“伊塔”，是净输出功占吸热的比例。反向运行要输入功，制冷系数等于从低温端取出的热量除以输入功，可以大于 1。", "example": "吸热 500 J，放热 350 J，净输出 150 J，效率 150/500=0.30。反向可逆运行的制冷系数为 350/150。", "zh": "每轮吸热 800 J、放热 600 J，效率用小数表示是多少？", "answer": "0.25", "why": "先求净功 200 J，再除以 800 J。", "en": "Heat engines", "note": "Net work output equals heat absorbed minus heat rejected in a cycle. Divide by heat absorbed to find efficiency.", "question": "An engine absorbs 800 J and rejects 600 J per cycle. Find its efficiency as a decimal."},
+      {"id": "1.10", "ch": "1", "name": "热力学第二定律", "def": "第一定律限制能量总量，第二定律限制过程方向。开尔文表述禁止循环热机只从单一热源吸热并全部变成功且没有其他影响。热源是交换有限热量而温度近似不变的系统。", "formula": "可逆过程要求系统和外界都能完全复原", "method": "克劳修斯表述禁止以热量自发从低温传向高温为唯一效果。若能造出单热源全效率热机，可用它驱动制冷机，令净结果只有逆向传热，便违反后一个表述。", "example": "判断循环装置先看是否回到初态，再看有几个热源，最后核对有没有额外影响。一次等温膨胀吸热全部变功时体积变了，因此不构成这个循环。", "zh": "一台循环装置只吸热 100 J 并全变成功。只看能量守恒，内能变化多少 J？", "answer": "0", "why": "100−100=0，第一定律成立，但若没有其他影响，第二定律排除该装置。", "en": "Second law", "note": "A cyclic engine cannot convert heat from a single reservoir entirely into work without any other effect.", "question": "An alleged cyclic engine absorbs 100 J and delivers 100 J of work. What is ΔU in J by the first law alone?"},
+      {"id": "1.11", "ch": "1", "name": "卡诺定理与温标", "def": "卡诺循环由两段可逆等温过程和两段可逆绝热过程组成。卡诺定理说，相同两热源间的可逆热机效率相同，任何实际热机都不能超过它。", "formula": "η最大 = 1 − T冷/T热", "method": "可逆热机满足 Q冷/Q热=T冷/T热。可以据此定义不依赖工作物质的热力学温标。把热量比代入效率式即可。这里对应讲义 1.11–1.12。", "example": "热端 600 K，冷端 300 K，最大效率 1−300/600=0.5。若声称每吸热 100 J 就输出 60 J，已经超过上限。", "zh": "热端 500 K、冷端 300 K，最大效率用小数表示是多少？", "answer": "0.4", "why": "1−300/500=0.4。不能把两端温度换成摄氏度再相除。", "en": "Carnot efficiency", "note": "A reversible engine gives the upper bound on efficiency between two reservoirs. Use kelvin.", "question": "Find the maximum efficiency between 500 K and 300 K as a decimal."},
+      {"id": "1.13", "ch": "1", "name": "熵为什么是状态函数", "def": "沿可逆路径，把每一小份吸热量除以传热时的绝对温度，再逐段累加，得到一个只依赖始末状态的差值。这个量叫熵，记作 S，单位 J/K。", "formula": "dS = δQ可逆 / T", "method": "克劳修斯等式指出沿可逆闭合循环，上面各段之和为零。所以两条可逆路径连接同样始末态时结果相同。实际过程不可逆时，可以另选可逆路径计算系统熵变。", "example": "可逆等温吸热 900 J，温度保持 300 K。温度恒定可提出积分，ΔS=900/300=3 J/K。", "zh": "可逆等温放热 800 J，温度 400 K。系统熵变是多少 J/K？", "answer": "-2", "why": "热量从系统流出，−800/400=−2。系统单独的熵可以减少。", "en": "Entropy as a state function", "note": "Evaluate entropy change along any reversible path between the same equilibrium states.", "question": "A system reversibly releases 800 J at 400 K. Find its entropy change in J/K."},
+      {"id": "1.14", "ch": "1", "name": "熵增与不可逆过程", "def": "把系统和所有参与交换的外界合成孤立整体。熵增原理说这个整体的熵不会减少。可逆时为零，不可逆时大于零。", "formula": "ΔS总 = ΔS系统 + ΔS外界 ≥ 0", "method": "对闭系，若传热处外界温度为 T外，过程满足 ΔS系统≥∫δQ/T外。等号或不等号的判断必须先说清边界。", "example": "600 J 热量从 600 K 热源传到 300 K 热源。高温端熵变 −1，低温端 +2，总熵变 +1 J/K。", "zh": "400 J 从 400 K 热源传向 200 K 热源，总熵变多少 J/K？", "answer": "1", "why": "−400/400+400/200=1，热量大小一样，除以不同温度后并不抵消。", "en": "Entropy production", "note": "For an isolated composite system, add the entropy changes of all parts. The sum cannot be negative.", "question": "400 J flows from a 400 K reservoir to a 200 K reservoir. Find the total entropy change in J/K."},
+      {"id": "1.15", "ch": "1", "name": "理想气体熵变与自由膨胀", "def": "气体向真空膨胀，外压为零。若容器绝热，气体既不吸热也不做功。理想气体的温度不变，但过程不可逆，不能直接用实际吸热除以温度。", "formula": "ΔS = Cᵥ ln(T₂/T₁) + nR ln(V₂/V₁)", "method": "选可逆路径计算。把 dU=T dS−p dV 移项，代入 dU=Cᵥ dT 与 p/T=nR/V，再分别积分。这里热容视作常数，适用固定物质量。", "example": "一摩尔理想气体绝热自由膨胀到原体积两倍，温度项为零，熵增 R ln 2。若环境温度 T₀ 固定，熵产生造成的可用功损失为 T₀ 乘总熵增。", "zh": "温度固定，末体积是初体积的 e² 倍。ΔS/(nR) 是多少？", "answer": "2", "why": "体积比取自然对数得 2。这一节归纳讲义 1.13–1.17 中的应用。", "en": "Free expansion", "note": "An ideal gas expanding into a vacuum in an insulated vessel keeps its temperature but gains entropy.", "question": "At fixed temperature an ideal gas expands by a volume factor of e². Find ΔS/(nR)."},
+      {"id": "2.0", "ch": "2", "name": "为什么要定义四种能量函数", "def": "描述同一份物质时，方便控制的量不同。内能 U 适合以熵 S 和体积 V 为自变量。要把体积换成压强，定义焓 H；要把熵换成温度，定义自由能 F。同时换两个就得到吉布斯函数 G。", "formula": "H=U+pV，F=U−TS，G=U+pV−TS", "method": "这四个函数统称热力学势。固定物质量、只考虑体积功时，定温定容平衡使 F 最小，定温定压平衡使 G 最小。比较前先确认外界固定了什么。", "example": "若 U=500 J、pV=100 J、TS=300 J，则 H=600 J，F=200 J，G=300 J。也可由 G=F+pV 验算。", "zh": "F=180 J，pV=70 J。G 为多少 J？", "answer": "250", "why": "G 比 F 多 pV，所以 180+70=250。", "en": "Thermodynamic potentials", "note": "At fixed temperature and pressure, stable equilibrium minimizes the Gibbs free energy under the usual closed-system constraints.", "question": "Given F=180 J and pV=70 J, find G in joules."},
+      {"id": "2.1", "ch": "2", "name": "从内能微分推出其余三式", "def": "对固定物质量的简单可压缩系统，在相邻平衡态间，内能的变化分成熵变化与体积变化两项。所谓自然变量，就是微分式中紧跟 d 的独立变量。", "formula": "dU=T dS−p dV", "method": "对 H=U+pV 用乘积求导，−p dV 和 +p dV 抵消，得 dH=T dS+V dp。对 F=U−TS 同理得 dF=−S dT−p dV。最后 dG=−S dT+V dp。", "example": "若压力固定，dp=0，最后一式只剩 dG=−S dT。于是定压时 G 对 T 的斜率为 −S。", "zh": "熵为 12 J/K，定压时 G 对 T 的偏导是多少 J/K？", "answer": "-12", "why": "看 dG 中 dT 前面的系数。负号来自减去 TS。", "en": "Natural variables", "note": "Read a partial derivative from the coefficient of the corresponding differential while holding the other variable fixed.", "question": "If S=12 J/K, find the temperature derivative of G at constant pressure in J/K."},
+      {"id": "2.1a", "ch": "2", "name": "麦克斯韦关系怎样推出来", "def": "对光滑的二元函数，先对第一个变量求导再对第二个求导，和反过来的结果一样。这叫混合偏导相等。热力学把它用于四个热力学势，得到四条麦克斯韦关系。", "formula": "若 df=A dx+B dy，则 (∂A/∂y)ₓ=(∂B/∂x)ᵧ", "method": "以 dF=−S dT−p dV 为例，A=−S，B=−p。把 −S 对 V 求导，把 −p 对 T 求导，负号抵消，得到定温时 S 对 V 的偏导等于定容时 p 对 T 的偏导。", "example": "再看 dG=−S dT+V dp。交叉求导得 (∂S/∂p)ₜ=−(∂V/∂T)ₚ。对 U、H 也用同样方法，可在公式速查对照四式。", "zh": "定压下 V 对 T 的变化率为 3，采用一致单位时，定温下 S 对 p 的变化率为多少？", "answer": "-3", "why": "dG 的两个系数符号相反，故为 −3。", "en": "Maxwell relations", "note": "Equate mixed partial derivatives of a smooth potential. Keep the signs of both coefficients.", "question": "The temperature derivative of V at fixed p is 3. In consistent units find the pressure derivative of S at fixed T."},
+      {"id": "2.2", "ch": "2", "name": "内能方程与焓方程", "def": "若要研究温度固定时体积对内能的影响，先在 dU 中把温度固定，再用麦克斯韦关系把熵的变化率改写成压强的变化率。", "formula": "(∂U/∂V)ₜ = T(∂p/∂T)ᵥ − p", "method": "由 dU=T dS−p dV 同除以 dV 并固定 T，第一项含 (∂S/∂V)ₜ。用上一节的关系代换即可。同理由 dH 得 (∂H/∂p)ₜ=V−T(∂V/∂T)ₚ。", "example": "理想气体有 (∂p/∂T)ᵥ=nR/V=p/T。代入得 T×p/T−p=0，说明定温改变体积不会改变内能。", "zh": "T=300 K，定容压强斜率为 2 Pa/K，p=500 Pa。定温内能对体积的偏导是多少 Pa？", "answer": "100", "why": "300×2−500=100。J/m³ 与 Pa 等价。", "en": "Internal energy equation", "note": "A Maxwell relation replaces an entropy derivative with a measurable pressure derivative.", "question": "At 300 K, pressure is 500 Pa and its constant-volume thermal slope is 2 Pa/K. Find the volume derivative of U at fixed T in Pa."},
+      {"id": "2.2a", "ch": "2", "name": "一般物质的热容差", "def": "定压升温时体积通常随温度变化。定容时这部分没有变化。因此可以通过膨胀和压缩的测量来求热容差。", "formula": "Cₚ−Cᵥ = TVα²/κₜ", "method": "把 S 写成 T、V 的函数。在定压路径上对温度求导并乘 T，得 Cₚ=Cᵥ+T(∂S/∂V)ₜ(∂V/∂T)ₚ。两个偏导分别等于 α/κₜ、Vα。", "example": "理想气体代入 α=1/T、κₜ=1/p 就得到 pV/T=nR，可用第一章结论检查符号。", "zh": "若 T、V、κₜ 保持相同，α 变成两倍，热容差变为几倍？", "answer": "4", "why": "α 在分子中是平方，2²=4。", "en": "Heat capacity difference", "note": "The difference between the two heat capacities depends on the square of the thermal expansion coefficient.", "question": "If the expansion coefficient doubles at the same T, V and compressibility, by what factor does the heat capacity difference change?"},
+      {"id": "2.3", "ch": "2", "name": "节流与绝热自由膨胀", "def": "节流指稳定流动的气体经过狭窄阻力区后压强降低。若装置绝热、无轴功、整体动能势能变化可忽略，流入和流出的单位质量焓相同。", "formula": "μⱼₜ = (∂T/∂p)ₕ = [T(∂V/∂T)ₚ−V]/Cₚ", "method": "μⱼₜ 称焦耳–汤姆孙系数。把 H 写成 T 和 p 的函数，令 dH=0，代入上一节焓方程并解出 dT/dp。若系数为正，压强下降时温度随之下降。", "example": "小范围内 μⱼₜ=2 K/MPa，压强降 0.5 MPa，温度变化约 −1 K。绝热自由膨胀固定的是内能，别套用等焓条件。", "zh": "理想气体焓只依赖温度，节流后的温度变化是多少 K？", "answer": "0", "why": "理想气体 H 不变且热容为正，T 不变。MPa 是百万帕。", "en": "Throttling", "note": "Steady adiabatic throttling conserves specific enthalpy when shaft work and changes in kinetic and potential energies are negligible.", "question": "Find the temperature change in K for an ideal gas in such a throttling process."},
+      {"id": "2.4", "ch": "2", "name": "从偏导恢复完整函数", "def": "已知某个方向的偏导，可以沿该变量积分。积分时暂时固定的其他变量，最后可以出现在积分常数中。还要用另一个条件把这部分确定下来。", "formula": "若 (∂U/∂V)ₜ = a/V²，则 U = −a/V + f(T)", "method": "把 a 当常数。因为 −1/V 的导数是 1/V²，第一项积分得到 −a/V。而任何只依赖 T 的项对 V 求导都为零，所以必须留下 f(T)。", "example": "若又知定容热容恒为 3，则 f 对 T 的导数为 3，因此 f=3T+常数。代回两个偏导分别检查。", "zh": "在一致单位下 U=−4/V+3T，固定 V 时 T 升高 2，内能增加多少？", "answer": "6", "why": "第一项固定，只有 3T 变化，3×2=6。", "en": "Recovering a state function", "note": "When integrating a partial derivative, the integration constant can depend on the variables held fixed.", "question": "Given U=−4/V+3T in consistent units, find ΔU when T rises by 2 at fixed V."},
+      {"id": "2.5", "ch": "2", "name": "特性函数与辐射能量", "def": "当热力学势用自己的自然变量完整给出时，求偏导就能恢复其他热力学量，这样的表达叫特性函数。例如 F(T,V) 给出 S 和 p。", "formula": "S=−(∂F/∂T)ᵥ，p=−(∂F/∂V)ₜ", "method": "设热辐射的单位体积能量为 u(T)，总能量 U=uV，压强 p=u/3。代入内能方程得 u=T(du/dT)/3−u/3。整理为 du/u=4dT/T。", "example": "积分得 ln(u₂/u₁)=4ln(T₂/T₁)，故 u 随绝对温度的四次方增长。这一步只确定比例，不能推出比例常数。", "zh": "绝对温度变为 2 倍，平衡热辐射能量密度变为几倍？", "answer": "16", "why": "温度比取四次方，2⁴=16。", "en": "Characteristic functions", "note": "A potential expressed in its natural variables determines other properties through differentiation.", "question": "By what factor does the energy density of equilibrium radiation increase when absolute temperature doubles?"},
+      {"id": "3.1", "ch": "3", "name": "平衡为什么还要检查稳定性", "def": "均匀物质中，温度、压强等性质处处相同。若小扰动后系统有恢复趋势，称为稳定平衡。极值点的一阶变化可以为零，还要看曲线向哪边弯。", "formula": "孤立系平衡时熵取最大值", "method": "在普通非临界单相区，稳定性要求 Cᵥ>0、(∂p/∂V)ₜ<0。前者保证吸热升温，后者表示等温压缩会提高内部压强。定温定压要比较 G 的大小。", "example": "若某点附近熵 S=S₀−3x²，x 表示偏离平衡的程度，向两边偏离都使熵减小，因此 x=0 是局部最大点。", "zh": "S=10−2x²。x 从 0 变成 1 时熵变化多少？", "answer": "-2", "why": "末值 8，初值 10。熵降低说明偏移方向不利于孤立系自发发展。", "en": "Stability criteria", "note": "A stable isolated equilibrium is an entropy maximum under the allowed variations.", "question": "If S=10−2x², what is the change in S when x goes from 0 to 1?"},
+      {"id": "3.2", "ch": "3", "name": "化学势与物质交换", "def": "允许物质进出时，只写温度、压强还不足以确定总能量。固定温度和压强，每多一点物质引起的 G 变化率叫化学势，符号 μ 读“缪”。", "formula": "dG = −S dT + V dp + μ dn", "method": "本章 n 是摩尔数，μ 的单位为 J/mol。单一均匀物质在同一温度和压强下，物质的量加倍，G 也加倍，所以 G=n g，g 是每摩尔的吉布斯函数。对 n 求偏导就得到 μ=g。", "example": "若 G=1200 J、n=3 mol，μ=400 J/mol。换成单粒子记号时，用 N 表示粒子总数，μ 改为每个粒子的化学势，数值不能照抄。", "zh": "均匀单元系 G=1500 J、n=5 mol。摩尔化学势是多少 J/mol？", "answer": "300", "why": "定温定压下 G 与 n 成正比，1500÷5=300。", "en": "Chemical potential", "note": "For a homogeneous one-component phase, the molar chemical potential equals the Gibbs free energy per mole.", "question": "A pure homogeneous phase has G=1500 J and contains 5 mol. Find its chemical potential in J/mol."},
+      {"id": "3.2a", "ch": "3", "name": "开系的巨热力学势", "def": "在温度、体积和化学势给定时，系统可以交换粒子。为把粒子数换成化学势作自变量，从自由能中减掉 μn，得到巨热力学势 J。这里字母 J 表示函数。", "formula": "J=F−μn，dJ=−S dT−p dV−n dμ", "method": "从 dF=−S dT−p dV+μ dn 出发，减去 d(μn)=μ dn+n dμ。两个 μ dn 抵消，剩下 −n dμ。", "example": "均匀单元系 G=μn，且 F=G−pV，因此 J=−pV。若压强 100 kPa、体积 2 L，就得到 −200 J。", "zh": "均匀单元系 p=120 kPa，V=3 L，巨热力学势为多少焦耳？", "answer": "-360", "why": "J=−pV。小心负号，单位 kPa·L 等于焦耳。", "en": "Grand potential", "note": "Subtract the chemical potential times the amount of substance from the Helmholtz free energy.", "question": "For a homogeneous bulk system at 120 kPa occupying 3 L, find the grand potential in joules."},
+      {"id": "3.3", "ch": "3", "name": "相与共存条件", "def": "单元系只含一种独立组分。内部性质均匀、与其他部分有明确界面的区域称为相。相图用温度和压强标出哪些相能稳定存在。", "formula": "两相平衡时 T₁=T₂，p₁=p₂，μ₁=μ₂", "method": "忽略曲面张力和外场差别。固定 T、p，把少量物质 dn 从第一相移到第二相，ΔG≈(μ₂−μ₁)dn。只要两者不等，就有降低 G 的转移方向。", "example": "若 μ₁=500、μ₂=470 J/mol，转移 0.1 mol 时总 G 约变 −3 J。三相点处三个相的化学势都相等。", "zh": "两相平衡，第一相化学势为 360 J/mol。第二相是多少？", "answer": "360", "why": "能自由交换同种物质的平衡相具有相同化学势。", "en": "Phase equilibrium", "note": "Coexisting phases of a pure substance have equal chemical potentials at equilibrium.", "question": "If one phase has chemical potential 360 J/mol, what is the value in the coexisting phase?"},
+      {"id": "3.4", "ch": "3", "name": "共存线的斜率", "def": "在相图上，一条线上的每一点都允许特定两相同时平衡，这条线叫共存线。恒温恒压相变时每摩尔吸收的热叫摩尔潜热 L。v 是每摩尔体积。", "formula": "dp/dT = L / (T Δv)", "method": "沿共存线两相 μ 的变化也相等。写出 dμ=−s dT+v dp，其中 s 是摩尔熵。相减得 Δv dp=Δs dT。再用可逆相变 L=TΔs，得到克拉珀龙方程。", "example": "若汽化时蒸气近似理想气体，忽略液体体积，则 Δv≈RT/p，得 d ln p/dT≈L/(RT²)。L 近似不变时可直接积分。", "zh": "L=6000 J/mol，T=300 K，Δv=0.01 m³/mol。斜率是多少 Pa/K？", "answer": "2000", "why": "6000÷(300×0.01)=2000。若 L 为正而 Δv 为负，斜率会变负。", "en": "Clapeyron equation", "note": "The slope of a coexistence curve equals the entropy change divided by the volume change for the transition.", "question": "Given L=6000 J/mol, T=300 K and Δv=0.01 m³/mol, find dp/dT in Pa/K."},
+      {"id": "3.5", "ch": "3", "name": "气液临界点", "def": "实际粒子有体积也会相互吸引。范德瓦耳斯方程用 b 表示不可用的摩尔体积，用 a 描述吸引导致的压强降低。v 是摩尔体积。", "formula": "p = RT/(v−b) − a/v²", "method": "临界点处气液差异消失。固定 T，压强曲线在该点既水平又改变弯曲方向。一阶导 −RT/(v−b)²+2a/v³ 和二阶导 2RT/(v−b)³−6a/v⁴ 同时为零。", "example": "两式分别解出 RT 再相等，得 2v=3(v−b)，即 v临=3b。代回得 T临=8a/(27Rb)，p临=a/(27b²)。", "zh": "若 b=0.04 L/mol，临界摩尔体积是多少 L/mol？", "answer": "0.12", "why": "由 3b 得 0.12。临界体积仍大于排除体积。", "en": "Critical point", "note": "At the critical point of a van der Waals gas, the first two volume derivatives of pressure vanish along the isotherm.", "question": "For b=0.04 L/mol, find the critical molar volume in L/mol."},
+      {"id": "3.7", "ch": "3", "name": "相变按什么分类", "def": "观察固定压强下摩尔吉布斯函数 g 随温度的变化。两相交点 g 相等。若斜率不同，摩尔熵 s=−(∂g/∂T)ₚ 就会跳变。", "formula": "L=TΔs，一级相变可有非零潜热", "method": "一级相变指 g 的一阶导数不连续。按经典埃伦费斯特分类，二级相变的一阶导数连续，二阶导数发生有限跃变。沿线令两相的 ds 和 dv 分别相等，可得两条斜率公式。", "example": "用摩尔定压热容 cₚ，两式为 dp/dT=Δcₚ/(TvΔα) 和 dp/dT=Δα/Δκₜ。要求相应分母非零。现代连续相变还可能出现发散。", "zh": "相变温度 400 K，摩尔熵跳变 3 J/(mol·K)。潜热多少 J/mol？", "answer": "1200", "why": "温度乘熵差，400×3=1200。", "en": "Order of a phase transition", "note": "A jump in molar entropy at a nonzero transition temperature implies nonzero latent heat.", "question": "At 400 K the molar entropy increases by 3 J/(mol K). Find the latent heat in J/mol."},
+      {"id": "3.10", "ch": "3", "name": "热力学第三定律", "def": "前面通过积分计算熵的差值。若要给熵确定一个绝对起点，还需要约定零温极限。第三定律的普朗克表述适用于具有唯一基态的完美晶体。", "formula": "当 T 趋于 0 K 时，S 趋于 0", "method": "基态指能量最低的状态。若一条定压路径没有相变，从零温到 T 的熵为沿途 Cₚ/T 的积分；若跨过一级相变，还要加每次的潜热除以相变温度。", "example": "若低温下 Cₚ=aT³，则 Cₚ/T=aT²，积分得 S=aT³/3。零温极限为零。存在多种等能基态时要检查残余熵。", "zh": "低温下 S=aT³/3，温度翻倍且仍在适用范围内，熵变为几倍？", "answer": "8", "why": "2³=8。这里比较的是两个熵值之比。", "en": "Third law", "note": "For a perfect crystal with a unique ground state the entropy approaches zero as temperature approaches absolute zero.", "question": "If S=aT³/3, by what factor does S change when T doubles within the low-temperature regime?"},
+      {"id": "6.1", "ch": "6", "name": "用位置和动量描述粒子", "def": "宏观量描述整体，微观量描述粒子。经典力学中，一个自由粒子的位置需要三个坐标。动量是质量 m 乘速度，也有三个分量。本节 p 表示动量大小，压强另行说明。", "formula": "单粒子相空间维数 = 2r", "method": "r 是独立位置坐标的个数，称为自由度。每个位置坐标配一个动量坐标。把这些数合成一个点，得到描述单粒子的 μ 空间。这里 μ 只是空间名称。", "example": "若运动限于平面，需要 x、y、pₓ、pᵧ 四个数，所以相空间是四维。三维自由粒子则需要六个数。", "zh": "只能沿一条直线运动的粒子，相空间有几维？", "answer": "2", "why": "一个位置和一个动量，共两个独立坐标。", "en": "Single-particle phase space", "note": "Each independent position coordinate is paired with a momentum coordinate.", "question": "What is the phase-space dimension for one particle moving along a line?"},
+      {"id": "6.2", "ch": "6", "name": "能级、简并度和态密度", "def": "量子力学中允许的能量值称为能级。不同状态可以有相同能量。某能级上独立状态的数目叫简并度 g。态密度 D 表示每单位能量区间内有多少状态。", "formula": "小区间的态数 ≈ D(ε) Δε", "method": "ε 读作艾普西隆，表示单粒子能量。三维中每个空间量子态对应约 h³ 的相空间体积，h 为普朗克常数。若每个空间态还可有两种自旋取向，计数再乘 2。", "example": "非相对论自由粒子的 ε=p²/(2m)。动量球内状态数正比于 p³，因此能量低于 ε 的态数正比于 ε 的 3/2 次方。对 ε 求导，态密度正比于 √ε。", "zh": "能量从 ε 变为 9ε，三维自由粒子态密度变为几倍？", "answer": "3", "why": "开平方得 3。注意累计态数和单位能量内的态数不同。", "en": "Density of states", "note": "The density of states counts states per unit energy interval. It is the derivative of the cumulative state count.", "question": "For a free nonrelativistic particle in three dimensions, by what factor does the density of states change from ε to 9ε?"},
+      {"id": "6.3", "ch": "6", "name": "多粒子的微观状态", "def": "微观状态要求把整个系统的状态指定清楚。近独立表示相互作用对总能量的贡献可近似忽略。用 aᵢ 表示第 i 个能级上的粒子数，称为占据数。", "formula": "N=Σᵢ aᵢ，E=Σᵢ aᵢ εᵢ", "method": "N 为粒子总数，E 为总能量。同一组占据数可能对应多种具体微观状态。例如两颗可区分的粒子各占一个能级，交换粒子后占据数未变，微观状态却变了。", "example": "能级 0、2、5 上分别有 3、1、2 颗粒子，则 N=6，E=3×0+1×2+2×5=12。", "zh": "能级 1、4 上分别有 3、2 颗粒子。总能量是多少？", "answer": "11", "why": "能量按粒子数加权求和。3×1+2×4=11，不需要除以粒子数。", "en": "Microstates and occupations", "note": "Multiply each energy level by its occupation number and sum to obtain the total energy of independent particles.", "question": "Levels 1 and 4 contain three and two particles respectively. Find the total energy."},
+      {"id": "6.4", "ch": "6", "name": "等概率原理与熵", "def": "在平衡孤立系统中，把满足约束且可达的微观状态看作等可能。用 Ω 表示这些状态的总数。一个宏观结果出现的概率取决于有多少微观状态给出它。", "formula": "S = k ln Ω", "method": "k 是玻尔兹曼常数，约为 1.381×10⁻²³ J/K。两个独立系统的状态数相乘，对数能把乘法变成加法，因而熵可以相加。", "example": "若 Ω 从 4 增到 12，熵的变化为 k(ln12−ln4)=k ln3。每个状态等可能，不代表每组占据数等可能。", "zh": "系统有 8 个等可能微观态，其中 2 个对应结果甲。甲的概率是多少？", "answer": "0.25", "why": "有利状态数除以总数，2/8=0.25。", "en": "Equal a priori probabilities", "note": "All accessible microstates of an isolated system in equilibrium are assigned equal probabilities.", "question": "Two out of eight equally likely microstates yield outcome A. Find its probability."},
+      {"id": "6.5", "ch": "6", "name": "分布与最概然分布", "def": "列出每个能级上有多少粒子就是一个分布。能实现某分布的微观状态数叫该分布的统计权重。权重最大的分布叫最概然分布。", "formula": "可区分粒子的权重 = N! × ∏ᵢ (gᵢ 的 aᵢ 次方 / aᵢ!)", "method": "大写 Π 表示把各项相乘。先将 N 个粒子分组，除掉同组内重复的排列。每个粒子再在本级 gᵢ 个态中任选一个。比较权重时要符合题目给的粒子数和能量约束。", "example": "四颗可区分粒子，各选两个等能状态之一。左边有 0、1、2、3、4 颗时，权重依次为 1、4、6、4、1。中间分布最可能。", "zh": "四颗可区分粒子中恰好一颗在左态，有几种选法？", "answer": "4", "why": "从四颗中选出那一颗，其余都去右边，C(4,1)=4。", "en": "Most probable distribution", "note": "The distribution with the greatest multiplicity is the most probable under the specified constraints.", "question": "Four distinguishable particles each occupy either the left or right state. How many arrangements have exactly one on the left?"},
+      {"id": "6.6", "ch": "6", "name": "玻尔兹曼因子从哪里来", "def": "热平衡时，高能量的单个状态通常较少被占据。用 β=1/(kT) 表示温度的倒数乘常数。这里 β 的单位是能量的倒数。", "formula": "aᵢ 正比于 gᵢ exp(−βεᵢ)", "method": "从上一节的权重取对数。大数时用 ln(a!)≈a ln a−a。要同时固定 N 和 E，就从对数中减去 αΣaᵢ 和 βΣaᵢεᵢ，再对每个 aᵢ 求导令零。这两个用来施加限制的系数叫拉格朗日乘子。", "example": "求导得 ln gᵢ−ln aᵢ−α−βεᵢ=0，所以 aᵢ=gᵢ exp(−α−βεᵢ)。比较两级时共同的 exp(−α) 抵消。", "zh": "两级简并度相等，能量差为 kT ln 2。高能级与低能级的占据数之比是多少？", "answer": "0.5", "why": "比值 exp(−ln2)=1/2。能量差越大，高能级越难占据。", "en": "Boltzmann factor", "note": "For equally degenerate levels, the population ratio depends exponentially on the energy gap divided by kT.", "question": "For two equally degenerate levels separated by kT ln 2, find the upper-to-lower population ratio."},
+      {"id": "6.7", "ch": "6", "name": "玻色子与费米子的计数", "def": "同种不可区分粒子交换编号不产生新状态。玻色子允许多颗处于同一个单粒子态。费米子服从泡利不相容原理，一个完整单粒子态最多放一颗。", "formula": "玻色计数 C(g+a−1,a)，费米计数 C(g,a)", "method": "一个能级有 g 个态，要放 a 颗粒子。玻色计数可把 a 个占位符用 g−1 道分隔线分组。费米计数直接从 g 个态选 a 个；若 a>g 就无解。", "example": "两个态放两颗玻色子，占据写法有 (2,0)、(1,1)、(0,2)。换成费米子只能是 (1,1)。", "zh": "3 个态放 2 颗相同费米子，有几种选法？", "answer": "3", "why": "C(3,2)=3。选出一个空位也得到相同结果。", "en": "Bose and Fermi counting", "note": "Identical fermions can occupy each complete single-particle state at most once. Bosons can share a state.", "question": "How many ways can two identical fermions occupy three distinct states?"},
+      {"id": "6.8", "ch": "6", "name": "三种分布何时接近", "def": "把一个能级上的平均粒子数除以简并度，就得到每个单粒子态的平均占据 f。令 x=(ε−μ)/(kT)，此处 μ 是每粒子的化学势。", "formula": "玻色 f=1/(eˣ−1)，费米 f=1/(eˣ+1)", "method": "英文 BE 表示玻色–爱因斯坦，FD 表示费米–狄拉克，MB 表示麦克斯韦–玻尔兹曼。若 eˣ 远大于 1，加减 1 的影响很小，两者都接近经典值 e⁻ˣ。", "example": "若 eˣ=10，玻色为 1/9，费米为 1/11，经典为 1/10。把指数提高到 100，三者更接近。", "zh": "若 eˣ=4，费米平均占据是多少？", "answer": "0.2", "why": "费米分母加 1，所以是 1/(4+1)。平均值可以是小数，单次占据只能是 0 或 1。", "en": "Classical limit", "note": "Both quantum distributions approach the classical exponential when the mean occupation of each state is small.", "question": "If exp[(ε−μ)/(kT)]=4, find the mean Fermi occupation."},
+      {"id": "7.1", "ch": "7", "name": "配分函数与平均能量", "def": "每个状态取一个正权重 exp(−βε)。把所有权重加起来叫配分函数 Z。下标 1 表示只对一个粒子的可能状态求和。除以 Z₁ 就得到概率。", "formula": "Z₁=Σᵢ gᵢ exp(−βεᵢ)", "method": "对 β 求导时，每个指数项带出 −εᵢ。再除以 Z₁ 就完成归一化。于是单粒子平均能量为 −∂ln Z₁/∂β，前提是能级不显含 β，固定体积。", "example": "两能级各只有一个态，能量 0 和 ε，权重为 1 和 1/3。Z₁=4/3，高能概率为 1/4，平均能量为 ε/4。", "zh": "基态权重为 1，另有两个激发态各重 0.5。Z₁ 是多少？", "answer": "2", "why": "把每个独立态各算一次，1+0.5+0.5=2。", "en": "Partition function", "note": "Sum the Boltzmann weights of all states, counting degeneracy once. Its logarithmic derivative gives the mean energy with a minus sign.", "question": "One ground state has weight 1. Two excited states each have weight 0.5. Find the single-particle partition function."},
+      {"id": "7.2", "ch": "7", "name": "从配分函数求压强", "def": "自由粒子可处的位置越多，可用状态越多。经典理想气体的单粒子配分函数与体积成正比。把与体积无关的部分记成 b(T)。", "formula": "p = NkT (∂ln Z₁/∂V)ₜ", "method": "Z₁=Vb(T)，因此 ln Z₁=ln V+ln b(T)。固定 T 对 V 求导，第二项为零，第一项为 1/V。于是 p=NkT/V。", "example": "若体积加倍，配分函数也加倍，但对数的斜率减半，所以温度和粒子数固定时压强减半。", "zh": "NkT=600 J，体积 3 m³，压强多少 Pa？", "answer": "200", "why": "600/3=200。粒子数 N 搭配 k，摩尔数 n 搭配 R。", "en": "Pressure from the partition function", "note": "At fixed temperature the one-particle translational partition function is proportional to volume.", "question": "For an ideal gas with NkT=600 J and volume 3 m³, find the pressure in Pa."},
+      {"id": "7.3", "ch": "7", "name": "速度分量与速率分布", "def": "速度有方向，速率 v 只有大小且不小于零。三维速度空间里，相同速率的点构成球面。半径越大，相同厚度球壳内可选方向对应的体积越大。", "formula": "速率密度正比于 v² exp[−mv²/(2kT)]", "method": "指数来自平动动能 mv²/2；v² 来自球壳面积。两项竞争使曲线先升后降。最大处的速率叫最概然速率，令对数的导数 2/v−mv/(kT)=0 得 v最=√(2kT/m)。", "example": "平均速率是 √(8kT/(πm))，方均根速率是先平均 v² 再开方，等于 √(3kT/m)。三者从小到大依次是最概然、平均、方均根。", "zh": "质量不变，绝对温度提高到原来的 4 倍，最概然速率变为几倍？", "answer": "2", "why": "速率随温度平方根变化。各方向平均速度可以是零，平均速率却大于零。", "en": "Maxwell speed distribution", "note": "The most probable speed maximizes the speed density. It scales with the square root of absolute temperature.", "question": "At fixed mass the temperature quadruples. By what factor does the most probable speed change?"},
+      {"id": "7.4", "ch": "7", "name": "能量均分定理", "def": "在经典热平衡条件下，能量中每个独立的平方项平均贡献 kT/2。平方项指某个独立变量的二次方乘常系数。", "formula": "每粒子平均能量 = 有效平方项数 × kT/2", "method": "三维平动动能是 m(vₓ²+vᵧ²+v_z²)/2，含三个平方项。一个简谐振动模式还含动能和势能两个平方项，充分激发后贡献 kT。", "example": "只考虑平动的单原子理想气体，每个粒子贡献 3kT/2，N 个粒子总内能为 3NkT/2。", "zh": "每粒子有五个有效平方项，平均能量是 kT 的几倍？", "answer": "2.5", "why": "五项各给一半。量子能级间距很大时不能直接套用均分定理。", "en": "Equipartition theorem", "note": "Each independent quadratic term in the classical energy contributes half of kT on average.", "question": "With five active quadratic terms per particle, find the mean energy in units of kT."},
+      {"id": "7.5", "ch": "7", "name": "理想气体热容与冻结", "def": "两个原子组成的分子除整体运动外还可以转动和振动。若相邻能级间隔远大于 kT，该运动很难被激发，对热容贡献很小，称为冻结。", "formula": "摩尔定容热容 = 有效平方项数 × R/2", "method": "三维平动给 3 项。线形双原子分子常温下通常有 2 个有效转动项，振动可能冻结。若随温度有效项不变，内能对 T 的导数就是相应热容。", "example": "平动和转动有效时，定容为 5R/2，定压多 R，得 7R/2。两者相除 γ=7/5。", "zh": "若一种振动模式也充分激发，定容摩尔热容为 R 的多少倍？", "answer": "3.5", "why": "振动增加动能和势能两项，总数 7 项，7/2=3.5。", "en": "Frozen degrees of freedom", "note": "A mode with a large energy gap compared with kT is hard to excite and contributes little to heat capacity.", "question": "A diatomic gas has three translational, two rotational and one fully excited vibrational mode. Find its molar constant-volume heat capacity in units of R."},
+      {"id": "7.6", "ch": "7", "name": "不可分辨性与吉布斯佯谬", "def": "对同种理想气体，若只交换两粒子的编号就重复计数，所得熵会出现不合理的混合项。这个矛盾叫吉布斯佯谬。", "formula": "稀薄同种气体 Z(N) = Z₁ᴺ/N!", "method": "上式左边指 N 粒子总配分函数。除去 N! 种重复编号，再由 F=−kT ln Z、S=(U−F)/T 求熵。用 ln N!≈N ln N−N 就出现体积与粒子数之比 V/N。", "example": "相同气体在同温、同压下去掉隔板，V 和 N 都变成两倍，V/N 保持不变。每粒子熵不变，总熵等于两侧原熵之和。", "zh": "上述相同气体仅去除隔板，混合熵变为多少 J/K？", "answer": "0", "why": "没有新的可区分物质成分。同温同压的两种不同气体不能直接用这个结论。", "en": "Gibbs paradox", "note": "Permuting identical particles does not produce additional physical states. Correcting the count restores extensivity.", "question": "Remove a partition between samples of the same ideal gas at equal pressure and temperature. Find the entropy of mixing in J/K."},
+      {"id": "7.7", "ch": "7", "name": "固体的爱因斯坦模型", "def": "把固体中的每个原子看成能沿三个方向振动的粒子。爱因斯坦模型假定所有这些振动的频率都相同。每个振动能级间距为 hν，其中 ν 是频率。", "formula": "x=hν/(kT)，Cᵥ=3Nk x²eˣ/(eˣ−1)²", "method": "一个振动模式的平均热激发能为 hν/(eˣ−1)。乘 3N 后对 T 求导得到热容。与温度无关的零点能对导数没有贡献。", "example": "高温时 x 很小，eˣ−1 近似 x，所以热容趋于 3Nk。低温时 x 很大，热容按指数减小，这与实际低温常见的 T³ 规律有差别。", "zh": "一摩尔该模型固体在高温极限下，热容为 R 的几倍？", "answer": "3", "why": "每原子三个振动方向，每方向充分激发时给 k，合起来每摩尔 3R。", "en": "Einstein solid", "note": "The Einstein model assigns the same frequency to all independent vibrational modes. Each atom contributes three modes.", "question": "Find the high-temperature molar heat capacity of an Einstein solid in units of R."},
+      {"id": "8.1", "ch": "8", "name": "从占据数算热力学量", "def": "平均占据 fᵢ 是一个单粒子态平均有几颗粒子。若一层能量有 gᵢ 个状态，整层平均粒子数就是 gᵢfᵢ。不同能级的贡献可以相加。", "formula": "N平均=Σᵢ gᵢfᵢ，U=Σᵢ εᵢgᵢfᵢ", "method": "先按系统选用玻色或费米分布，再用粒子数条件确定化学势。能级非常密时，可用态密度乘微小能量宽度替代每一小段的态数。", "example": "两层能量为 0、4，简并度为 2、3，平均占据为 0.5、0.25。平均粒子数为 1+0.75=1.75，内能为 4×0.75=3。", "zh": "能量为 5 的一层有 4 个态，每态平均占据 0.3。该层能量贡献是多少？", "answer": "6", "why": "先乘 4×0.3 得平均粒子数 1.2，再乘能量 5。", "en": "Quantum averages", "note": "The mean number at a level equals its degeneracy times the mean occupation of a single state.", "question": "A level of energy 5 has four states with mean occupation 0.3 each. Find its contribution to the total energy."},
+      {"id": "8.2", "ch": "8", "name": "量子效应何时明显", "def": "把数密度记为 ρ=N/V。粒子的热运动对应一个长度尺度，叫热德布罗意波长 λ。平均每个这种尺度的体积里有多少粒子，可以衡量量子效应。", "formula": "λ=h/√(2πmkT)，简并参数=ρλ³/g", "method": "g 是内部态数。参数远小于 1 时接近经典气体。保留第一个小修正叫弱简并近似。同密度和温度下，理想费米气体压强略高于经典值，理想玻色气体略低。", "example": "固定密度和粒子种类，温度升到原来的 4 倍，λ 减半，λ³ 变为 1/8，量子统计修正减弱。", "zh": "温度固定，数密度增为三倍，简并参数变为几倍？", "answer": "3", "why": "该参数与数密度成正比。这里讨论统计效应，不需要额外假设粒子间有真实斥力。", "en": "Weak degeneracy", "note": "Quantum corrections become important when the thermal wavelength is comparable to the interparticle distance.", "question": "At fixed temperature and particle species the number density triples. By what factor does the degeneracy parameter change?"},
+      {"id": "8.3", "ch": "8", "name": "玻色–爱因斯坦凝聚", "def": "三维均匀理想玻色气体在足够低的温度下，激发态能容纳的平均粒子总数有上限。多出的粒子大量占据能量最低的单粒子态，称为玻色–爱因斯坦凝聚，简称 BEC。", "formula": "T≤T临 时，N₀/N=1−(T/T临)^(3/2)", "method": "N₀ 为基态粒子数，T临 为刚出现宏观凝聚的温度。激发态最多容纳的粒子数正比于 T 的 3/2 次方。用临界点全部粒子恰可处于激发态的条件定比例。", "example": "若 T/T临=1/4，先开平方得 1/2，再立方得 1/8。激发态占 1/8，基态占 7/8。", "zh": "T=T临 时，按该极限公式基态比例是多少？", "answer": "0", "why": "代入得 1−1=0。超过临界温度不能继续套出负比例。", "en": "Bose–Einstein condensation", "note": "Below the critical temperature a macroscopic fraction of the particles occupies the ground state in a uniform three-dimensional ideal Bose gas.", "question": "At the critical temperature, what is the condensate fraction in the thermodynamic limit?"},
+      {"id": "8.4", "ch": "8", "name": "光子气体与热辐射", "def": "光子是电磁场的能量量子，每个频率 ν 的光子能量为 hν。平衡热辐射可吸收和产生光子，总数没有固定约束，所以化学势为零。", "formula": "平均占据=1/[exp(hν/kT)−1]", "method": "光子属于玻色子。三维空间的频率态密度正比于 ν²，乘每个光子的能量和平均占据，就得到随频率变化的普朗克能谱。", "example": "积分时令 x=hν/(kT)。ν³ 贡献 T³，dν 再带出一个 T，所以能量密度 u 正比于 T⁴。光压 p=u/3，熵密度为 4u/(3T)。", "zh": "若辐射能量密度为 12 J/m³，光压多少 Pa？", "answer": "4", "why": "12÷3=4。能量密度和压强量纲相同。", "en": "Photon gas", "note": "Equilibrium photons have zero chemical potential because their number is not conserved.", "question": "For radiation of energy density 12 J/m³, find the pressure in Pa."},
+      {"id": "8.5", "ch": "8", "name": "费米能与零温电子气", "def": "电子是费米子。绝对零度下，电子从最低能态依次填充，每个完整量子态只能占一颗。填充到的最高能量叫费米能 εF。", "formula": "εF=ℏ²(3π²ρ)^(2/3)/(2m)", "method": "ℏ 读约化普朗克常数，等于 h/(2π)。对三维自由电子，每个空间态有两种自旋。态密度随 √ε 增长，积分到 εF 后，粒子数正比于 εF 的 3/2 次方。", "example": "零温平均能量为能量加权积分除以态数积分，(2/5)εF^(5/2) 除以 (2/3)εF^(3/2)，得到 3εF/5。", "zh": "费米能为 10 eV，零温平均能量为多少 eV？", "answer": "6", "why": "eV 是电子伏特，一种能量单位。平均能量是最高填充能量的 3/5。", "en": "Fermi energy", "note": "At zero temperature electrons fill the available states in order of increasing energy up to the Fermi energy.", "question": "For a three-dimensional free nonrelativistic electron gas at zero temperature with Fermi energy 10 eV, find the mean energy per electron in eV."},
+      {"id": "8.5a", "ch": "8", "name": "电子气的压强与低温热容", "def": "零温时电子仍占据大量非零动量态，因此仍有压强。费米温度 TF=εF/k 衡量电子开始显著受热激发的温度尺度。", "formula": "零温 p=2U/(3V)=2ρεF/5", "method": "当 T 远低于 TF，只有靠近费米能的一小部分电子有可用空态，能轻易吸热。比例约为 T/TF，故电子热容近似正比于 T。", "example": "更精确的低温结果是 Cᵥ≈π²NkT/(2TF)。典型金属室温远低于费米温度，所以不能直接套经典单原子气体的热容。", "zh": "保持电子数和体积不变，在低温近似内温度变三倍，电子热容变几倍？", "answer": "3", "why": "低温公式中只有 T 随温度变化。这里单指自由电子贡献。", "en": "Electronic heat capacity", "note": "At low temperatures only electrons close to the Fermi energy can be thermally excited.", "question": "In the low-temperature limit, by what factor does the electronic heat capacity change if T triples at fixed density and particle number?"},
+      {"id": "9.1", "ch": "9", "name": "系统相空间与刘维尔定理", "def": "第六章用六个数描述一个三维自由粒子。现在把 N 个粒子的坐标和动量都放在一起，用一个点描述整个系统。这个空间叫 Γ 空间，Γ 读作伽马。", "formula": "三维 N 粒子系统的相空间维数 = 6N", "method": "设想很多满足同样宏观条件的系统副本，合称系综。它们的代表点在相空间中形成分布，ρ 表示单位相空间体积内的概率。按哈密顿力学演化时，沿代表点运动的概率密度保持不变，这就是刘维尔定理。", "example": "同一团代表点可以改变形状，同时保持相空间体积。沿轨迹密度不变，不等于在一个固定坐标处永远看到相同密度。", "zh": "4 颗无额外约束的三维粒子，完整相空间有多少维？", "answer": "24", "why": "每颗有 3 个位置和 3 个动量分量，一共 6×4。", "en": "Liouville’s theorem", "note": "The phase-space density is constant along a Hamiltonian trajectory. A point in the full phase space represents a whole system.", "question": "Find the full phase-space dimension for four unconstrained particles in three dimensions."},
+      {"id": "9.2", "ch": "9", "name": "微正则系综", "def": "先问系统能与外界交换什么。孤立系统的粒子数 N、体积 V 和能量 E 都固定。所有满足这些约束的副本组成微正则系综。", "formula": "允许的状态中 Pᵢ=1/Ω", "method": "计算时通常数能量在 E 到 E+ΔE 的很窄范围内的状态，这个范围叫能壳。壳外概率为零，壳内状态等可能。Ω 是壳内的状态总数。", "example": "壳内共 20 个态，其中 5 个满足某个条件。该条件的概率为 5×1/20=0.25。", "zh": "若能壳内有 50 个等可能态，指定其中一个的概率是多少？", "answer": "0.02", "why": "按等概率原理，每个态对应 1/50。", "en": "Microcanonical ensemble", "note": "An isolated equilibrium system has fixed energy, volume and particle number. Accessible states are equally likely.", "question": "There are 50 accessible microstates. Find the probability of one specified microstate."},
+      {"id": "9.3", "ch": "9", "name": "从微观态数得到温度", "def": "固定体积和粒子数，增加能量会改变允许的状态数。熵随能量增加的斜率可以用来定义绝对温度。", "formula": "1/T=(∂S/∂E)ᵥ,ₙ", "method": "对固定粒子数，从 dE=T dS−p dV 解出 dS=(1/T)dE+(p/T)dV。因此能量方向的斜率给 1/T，体积方向的斜率给 p/T。再把 S=k ln Ω 代入。", "example": "若某处熵对能量的斜率为 0.004 K⁻¹，温度等于它的倒数，即 250 K。上标 −1 表示倒数。", "zh": "斜率为 0.005 K⁻¹ 时，温度多少 K？", "answer": "200", "why": "T=1/0.005=200。先确认固定的是体积和粒子数。", "en": "Temperature from entropy", "note": "At fixed volume and particle number, the energy derivative of entropy is the reciprocal of temperature.", "question": "The entropy slope is 0.005 per kelvin. Find T in kelvin."},
+      {"id": "9.4", "ch": "9", "name": "正则系综与概率", "def": "固定 N、V，允许系统与恒温外界交换能量。温度 T 已知，系统能量可以取不同数值，这组副本称为正则系综。Eᵢ 现在表示整个系统第 i 个状态的能量。", "formula": "Pᵢ=exp(−βEᵢ)/Z，Z=Σᵢ exp(−βEᵢ)", "method": "系统能量增加 Eᵢ 时，外界相应少了这些能量。大热源的熵近似减少 Eᵢ/T。由于外界状态数正比于熵除以 k 后取指数，就得到权重 exp(−βEᵢ)。", "example": "若两个状态能量差为 kT ln 3，高低能态权重比为 1/3。归一化后高能态占 1/4。这里不要求粒子之间相互独立。", "zh": "系统只有两个状态，低能态权重 1，高能态权重 0.25。高能态概率是多少？", "answer": "0.2", "why": "总权重 1.25，0.25÷1.25=0.2。", "en": "Canonical ensemble", "note": "A closed system in contact with a heat reservoir has fixed temperature and fluctuating energy.", "question": "Two states have weights 1 and 0.25. Find the probability of the higher-energy state of weight 0.25."},
+      {"id": "9.5", "ch": "9", "name": "正则系综怎样求熵", "def": "第一个关键是用概率算平均。若第 i 个状态概率为 Pᵢ，统计熵定义为 −kΣᵢPᵢln Pᵢ。第二个关键是先把概率取对数，再求和。", "formula": "S=k ln Z+U/T", "method": "代入 ln Pᵢ=−βEᵢ−ln Z。分开两项，ΣPᵢEᵢ 是平均能量 U，ΣPᵢ=1。于是 S=kβU+k ln Z。因为 kβ=1/T，得到上式。", "example": "也可以先求 U=−∂ln Z/∂β，再代回。由 F=U−TS 得 F=−kT ln Z。这就是 12 月 7 日白板推导的两条等价路线。", "zh": "若 ln Z=2，U/(kT)=3，求 S/k。", "answer": "5", "why": "把熵公式除以 k，得到 2+3=5。平均能量项前面是正号。", "en": "Canonical entropy", "note": "Take the logarithm of the canonical probability, then average it with a minus sign and multiply by k.", "question": "If ln Z=2 and U/(kT)=3, find S/k."},
+      {"id": "9.5a", "ch": "9", "name": "能量涨落", "def": "能量每次测到的值不一定等于平均值。与平均值之差叫偏差。把偏差平方再平均叫方差，开平方得到标准差，表示典型波动大小。", "formula": "⟨(E−U)²⟩=⟨E²⟩−U²=kT²Cᵥ", "method": "将 ln Z 对 β 求一次导得 −U，再求一次导得到能量方差。因 T=1/(kβ)，dT/dβ=−kT²，因此 −dU/dβ=kT²Cᵥ。", "example": "普通远离临界点的大系统中，热容和内能都与 N 成正比，所以标准差随 √N 增长，而标准差除以平均值随 1/√N 减小。", "zh": "能量以相同概率取 2、6，求能量方差。", "answer": "4", "why": "均值是 4，两个偏差为 −2 和 2，平方都是 4。标准差才是 2。", "en": "Energy fluctuations", "note": "Variance is the mean squared deviation. Its square root is the standard deviation.", "question": "Energy takes values 2 and 6 with equal probabilities. Find the variance."},
+      {"id": "9.6", "ch": "9", "name": "实际气体与第二维里系数", "def": "理想气体忽略相互作用。气体较稀时，可从只考虑成对粒子间的影响开始修正。ρ=N/V 是数密度，B₂(T) 是只随温度变化的第一个校正系数。", "formula": "p/(ρkT) ≈ 1+B₂(T)ρ", "method": "设相距 r 的两粒子势能为 φ(r)。定义梅耶函数 f=exp[−φ/(kT)]−1。球对称时 B₂=−2π∫₀^∞ f(r)r²dr。没有相互作用就有 f=0。", "example": "若两个粒子中心不能靠近到 d 以内，内部 f=−1，外部为零。积分得到 B₂=2πd³/3，为正，表示同密度下压强高于理想值。", "zh": "若 B₂ρ=−0.04，只保留首项修正，p/(ρkT) 是多少？", "answer": "0.96", "why": "1−0.04=0.96。此式只在更高阶修正可以忽略时使用。", "en": "Second virial coefficient", "note": "The first correction to the dilute ideal-gas equation accounts for pair interactions.", "question": "Keeping the first correction only, evaluate p/(ρkT) if B₂ρ=−0.04."},
+      {"id": "9.10", "ch": "9", "name": "巨正则系综与粒子数", "def": "如果既能交换能量又能交换粒子，固定的是温度 T、体积 V 和每粒子的化学势 μ。每个状态要同时标明能量 E 和粒子数 N。", "formula": "Ξ=Σ exp[−β(E−μN)]", "method": "Ξ 读作克西，叫巨配分函数。求和遍历所有允许的粒子数及每个粒子数下的系统状态。每个状态的权重除以 Ξ 就是概率。μN 是能量，所以可以和 E 相减。", "example": "只有空态和单占态时，空态权重为 1。若单占态能量恰等于 μ，指数也为零，权重为 1。两态各占一半。", "zh": "空态权重为 1，单占态权重为 3，平均粒子数是多少？", "answer": "0.75", "why": "0×1/4+1×3/4=0.75。单次测量仍只得到 0 或 1。", "en": "Grand canonical ensemble", "note": "A system open to particle and energy exchange has fixed chemical potential, volume and temperature.", "question": "The empty and singly occupied states have weights 1 and 3. Find the mean particle number."},
+      {"id": "9.11", "ch": "9", "name": "巨正则系综怎样求熵", "def": "沿用正则系综的熵定义，但这次 ln P=−β(E−μN)−ln Ξ。能量和粒子数都要取平均，记作 U 和 ⟨N⟩。", "formula": "S=k ln Ξ+(U−μ⟨N⟩)/T", "method": "把 ln P 代入 −kΣP ln P。含 E 的项给 U/T，含 N 的项给 −μ⟨N⟩/T，常数项给 k ln Ξ。移项得到巨势 J=U−TS−μ⟨N⟩=−kT ln Ξ。", "example": "12 月 10 日白板还使用 α=−βμ。把 α、β 当作独立变量时，固定 α 对 β 求 ln Ξ 的负偏导得到 U；固定 β 对 α 求负偏导得到 ⟨N⟩。固定 μ 求 β 导数会多出粒子项。", "zh": "若 ln Ξ=4，U/(kT)=5，μ⟨N⟩/(kT)=2，求 S/k。", "answer": "7", "why": "4+5−2=7。多出的化学势项带负号。", "en": "Grand canonical entropy", "note": "Average both energy and particle number. The chemical potential term enters the entropy with a minus sign.", "question": "Given ln Ξ=4, U/(kT)=5 and μ⟨N⟩/(kT)=2, find S/k."},
+      {"id": "9.11a", "ch": "9", "name": "粒子数涨落与系综等价", "def": "在巨正则系综中，实际粒子数可以偏离平均值。能量涨落用 β 求导，粒子数涨落可改用 α=−βμ 求导，固定另一个独立变量和体积。", "formula": "粒子数方差 = ∂²ln Ξ/∂α² = kT(∂⟨N⟩/∂μ)ₜ,ᵥ", "method": "先用 −∂ln Ξ/∂α 求平均粒子数，再取一次负偏导。由 ∂μ/∂α=−kT 得右边形式。对普通短程系统，远离临界点时相对涨落往往很小，三种系综给出的宏观平均趋于一致。", "example": "若相对涨落按 1/√N 缩放，粒子数变成原来的 100 倍，相对涨落只剩 1/10。系综等价不意味着受约束量的方差相同。", "zh": "若粒子数变成 25 倍，相对涨落按上述规律变为原来的几倍？", "answer": "0.2", "why": "1/√25=1/5。正则系综中粒子数本来就是固定的。", "en": "Particle-number fluctuations", "note": "Away from criticality, relative fluctuations typically scale as the inverse square root of the mean number of particles.", "question": "The particle number increases by a factor of 25. What fraction of the original relative fluctuation remains?"},
+      {"id": "9.12", "ch": "9", "name": "从单态权重推回两种分布", "def": "只看一个能量为 ε 的单粒子态。每多放一颗粒子，权重乘一次 x=exp[−β(ε−μ)]。费米子只能放零或一颗；玻色子可放任意非负整数颗。", "formula": "费米平均占据=x/(1+x)，玻色平均占据=x/(1−x)", "method": "费米总权重 1+x，单占概率就是均值。玻色总权重为等比级数 1+x+x²+…=1/(1−x)，需要 x 小于 1。将总权重对 x 求导乘 x 再除以总权重，就得到平均占据。", "example": "x=1/2 时，费米平均占据为 1/3，玻色为 1。两式分子分母同除以 x，就得到第六章的指数形式。", "zh": "若 x=0.8，玻色平均占据是多少？", "answer": "4", "why": "0.8/(1−0.8)=4。玻色子可以共用同一个单粒子态。", "en": "Single-state partition sums", "note": "Sum over the allowed occupation numbers of one quantum state. The Bose sum is a geometric series.", "question": "If the weight ratio x is 0.8, find the mean occupation of a single Bose state."}];
+    const exam=[["When does dU=T dS−p dV hold for a simple compressible system of fixed composition?", "Only for reversible paths", "Only for ideal gases", "Between neighboring equilibrium states, irrespective of the actual path", "Only at fixed volume under adiabatic conditions"],
+      ["One mole of ideal gas expands reversibly from the same initial state to the same larger volume by two paths. Which path delivers more work?", "Isothermal", "Adiabatic", "Equal work", "It depends on whether the molecules are monatomic or diatomic"],
+      ["An ideal gas expands freely into vacuum from V to 3V in a rigid insulated vessel. Find ΔS.", "Zero because Q=0", "nR ln 3", "−nR ln 3", "Cᵥ ln 3"],
+      ["A reversible engine takes 1000 J per cycle from a 600 K source and rejects heat to a 300 K sink. Find the heat rejected and net work in J, in that order.", "250, 750", "600, 400", "300, 700", "500, 500"],
+      ["Which statement about the second law is correct?", "Entropy never decreases in any system.", "A reversible adiabatic process in a closed system is isentropic.", "The T in the Clausius inequality always denotes the instantaneous bulk temperature of the system.", "A refrigerator violates the second law."],
+      ["For a closed system at constant temperature and pressure with only volume work, which equilibrium criterion applies?", "F reaches a minimum", "U reaches a minimum", "G reaches a minimum", "H reaches a maximum"],
+      ["Given dG=−S dT+V dp, find (∂S/∂p) at fixed T."],
+      ["Given p(V−nb)=nRT, find the volume derivative of U at fixed T."],
+      ["Which quantity remains constant during steady adiabatic throttling with negligible kinetic and potential energy changes and no shaft work?", "Temperature", "Specific enthalpy", "Specific entropy", "Specific Helmholtz free energy"],
+      ["Equilibrium radiation has pressure p=u/3. Express its entropy density s in terms of energy density u and temperature T."],
+      ["Which molar quantity equals the chemical potential of a homogeneous pure phase?", "Gibbs free energy", "Helmholtz free energy", "Internal energy", "Enthalpy"],
+      ["Given U=nu, why does differentiation with respect to n at fixed S and V not imply μ=u?", "U is not extensive.", "The molar quantities S/n and V/n change, so u changes.", "Only ideal gases satisfy U=nu.", "The definition holds T and p fixed instead."],
+      ["Which feature characterizes an Ehrenfest second-order transition?", "Discontinuous chemical potential with no latent heat", "Nonzero latent heat but no volume jump", "Continuous entropy and volume with jumps in second derivatives", "All derivatives of the chemical potential are continuous"],
+      ["Which two conditions determine the critical point together with the van der Waals equation?"],
+      ["What happens as T approaches zero for an ordinary condensed phase satisfying the third law?", "Cₚ and the expansion coefficient approach zero.", "All gases reach the same nonzero pressure.", "Internal energy must vanish.", "Helmholtz free energy diverges."],
+      ["Estimate the number of quantum states of a spinless free particle in a 3D box of volume V with momentum magnitude below p."],
+      ["Which statement about bosons and fermions is correct?", "Bosons have half-integer spin and obey Pauli exclusion.", "The chemical potential of fermions cannot be positive.", "Both approach Boltzmann statistics at high temperature and low density.", "Boltzmann statistics requires indistinguishable particles."],
+      ["Two identical particles occupy three distinct single-particle states. How many microstates are available to bosons and fermions, respectively?", "9 and 6", "6 and 6", "3 and 3", "6 and 3"],
+      ["Why is the logarithm essential in S=k ln Ω?", "It converts independent state-count products into additive entropy.", "Ω is usually below one.", "It makes entropy intensive.", "It only simplifies Stirling’s approximation."],
+      ["For occupations proportional to 1/[exp(α+βε)+η], identify the Lagrange multipliers α and β."],
+      ["Why subtract k ln N! from the classical entropy of a dilute gas of identical particles?", "Every particle has N spin states.", "To cancel the units of Planck’s constant.", "To correct for indistinguishability and restore extensivity.", "This correction is needed only near zero temperature."],
+      ["A classical 2D oscillator has two quadratic kinetic and two quadratic potential terms. Find its molar heat capacity at fixed volume."],
+      ["How does the Debye heat capacity of a three-dimensional insulating crystal vary far below the Debye temperature?", "Proportional to T³", "Proportional to T", "Proportional to T^(3/2)", "Constant at 3Nk"],
+      ["For a uniform three-dimensional ideal Bose gas at half its critical temperature, estimate the condensate fraction.", "50%", "65%", "75%", "87.5%"],
+      ["Why is the room-temperature electronic heat capacity of a typical metal much smaller than the classical prediction?", "The electron mass makes kinetic energy negligible.", "The lattice screens temperature changes.", "Pauli exclusion restricts excitations to states near the Fermi surface.", "Electrons form a Bose condensate."],
+      ["Which potential is directly related to the grand partition function Ξ for a homogeneous bulk system?", "Entropy S=k ln Ξ", "Helmholtz energy F=−kT ln Ξ", "Gibbs energy G=−kT ln Ξ", "Grand potential J=−pV=−kT ln Ξ"],
+      ["What is the variance of the energy in a canonical ensemble?", "kT²Cᵥ", "kTCᵥ", "kT²Cₚ", "Zero"],
+      ["Why do density fluctuations grow near the liquid–gas critical point, producing critical opalescence?", "Temperature approaches absolute zero.", "Isothermal compressibility diverges.", "Molecular mass increases.", "Pressure becomes negative."],
+      ["N independent localized one-dimensional quantum oscillators each have partition function Z₁. Find the total canonical partition function."],
+      ["Express the grand canonical entropy in terms of Ξ(α,β,V), treating α and β as independent variables."],
+      ["A system has F(T,V)=−aT⁴V/3 with a positive constant a. Find p and U."],
+      ["For an ultrarelativistic free Fermi gas in three dimensions with ε=cp, relate pressure to energy density u."],
+      ["Each independent spin has energies ±μ₀B. Find the single-spin partition function and the zero-temperature entropy of N spins for a nonzero field."],
+      ["Given ln Z=N ln(V/N)+(3/2)N ln T plus terms independent of T and V, find pV and U."],
+      ["A three-dimensional nonrelativistic free electron gas is compressed to half its volume at fixed N. Find the factors by which the Fermi energy and zero-temperature pressure change.", "2^(2/3) and 2^(5/3)", "2 and 2", "2^(1/3) and 2^(4/3)", "1 and 2"],
+      ["Under weak degeneracy, compare ideal Fermi and Bose gas pressures with the classical value at the same number density and temperature.", "Fermi lower, Bose higher", "Fermi higher, Bose lower", "Both higher", "Both unchanged"]];
+    const storeKey='thermo-foundations-v1';
+    let saved={};
+    try{saved=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+    let lesson=lessons.find(u=>u.id===saved.page)||lessons[0];
+    const passed=new Set(saved.done||[]);
+    let english=!!saved.english;
+    function saveLesson(){
+      try{localStorage.setItem(storeKey,JSON.stringify({page:lesson.id,done:[...passed],english}));}catch{}
+    }
+    const wordList=`Δ d δ ∂|Change and differential|Δ 是末值减初值，d 表示微分，δQ 是沿过程传递的微小热量，∂ 表示只对指定变量求导。
+T p V|Temperature, pressure, volume|温度用 K，压强用 Pa，体积用 m³。统计物理里 p 也可以表示动量，需看上下文。
+Q W U|Heat, work, internal energy|传入热量为正，外界对系统做功为正。内能是状态函数，热与功依赖路径。Work done by the gas 表示气体对外做功。
+n N R k|Amount, particle number and constants|n 常表示摩尔数，N 表示粒子个数。R 是摩尔气体常数，k 是玻尔兹曼常数。理想气体中 nR=Nk。
+S H F G J|Entropy, enthalpy and potentials|S 是熵，H 是焓，F 是亥姆霍兹自由能，G 是吉布斯自由能，J 表示巨势或能量单位焦耳。
+α β κ|Response coefficients|热力学里 α 是体胀系数，β 是压强系数，κ 是压缩系数。统计中常写 β=1/(kT)，α=−βμ。
+μ|Chemical potential|化学势表示固定温度和压强时，吉布斯函数随物质的量增加的变化率。按粒子数或摩尔数求导时单位不同。
+γ η|Heat capacity ratio and efficiency|γ 读伽马，等于定压与定容热容之比。η 在热机题里是效率，在统一分布公式里可作为区分粒子统计的参数。
+Σ ∏ ∫ ⟨ ⟩|Sum, product, integral, mean|分别表示逐项相加、逐项相乘、连续累加和按概率加权平均。积分上下限表示终点和起点。
+ε g Ω|Energy, degeneracy and multiplicity|ε 是单粒子能量，g 是同一能量的状态数，Ω 可表示系统满足指定限制的微观态总数。
+Z Ξ|Partition functions|Z 对固定粒子数的状态权重求和。Ξ 还要对不同粒子数求和。对数的偏导能给出平均能量或粒子数。
+fixed / held constant|固定不变|at fixed volume 表示定容。下标写谁，就把谁固定。isothermal 等温，isobaric 等压，isochoric 等容，adiabatic 绝热。
+by / to / released|方向与变化|increases by 20% 是增加 20%，increases to 120 K 是升到 120 K。heat released 是放热，heat absorbed 是吸热。
+derive / evaluate / show that|英文题指令|derive 要写出推导过程，evaluate 要算出结果，show that 要从已知条件证明给定结论。respectively 表示按前后顺序一一对应。
+root mean square / variance|均方根与方差|均方根是平方的平均值再开方。variance 是偏差的平方再平均，standard deviation 是方差开方。`.split('\n').map(row=>row.split('|'));
+    function findTerms(){
+      const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+      const key=normalize(byId('look').value);
+      const terms=wordList.filter(r=>normalize(r.join(' ')).includes(key));
+      const pages=lessons.filter(u=>normalize([u.name,u.en,u.formula,u.def,u.note].join(' ')).includes(key));
+      byId('entries').innerHTML=terms.map(([a,b,c])=>`<div><b>${a} · ${b}</b>${c}</div>`).join('')+pages.map(u=>`<div><b>${u.id}　${u.name} · ${u.en}</b>${u.def}<p class="equation">${u.formula}</p>${u.note}</div>`).join('')||'<p>试试用更短的关键词、英文或公式中的字母搜索。</p>';
+      byId('lexicon').scrollTop=0;
+    }
+    byId('look').oninput=findTerms;
+    // Each plot computes both the curve and the numerical reading from the same function.
+    const curves={};
+    function plot(ids,title,xName,yName,min,max,x0,fn,caption,shade=false) {
+      for(const id of ids.split(' ')) curves[id]={title,xName,yName,min,max,x0,fn,caption,shade};
+    }
+    plot('0.1','温度变化 · Temperature change','T₂ / K','ΔT / K',260,340,280,x=>x-300,'初温固定为 300 K。点在零线下方时，温度降低。');
+    plot('0.3 0.4 0.5','切线斜率 · Tangent slope','x','y',0,5,2,x=>x*x,'取 y=x²，橙线是切线。横坐标越大，切线越陡。');
+    plot('0.6','从零开始累加 · Area under the curve','x','2x',0,5,3,x=>2*x,'阴影面积等于从 0 到当前 x 的积分。',true);
+    plot('0.7','自然对数 · Natural logarithm','x','ln x',0.1,5,2,Math.log,'当 x 经过 1 时，ln x 从负值变成正值。');
+    plot('0.8 6.4 9.2','等可能的状态 · Equal weights','符合条件的状态数','概率',0,20,5,x=>x/20,'总共 20 个等可能状态。符合条件的个数除以 20，就是概率。');
+    plot('0.9 6.5','分布的权重 · Multiplicity','左态粒子数','排法数',0,4,2,x=>[1,4,6,4,1][Math.round(x)],'四个可区分粒子，每个占左态或右态。横轴只取整数。');
+    plot('1.2','温标换算 · Temperature scales','t / °C','T / K',-100,100,0,x=>x+273.15,'同一段温差用两种温标表示，数值相等。');
+    plot('1.3 1.3a 7.2','等温线 · Isotherm','V / L','p / kPa',1,8,3,x=>240/x,'固定物质的量和温度，pV=240 J。向右移，体积增大，压强下降。');
+    plot('1.4','恒外压下的膨胀 · Expansion','V / L','p外 / kPa',1,6,3,x=>100,'从 1 L 开始膨胀。面积是系统对外做功，外界对系统做功为负。',true);
+    plot('1.5','第一定律 · First law','W / J','ΔU / J',-200,200,-50,x=>100+x,'吸热 100 J。横坐标是外界对系统做功，负值表示系统对外做功。');
+    plot('1.6 1.7','恒定热容 · Constant heat capacity','ΔT / K','ΔU / J',0,10,4,x=>25*x,'取定容热容 25 J/K。直线的斜率就是热容。');
+    plot('1.8','可逆绝热线 · Adiabat','V / L','p / kPa',1,5,2,x=>200/x**1.4,'初态 1 L、200 kPa，热容比 1.4。细虚线为通过初态的等温线。');
+    plot('1.9 1.11','卡诺效率上限 · Carnot limit','T热 / K','η',300,1200,600,x=>1-300/x,'冷端固定为 300 K。热端温度越高，理论上限越接近 1。');
+    plot('1.13 1.14','热源熵变 · Reservoir entropy','Q / J','ΔS / (J/K)',-900,900,600,x=>x/300,'热源温度保持 300 K。吸热和放热的熵变符号相反。');
+    plot('1.15','定温理想气体 · Entropy change','V₂/V₁','ΔS/(nR)',0.25,4,2,Math.log,'体积增为两倍与压缩到一半的熵变大小相等、方向相反。');
+    plot('2.0 2.1','定温定压下比较 · Gibbs energy','TS / J','G / J',0,800,300,x=>600-x,'比较焓同为 600 J 的候选状态。由 G=H−TS 逐点计算。');
+    plot('2.2a','热容差 · Heat capacity difference','α / α₀','相对热容差',0,3,2,x=>x*x,'保持其余系数相同，纵轴是热容差除以参考热容差。');
+    plot('2.3','节流近似 · Throttling','Δp / MPa','ΔT / K',-3,0,-1,x=>2*x,'在小范围内取焦耳–汤姆孙系数为 2 K/MPa。');
+    plot('2.5 8.4','辐射能量密度 · Radiation','T/T₀','u/u₀',0,2,1.5,x=>x**4,'下标 0 表示参考值。温度比的四次方给出能量密度比。');
+    plot('3.1','孤立系稳定性 · Stability','偏离量 x','S',-2,2,0,x=>10-2*x*x,'熵在 x=0 处最大。向两侧偏离，熵都会减小。');
+    plot('3.2 3.3','定温定压 · Chemical potential','n / mol','G / J',0,6,3,x=>400*x,'均匀单元系，直线斜率为每摩尔 400 J。');
+    plot('3.10 7.7','低温德拜极限 · Debye law','T/T₀','Cᵥ/C₀',0,2,1,x=>x**3,'低温下德拜模型的热容与 T³ 成正比。爱因斯坦单频模型则按指数衰减。');
+    plot('6.2 8.5','三维自由粒子 · Density of states','ε/ε₀','D/D₀',0,9,4,Math.sqrt,'能量按参考值归一化，态密度按平方根增大。');
+    plot('6.6 7.1 9.4','能级权重比 · Boltzmann factor','Δε/(kT)','高低权重比',0,5,1,x=>Math.exp(-x),'两能级简并度相同。能隙增大或温度降低时，较高能级的相对权重减小。');
+    plot('6.8 8.1 9.12','单态占据 · Fermi occupation','(ε−μ)/(kT)','f',-6,6,0,x=>1/(Math.exp(x)+1),'费米分布在 ε=μ 时恰为 1/2。横坐标为能量差与 kT 的比值。');
+    plot('7.3','速率密度 · Maxwell distribution','v/v最','相对峰高',0,3,1,x=>x*x*Math.exp(1-x*x),'曲线除以最高点的值。峰值出现在最概然速率处。');
+    plot('7.4 7.5','能量均分 · Equipartition','平方项数','平均能量/kT',1,8,5,x=>x/2,'经典极限下每多一个独立平方项，就增加半份 kT。');
+    plot('8.2','量子简并 · Degeneracy','T/T₀','简并参数比',0.5,4,2,x=>x**(-1.5),'固定数密度，热波长的三次方随温度比的 −3/2 次方变化。');
+    plot('8.3','基态比例 · Condensate fraction','T/T临','N₀/N',0,1.5,0.5,x=>Math.max(0,1-x**1.5),'三维均匀理想气体在热力学极限下，达到临界温度后宏观凝聚消失。');
+    plot('9.5a 9.11a','相对涨落 · Relative fluctuations','N/N₀','相对涨落之比',1,100,25,x=>1/Math.sqrt(x),'假定涨落按粒子数平方根的倒数缩小。');
+    plot('9.10','单占概率 · Single occupancy','单占权重','平均粒子数',0,9,3,x=>x/(1+x),'只允许空态和单占态，空态权重固定为 1。');
+    function drawGraph(c,x){
+      const {fn,min,max,xName,yName,shade}=c;
+      const fmt=v=>Number(v.toFixed(4));
+      const samples=Array.from({length:101},(_,i)=>min+(max-min)*i/100);
+      const bottom=Math.min(0,...samples.map(fn)),top=Math.max(0,...samples.map(fn));
+      const X=v=>52+302*(v-min)/(max-min), Y=v=>24+134*(top-v)/(top-bottom);
+      const path=(f,values=samples)=>values.map((v,i)=>(i?'L':'M')+X(v)+','+Y(f(v))).join(' ');
+      const point=fn(x),slope=['0.3','0.4','0.5'].includes(lesson.id);
+      const discrete=['0.9','6.5','7.4','7.5','6.4','9.2','0.8'].includes(lesson.id);
+      const lines=discrete?Array.from({length:max-min+1},(_,i)=>min+i):samples;
+      byId('diagram').innerHTML=`<svg viewBox="0 0 372 202" role="img" aria-label="${c.title}"><defs><clipPath id="plotClip"><rect x="51" y="22" width="305" height="139"/></clipPath></defs>
+        <g stroke="var(--border-strong)" fill="none"><path d="M52 24V158H354"/><path d="M52 ${Y(0)}H354" stroke-dasharray="4 4"/></g>
+        <g fill="var(--text-secondary)" font-size="12"><text x="52" y="14">${yName}</text><text x="354" y="197" text-anchor="end">${xName}</text><text x="45" y="30" text-anchor="end">${fmt(top)}</text><text x="45" y="159" text-anchor="end">${fmt(bottom)}</text><text x="52" y="176" text-anchor="middle">${min}</text><text x="354" y="176" text-anchor="middle">${max}</text></g>
+        ${shade?`<path d="M52 158L52 ${Y(fn(min))} L${X(x)} ${Y(point)} V158Z" fill="var(--primary)" opacity=".2"/>`:''}
+        <g fill="none" stroke-width="2.4" stroke="var(--primary)">${discrete?lines.map(v=>`<circle cx="${X(v)}" cy="${Y(fn(v))}" r="3"/>`).join(''):`<path d="${path(fn)}"/>`}
+        ${lesson.id==='1.8'?`<path d="${path(v=>200/v)}" stroke-dasharray="5 4" stroke-width="1.5"/>`:''}
+        ${slope?`<path d="${path(v=>point+2*x*(v-x))}" stroke="var(--warm)" clip-path="url(#plotClip)"/>`:''}
+        <path d="M${X(x)} 158V${Y(point)}H52" stroke="var(--warm)" stroke-dasharray="3 4" stroke-width="1.3"/></g>
+        <circle fill="var(--warm)" stroke="var(--surface)" stroke-width="2" cx="${X(x)}" cy="${Y(point)}" r="5.5"/></svg>`;
+      byId('values').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　斜率 = '+fmt(2*x):shade?lesson.id==='1.4'?'　W = '+fmt(-100*(x-1))+' J':'　面积 = '+fmt(x*x):'');
+    }
+    function rail(){
+      byId('basicScore').textContent=passed.size+' / '+lessons.length;
+      byId('courseBar').value=passed.size;
+      byId('tutorialNavBar').innerHTML=Object.entries(sections).map(([ch,name])=>{
+        const here=ch===lesson.ch;
+        const units=lessons.filter(u=>u.ch===ch);
+        const first=units.find(u=>!passed.has(u.id))||units[0];
+        return `<button class="chapter ${here?'on':''}" data-go="${first.id}"><small>${ch.padStart(2,'0')}</small>${name}<i>${readModules.has('ch'+ch)?'✓':here?'−':'+'}</i></button>`+
+        (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}">${u.id} ${u.name}</button>`).join(''):'');
       }).join('');
-
-      document.getElementById('backToQuizBtn').classList.toggle('hidden', !returnState);
-
-      const mod = TUTORIAL_MODULES.find(m => m.id === activeTutorialId) || TUTORIAL_MODULES[0];
-      const modQs = QUESTIONS.filter(q => q.modId === mod.id);
-      const done = modQs.filter(q => answers[q.id] !== undefined).length;
-      const idx = TUTORIAL_MODULES.findIndex(m => m.id === mod.id);
-      const nextMod = TUTORIAL_MODULES[idx + 1];
-      const isRead = readModules.has(mod.id);
-
-      document.getElementById('tutorialContent').innerHTML = `
-        <article class="card">
-          <div class="chapter-head">
-            <div>
-              <h2>${mod.title}</h2>
-              <p class="chapter-goal">${mod.goal}</p>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button type="button" id="toggleReadModBtn" data-mod-id="${mod.id}" class="btn ${isRead ? 'btn-success-soft' : ''}">
-                ${isRead ? '✓ 已学完本章' : '标记已学'}
-              </button>
-              <span class="badge">本章题 ${done}/${modQs.length}</span>
-            </div>
+    }
+    function renderTutorial(){
+      if(activeTutorialId!=='ch'+lesson.ch)lesson=lessons.find(u=>'ch'+u.ch===activeTutorialId)||lessons[0];
+      const u=lesson,idx=lessons.indexOf(u),prev=lessons[idx-1],next=lessons[idx+1];
+      const m=TUTORIAL_MODULES.find(v=>v.id===activeTutorialId);
+      const c=curves[u.id];
+      rail();
+      byId('backToQuizBtn').classList.toggle('hidden',!returnState);
+      byId('tutorialContent').innerHTML=`
+        <article class="lesson">
+          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${sections[u.ch]} <span id="doneTag">${passed.has(u.id)?'✓ 已通过':''}</span></div>
+            <select id="basicJump" aria-label="课程目录"><option value="">目录 ${idx+1}/${lessons.length}</option>
+            ${Object.entries(sections).map(([ch,name])=>`<optgroup label="${ch} · ${name}">${lessons.filter(v=>v.ch===ch).map(v=>`<option value="${v.id}">${passed.has(v.id)?'✓ ':''}${v.id} ${v.name}</option>`).join('')}</optgroup>`).join('')}</select>
           </div>
-          <div class="section-stack">
-            ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
-          </div>
-          <div class="chapter-foot">
-            <button type="button" id="practiceThisModBtn" data-mod-id="${mod.id}" class="btn btn-primary">
-              刷本章习题 (${done}/${modQs.length}) →
-            </button>
-            ${nextMod
-              ? `<button type="button" data-tut-id="${nextMod.id}" class="btn tut-nav-btn">下一章：${nextMod.shortTitle} →</button>`
-              : `<button type="button" data-filter-jump="comp" class="btn">挑战综合压轴题 →</button>`}
-          </div>
-        </article>`;
-
-      if (highlightSecIdx !== null) {
-        const target = document.getElementById(`tut-sec-${highlightSecIdx}`);
-        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
+          <h1>${u.name}</h1><strong class="enName" lang="en">${u.en}</strong>
+          <p class="lead">${u.def}</p>
+          <div class="equation">${u.formula}</div><p>${u.method}</p>
+          <p class="translation" lang="en">${u.note}</p>
+          ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${c.title}</strong><button id="resetPlot" class="textLink">复位</button></div><div id="diagram"></div>
+            <input type="range" aria-label="${c.xName}" min="${c.min}" max="${c.max}" value="${c.x0}" step="${['0.9','6.5','7.4','7.5','0.8','9.2','6.4','9.5a','9.11a'].includes(u.id)?1:(c.max-c.min>=30?1:0.01)}"/>
+            <div id="values" aria-live="polite"></div></div><output>${c.caption}</output></div>`:''}
+          <div class="worked"><b>例题推导 · Worked example</b><p>${u.example}</p></div>
+          <form class="check"><h2>独立作答 · Check yourself</h2>
+            <label for="response" lang="en">${u.question}</label>
+            <details ${english?'':'open'}><summary>中文题意</summary>${u.zh}</details>
+            <div class="row"><input id="response" required placeholder="数值或分数 · Number" autocomplete="off" maxlength="36"><button type="submit">核对答案</button></div>
+            <output aria-live="polite"></output>
+            <details><summary>答案与推导</summary><p>${u.answer}　${u.why}</p></details>
+          </form>
+          <div id="courseActions">${prev?`<button data-go="${prev.id}">← 上一节</button>`:'<span></span>'}
+          ${next?`<button data-go="${next.id}">下一节 · ${next.id} →</button>`:'<button data-filter-jump="comp">综合题 →</button>'}</div>
+        </article>
+        ${m?`<details class="extra" ${highlightSecIdx!==null?'open':''}><summary>本章进阶 · 图解与公式推导</summary>
+          ${m.sections.map((s,j)=>`<div id="tut-sec-${j}">${renderSectionBlock(s,highlightSecIdx===j)}</div>`).join('')}</details>
+          <div class="feed"><button id="practiceThisModBtn" class="mild" data-mod-id="${m.id}">本章英文练习 →</button><button id="toggleReadModBtn" data-mod-id="${m.id}">${readModules.has(m.id)?'✓ 已学完本章 · 撤销':'标记本章已学完'}</button></div>`:''}`;
+      byId('basicJump').onchange=e=>{if(e.target.value)go(e.target.value)};
+      if(c){
+        const slider=document.querySelector('.sheet input');
+        slider.oninput=()=>drawGraph(c,+slider.value);
+        byId('resetPlot').onclick=()=>{slider.value=c.x0;slider.oninput()};
+        slider.oninput();
       }
+      const form=document.querySelector('.check');
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const raw=byId('response').value.normalize('NFKC').replaceAll('−','-').replace(/\s/g,'');
+        const [a,b='1']=raw.split('/');
+        const result=Number(a)/Number(b);
+        const ok=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:\/[+-]?\d*\.?\d+)?$/.test(raw)&&Math.abs(result-Number(u.answer))<1e-7;
+        form.querySelector('output').textContent=ok?'✓ Correct · '+u.why:'Try again · 检查正负号与单位，输入数字或分数。可展开下方推导。';
+        if(!ok)return;
+        passed.add(u.id);saveLesson();rail();byId('doneTag').textContent='✓ 已通过';
+        byId('basicJump').options[idx+1].textContent='✓ '+u.id+' '+u.name;
+      };
+      if(highlightSecIdx!==null)byId('tut-sec-'+highlightSecIdx)?.scrollIntoView();
       updateTabSubtitles();
     }
+    function go(id){
+      lesson=lessons.find(u=>u.id===id);
+      saveLesson();openTutorialModule('ch'+lesson.ch);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    function language(){
+      byId('lang').textContent=english?'英文题面':'中英对照';
+      byId('lang').setAttribute('aria-pressed',String(english));
+      document.body.classList.toggle('enTest',english);
+    }
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      if(b.dataset.go)go(b.dataset.go);
+      if(b.id==='dictBtn'){byId('look').value='';findTerms();byId('lexicon').showModal();}
+      if(b.id==='lang'){
+        english=!english;language();saveLesson();
+        if(currentMode==='quiz'&&deck.length)renderQuestion();
+        const zh=document.querySelector('.check details');if(zh)zh.open=!english;
+      }
+    });
 
     // =========================================================================
     // RENDERING: QUIZ VIEW
@@ -2318,7 +2633,8 @@
       document.getElementById('studyGuideBtn').textContent = '看本题精讲';
       document.getElementById('qBadge').textContent = q.module;
       document.getElementById('qTag').textContent = isRetryMode ? '错题强化' : q.tag;
-      document.getElementById('qPrompt').innerHTML = q.prompt;
+      const [question,...options]=exam[Number(q.id.slice(1))-1];
+      byId('qPrompt').innerHTML='<div lang="en">'+question+'</div><div class="translation bilingual">'+q.prompt+'</div>';
 
       const chosen = map[q.id];
       const answered = chosen !== undefined;
@@ -2334,7 +2650,7 @@
         }
         return `<button type="button" data-opt-idx="${idx}" ${answered ? 'disabled' : ''} class="opt-btn ${cls}">
           <span class="opt-letter">${letters[idx]}</span>
-          <span>${opt}</span>
+          <span>${options[idx]?'<span lang="en">'+options[idx]+'</span><span class="bilingual optZh">'+opt+'</span>':opt}</span>
         </button>`;
       }).join('');
 
@@ -2465,7 +2781,7 @@
     // NAVIGATION & EVENT HANDLERS
     // =========================================================================
     function switchMode(mode) {
-      currentMode = mode;
+      currentMode = mode;window.scrollTo(0,0);
       returnState = null;
       isRetryMode = false;
       highlightSecIdx = null;
@@ -2559,7 +2875,7 @@
       answers = {};
       retryAnswers = {};
       wrongSet = new Set();
-      readModules = new Set();
+      readModules = new Set();passed.clear();saveLesson();
       isRetryMode = false;
       currentIndex = 0;
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
@@ -2626,7 +2942,7 @@
         saveProgress();
         return;
       }
-      if (btn.id === 'practiceThisModBtn') {
+      if (btn.id === 'practiceThisModBtn') {window.scrollTo(0,0);
         returnState = null;
         currentMode = 'quiz';
         selectedFilterId = btn.dataset.modId;
@@ -2649,7 +2965,7 @@
         return;
       }
       if (btn.dataset.mode) { switchMode(btn.dataset.mode); return; }
-      if (btn.classList.contains('tut-nav-btn') && btn.dataset.tutId) { openTutorialModule(btn.dataset.tutId, null); return; }
+
       if (btn.classList.contains('topic-filter-btn') && btn.dataset.filterId) {
         selectedFilterId = btn.dataset.filterId;
         isRetryMode = false;
@@ -2678,6 +2994,8 @@
     // Boot
     initTheme();
     const restored = loadProgress();
+    if(saved.page || !restored) activeTutorialId='ch'+lesson.ch;
+    language();
     updateModeButtons();
     document.getElementById('tutorialView').classList.toggle('hidden', currentMode !== 'tutorial');
     document.getElementById('quizView').classList.toggle('hidden', currentMode !== 'quiz');

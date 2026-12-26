@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>热力学与统计物理 · 极简互动复习</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='serif' font-weight='bold' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="热力学与统计物理（热统）极简图文互动复习网站：对齐 Ch.1–3 & 6–9 讲义与白板推导，含 7 章白话+理论精讲、8 张自适应 SVG 图解、36 道高频题与考前公式速查。" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f1f4f8;
+      --border: #dde3ec;
+      --border-strong: #c5cfde;
+      --text: #111827;
+      --text-secondary: #374151;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(29, 78, 216, 0.09);
+      --primary-border: rgba(29, 78, 216, 0.35);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.11);
+      --error: #dc2626;
+      --error-soft: rgba(220, 38, 38, 0.11);
+      --warm: #c2410c;
+      --warm-soft: rgba(194, 65, 12, 0.10);
+      --cool: #0369a1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-math: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-alt: #1a253a;
+      --border: #25334d;
+      --border-strong: #344769;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-fg: #0b1120;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.42);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.13);
+      --error: #f87171;
+      --error-soft: rgba(248, 113, 113, 0.14);
+      --warm: #fb923c;
+      --warm-soft: rgba(251, 146, 60, 0.14);
+      --cool: #38bdf8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .hidden { display: none !important; }
+
+    /* Layout Shell */
+    .shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-alt); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: rgba(29, 78, 216, 0.16);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+
+    .btn-danger:hover:not(:disabled) { opacity: 0.9; background: var(--error); }
+
+    .btn-success-soft {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .btn-link {
+      border: none;
+      background: none;
+      padding: 2px 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    .btn-link:hover { color: var(--text); }
+    .btn-link.danger-hover:hover { color: var(--error); }
+
+    /* Mode Switcher */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .mode-tab:hover { border-color: var(--border-strong); }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-tab-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .mode-tab-sub {
+      font-size: 0.75rem;
+      margin-top: 2px;
+      opacity: 0.82;
+    }
+
+    /* Pill Bars */
+    .bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .chapter-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .chapter-goal {
+      margin: 4px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sec-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 20px;
+    }
+
+    .sec-block.highlighted {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .sec-title {
+      font-size: 0.96rem;
+      font-weight: 750;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .intuition-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warm);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .label-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .label-warm { color: var(--warm); }
+    .label-primary { color: var(--primary); }
+    .label-muted { color: var(--muted); }
+
+    .svg-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .theory-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theory-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .example-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .example-box p { margin: 4px 0 0; }
+
+    .chapter-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Math Typography */
+    .m {
+      font-family: var(--font-math);
+      font-size: 1.03em;
+      white-space: nowrap;
+    }
+
+    .eq {
+      display: block;
+      margin: 8px 0 4px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-math);
+      font-size: 1.02rem;
+      color: var(--text);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .fr {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1.15;
+      font-size: 0.9em;
+    }
+
+    .fr .n {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .fr .d {
+      padding: 1px 3px 0;
+    }
+
+    /* Quiz View */
+    .quiz-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .progress-card {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .q-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .q-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .q-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .q-pill.ok { background: var(--success-soft); border-color: var(--success); color: var(--text); font-weight: 700; }
+    .q-pill.bad { background: var(--error-soft); border-color: var(--error); color: var(--text); font-weight: 700; }
+    .q-pill.cur { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--text); font-weight: 700; }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .inline-guide {
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--primary-border);
+    }
+
+    .inline-guide-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.opt-ok { background: var(--success-soft); border-color: var(--success); font-weight: 600; }
+    .opt-btn.opt-bad { background: var(--error-soft); border-color: var(--error); }
+    .opt-btn.opt-dim { opacity: 0.55; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 1px;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .feedback-box.ok { background: var(--success-soft); border-color: var(--success); }
+    .feedback-box.bad { background: var(--error-soft); border-color: var(--error); }
+
+    .trick-line {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .quiz-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .center-card {
+      text-align: center;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .center-card h3 { margin: 0; font-size: 1.2rem; }
+    .center-card p { margin: 0; color: var(--muted); font-size: 0.9rem; max-width: 460px; }
+
+    /* Cheat Sheet View */
+    .cheat-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cheat-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 750;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    table.ref-table th, table.ref-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.ref-table tr:last-child td { border-bottom: none; }
+
+    table.ref-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pot-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pot-detail {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .scale-item {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .scale-item strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .scale-item span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 14px 12px 44px; }
+      .mode-nav { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .sec-block { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand">
+        <h1>
+          热力学与统计物理
+          <span class="brand-sub">| 极简互动复习</span>
+        </h1>
+        <p class="meta-row">
+          <span>Ch.1–3 &amp; 6–9（7 章核心）· 8 张图解 · 36 题实战 · 公式速查</span>
+          <span id="saveStatusBadge" class="badge">进度自动保存</span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="btn" aria-label="切换明暗主题">主题</button>
+        <button id="retryWrongBtn" type="button" class="btn btn-danger hidden">
+          重练错题 (<span id="wrongCountBadge">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-nav" aria-label="复习模式切换">
+      <button id="modeTutorialBtn" type="button" data-mode="tutorial" class="mode-tab">
+        <div class="mode-tab-title">1. 图文精讲</div>
+        <div class="mode-tab-sub" id="tutorialTabSub">7 章核心 · 已学 0/7</div>
+      </button>
+      <button id="modeQuizBtn" type="button" data-mode="quiz" class="mode-tab">
+        <div class="mode-tab-title">2. 刷题自测</div>
+        <div class="mode-tab-sub" id="quizTabSub">36 道高频题 · 已做 0/36</div>
+      </button>
+      <button id="modeCheatBtn" type="button" data-mode="cheat" class="mode-tab">
+        <div class="mode-tab-title">3. 公式速查</div>
+        <div class="mode-tab-sub">考前 3 分钟一页总览</div>
+      </button>
+    </nav>
+
+    <!-- View 1: Tutorial -->
+    <section id="tutorialView">
+      <div class="bar-row">
+        <div id="tutorialNavBar" class="pill-scroll"></div>
+        <button id="backToQuizBtn" type="button" class="btn btn-primary hidden">← 返回刚才那道题</button>
+      </div>
+      <div id="tutorialContent"></div>
+    </section>
+
+    <!-- View 2: Quiz -->
+    <section id="quizView" class="quiz-stack hidden">
+      <div id="topicFilterBar" class="pill-scroll"></div>
+
+      <div class="card progress-card">
+        <div class="progress-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="progressText">第 1 / 36 题</strong>
+            <span id="totalDoneBadge" class="badge">总已做 0/36</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="color:var(--success);font-weight:700;">✓ <span id="correctStat">0</span></span>
+            <span style="color:var(--error);font-weight:700;">✗ <span id="wrongStat">0</span></span>
+            <button id="resetDeckBtn" type="button" class="btn-link">重做本组</button>
+            <button id="clearAllBtn" type="button" class="btn-link danger-hover">清空全部</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:3%"></div></div>
+        <div id="questionNavPills" class="q-pills"></div>
+      </div>
+
+      <div id="emptyStateCard" class="card center-card hidden">
+        <h3 style="color:var(--success);">错题本已全部清零</h3>
+        <p>做错的题目都已经攻克，可以回到完整题库或公式速查做考前复盘。</p>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button type="button" data-mode="quiz" class="btn btn-primary">回完整题库</button>
+          <button type="button" data-mode="cheat" class="btn">看公式速查</button>
+        </div>
+      </div>
+
+      <main id="quizCard" class="card">
+        <div class="q-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="qBadge" class="badge" style="color:var(--text);font-weight:600;">章节</span>
+            <span id="qTag" style="font-size:0.78rem;color:var(--muted);">高频考点</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button id="redoSingleBtn" type="button" class="btn hidden">↻ 重做本题</button>
+            <button id="studyGuideBtn" type="button" class="btn btn-soft">看本题精讲</button>
+          </div>
+        </div>
+
+        <div id="studyGuidePanel" class="inline-guide hidden">
+          <div class="inline-guide-head">
+            <span id="guideTitle"></span>
+            <button id="jumpToTutorialBtn" type="button" class="btn-link" style="color:var(--primary);text-decoration:none;font-weight:700;">去精读整章 →</button>
+          </div>
+          <div id="guideBody"></div>
+        </div>
+
+        <div id="qPrompt" class="q-prompt"></div>
+        <div id="optionsList" class="options-list"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden">
+          <div id="feedbackTitle" style="font-weight:750;"></div>
+          <div id="feedbackExplain"></div>
+          <div id="feedbackTrick" class="trick-line"></div>
+        </div>
+
+        <div class="quiz-foot">
+          <button id="prevBtn" type="button" class="btn">← 上一题</button>
+          <button id="nextBtn" type="button" class="btn btn-primary">下一题 →</button>
+        </div>
+      </main>
+
+      <div id="summaryCard" class="card center-card hidden">
+        <h3 id="summaryTitle">本轮完成</h3>
+        <p id="summaryDesc"></p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;">
+          <button id="summaryReviewBtn" type="button" class="btn">回看题目</button>
+          <button id="summaryResetBtn" type="button" class="btn btn-primary">重做本组</button>
+          <button id="summaryRetryWrongBtn" type="button" class="btn btn-danger hidden">只重练错题</button>
+          <button type="button" data-mode="cheat" class="btn">公式速查</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Formula Cheat Sheet -->
+    <section id="cheatView" class="cheat-grid hidden"></section>
+  </div>
+
+  <script>
+    // Helper for clean stacked fractions in formulas
+    const fr = (n, d) => `<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+    const pd = (n, d, c) => `(${fr('∂' + n, '∂' + d)})<sub>${c}</sub>`;
+
+    // =========================================================================
+    // 8 THEME-ADAPTIVE SVG DIAGRAMS
+    // =========================================================================
+    const DIAGRAMS = {
+      pvCarnot: `
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="230" fill="var(--surface)"/>
+          <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">p–V 图中的卡诺循环（两条等温线 + 两条绝热线）</text>
+          <!-- Axes -->
+          <line x1="65" y1="192" x2="360" y2="192" stroke="var(--text)" stroke-width="1.8"/>
+          <line x1="65" y1="192" x2="65" y2="44" stroke="var(--text)" stroke-width="1.8"/>
+          <polygon points="360,192 352,188 352,196" fill="var(--text)"/>
+          <polygon points="65,44 61,52 69,52" fill="var(--text)"/>
+          <text x="52" y="54" font-size="13" font-style="italic" font-weight="700" fill="var(--text)">p</text>
+          <text x="355" y="210" font-size="13" font-style="italic" font-weight="700" fill="var(--text)">V</text>
+          <!-- Shaded work area -->
+          <path d="M115,72 Q175,92 238,108 Q268,144 302,166 Q230,152 162,134 Q138,104 115,72 Z" fill="var(--primary)" opacity="0.14"/>
+          <!-- Isotherm T1 (A->B) -->
+          <path d="M115,72 Q175,92 238,108" fill="none" stroke="var(--warm)" stroke-width="3"/>
+          <!-- Adiabat B->C -->
+          <path d="M238,108 Q268,144 302,166" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-dasharray="6 3"/>
+          <!-- Isotherm T2 (C->D) -->
+          <path d="M302,166 Q230,152 162,134" fill="none" stroke="var(--cool)" stroke-width="3"/>
+          <!-- Adiabat D->A -->
+          <path d="M162,134 Q138,104 115,72" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-dasharray="6 3"/>
+          <!-- Points -->
+          <circle cx="115" cy="72" r="4" fill="var(--text)"/><text x="100" y="68" font-size="12" font-weight="700" fill="var(--text)">A</text>
+          <circle cx="238" cy="108" r="4" fill="var(--text)"/><text x="246" y="106" font-size="12" font-weight="700" fill="var(--text)">B</text>
+          <circle cx="302" cy="166" r="4" fill="var(--text)"/><text x="310" y="170" font-size="12" font-weight="700" fill="var(--text)">C</text>
+          <circle cx="162" cy="134" r="4" fill="var(--text)"/><text x="146" y="144" font-size="12" font-weight="700" fill="var(--text)">D</text>
+          <!-- Labels on curves -->
+          <text x="176" y="74" font-size="12" font-weight="700" fill="var(--warm)">等温膨胀 T₁（吸热 Q₁）</text>
+          <text x="180" y="178" font-size="12" font-weight="700" fill="var(--cool)">等温压缩 T₂（放热 Q₂）</text>
+          <text x="206" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">净功 W</text>
+          <text x="278" y="132" font-size="11" fill="var(--primary)">绝热(更陡)</text>
+          <!-- Right summary box -->
+          <rect x="392" y="48" width="228" height="156" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="408" y="72" font-size="12.5" font-weight="700" fill="var(--text)">核心结论（一图记住）</text>
+          <text x="408" y="98" font-size="12" fill="var(--text-secondary)">• 绝热线斜率是等温线的 γ 倍</text>
+          <text x="408" y="120" font-size="12" fill="var(--text-secondary)">• 圈内面积 = 对外净功 W = Q₁ − Q₂</text>
+          <text x="408" y="146" font-size="13" font-weight="700" fill="var(--primary)">η = 1 − T₂ / T₁（最高效率）</text>
+          <text x="408" y="172" font-size="12" fill="var(--warm)">• 可逆循环：∮ δQ/T = 0 ⇒ 熵 S</text>
+          <text x="408" y="192" font-size="12" fill="var(--muted)">• 不可逆循环：∮ δQ/T &lt; 0</text>
+        </svg>`,
+
+      thermoSquare: `
+        <svg viewBox="0 0 640 245" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="245" fill="var(--surface)"/>
+          <text x="20" y="25" font-size="13" font-weight="700" fill="var(--text)">热力学记忆正方形：一眼读出 4 个全微分 + 4 个麦克斯韦关系</text>
+          <!-- Square -->
+          <rect x="112" y="56" width="156" height="146" rx="6" fill="var(--surface-alt)" stroke="var(--primary)" stroke-width="2.2"/>
+          <!-- Diagonals with arrows: S->T (top-left to bottom-right), p->V (bottom-left to top-right) -->
+          <line x1="126" y1="70" x2="254" y2="188" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 3"/>
+          <polygon points="256,190 245,187 252,179" fill="var(--warm)"/>
+          <line x1="126" y1="188" x2="254" y2="70" stroke="var(--cool)" stroke-width="2" stroke-dasharray="5 3"/>
+          <polygon points="256,68 245,71 252,79" fill="var(--cool)"/>
+          <!-- Corner state variables -->
+          <circle cx="112" cy="56" r="17" fill="var(--surface)" stroke="var(--warm)" stroke-width="2"/>
+          <text x="112" y="61" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--warm)">S</text>
+          <circle cx="268" cy="56" r="17" fill="var(--surface)" stroke="var(--cool)" stroke-width="2"/>
+          <text x="268" y="61" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--cool)">V</text>
+          <circle cx="112" cy="202" r="17" fill="var(--surface)" stroke="var(--cool)" stroke-width="2"/>
+          <text x="112" y="207" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--cool)">p</text>
+          <circle cx="268" cy="202" r="17" fill="var(--surface)" stroke="var(--warm)" stroke-width="2"/>
+          <text x="268" y="207" text-anchor="middle" font-size="15" font-weight="700" font-style="italic" fill="var(--warm)">T</text>
+          <!-- Edge potentials -->
+          <rect x="172" y="42" width="36" height="26" rx="6" fill="var(--primary)"/>
+          <text x="190" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary-fg)">U</text>
+          <rect x="94" y="116" width="36" height="26" rx="6" fill="var(--primary)"/>
+          <text x="112" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary-fg)">H</text>
+          <rect x="250" y="116" width="36" height="26" rx="6" fill="var(--primary)"/>
+          <text x="268" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary-fg)">F</text>
+          <rect x="172" y="189" width="36" height="26" rx="6" fill="var(--primary)"/>
+          <text x="190" y="207" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary-fg)">G</text>
+          <!-- Rules -->
+          <rect x="308" y="44" width="316" height="180" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="322" y="68" font-size="12" font-weight="700" fill="var(--text)">3 秒读法（箭头 T,V 取负 −；箭尾 S,p 取正 +）</text>
+          <text x="322" y="92" font-size="11.5" fill="var(--text-secondary)">1. 读全微分：选一边（如 F），两邻角是自变量</text>
+          <text x="334" y="110" font-size="11.5" fill="var(--text-secondary)">(T, V) 都在箭头 ⇒ 全取负，系数在对角线对端：</text>
+          <text x="334" y="129" font-size="12" font-weight="700" fill="var(--primary)">dF = −S dT − p dV</text>
+          <text x="322" y="155" font-size="11.5" fill="var(--text-secondary)">2. 读麦克斯韦：下标固定量“同头/同尾”取 +，</text>
+          <text x="334" y="173" font-size="11.5" fill="var(--text-secondary)">“一头一尾”取 −（T头,V头 ⇒ +；T头,p尾 ⇒ −）：</text>
+          <text x="334" y="193" font-size="11.5" font-weight="700" fill="var(--warm)">(∂S/∂V)ₜ = (∂p/∂T)ᵥ ,  (∂S/∂p)ₜ = −(∂V/∂T)ₚ</text>
+          <text x="322" y="213" font-size="11" fill="var(--muted)">口诀：四角顺时针 S–V–T–p，边按 U–F–G–H 排</text>
+        </svg>`,
+
+      phaseDiagram: `
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="230" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">左：单元系 p–T 相图（μ 相平衡线）   |   右：范德瓦尔斯等温线与麦克斯韦等面积法则</text>
+          <!-- Left: p-T diagram -->
+          <g transform="translate(22,38)">
+            <rect width="286" height="176" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="36" y1="150" x2="268" y2="150" stroke="var(--text)" stroke-width="1.6"/>
+            <line x1="36" y1="150" x2="36" y2="18" stroke="var(--text)" stroke-width="1.6"/>
+            <text x="23" y="28" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">p</text>
+            <text x="260" y="166" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">T</text>
+            <!-- Sublimation curve -->
+            <path d="M40,145 Q84,132 118,108" fill="none" stroke="var(--primary)" stroke-width="2.4"/>
+            <!-- Melting curve -->
+            <path d="M118,108 Q128,66 138,26" fill="none" stroke="var(--cool)" stroke-width="2.4"/>
+            <!-- Vaporization curve -->
+            <path d="M118,108 Q168,94 218,52" fill="none" stroke="var(--warm)" stroke-width="2.6"/>
+            <!-- Triple & Critical points -->
+            <circle cx="118" cy="108" r="4.5" fill="var(--text)"/>
+            <text x="122" y="123" font-size="11" font-weight="700" fill="var(--text)">三相点 (f=0)</text>
+            <circle cx="218" cy="52" r="5" fill="var(--warm)"/>
+            <text x="200" y="41" font-size="11" font-weight="700" fill="var(--warm)">临界点 C</text>
+            <!-- Region labels -->
+            <text x="66" y="72" font-size="13" font-weight="700" fill="var(--cool)">固相</text>
+            <text x="148" y="64" font-size="13" font-weight="700" fill="var(--primary)">液相</text>
+            <text x="196" y="128" font-size="13" font-weight="700" fill="var(--warm)">气相</text>
+            <text x="146" y="166" text-anchor="middle" font-size="11" fill="var(--muted)">线上满足 μᵅ = μᵝ，斜率 dp/dT = L / (TΔv)</text>
+          </g>
+          <!-- Right: Van der Waals Maxwell -->
+          <g transform="translate(328,38)">
+            <rect width="290" height="176" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="36" y1="150" x2="272" y2="150" stroke="var(--text)" stroke-width="1.6"/>
+            <line x1="36" y1="150" x2="36" y2="18" stroke="var(--text)" stroke-width="1.6"/>
+            <text x="23" y="28" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">p</text>
+            <text x="262" y="166" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">V</text>
+            <!-- Critical isotherm -->
+            <path d="M52,24 Q88,62 146,66 Q205,70 264,104" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="196" y="58" font-size="10.5" fill="var(--muted)">T = T꜀ (拐点)</text>
+            <!-- Subcritical VdW loop -->
+            <path d="M56,42 C66,118 82,138 106,134 C128,130 144,78 170,80 C196,82 214,114 264,126" fill="none" stroke="var(--primary)" stroke-width="2.4"/>
+            <!-- Equal area fills -->
+            <path d="M68,106 C76,128 88,136 106,134 C118,132 128,120 137,106 Z" fill="var(--cool)" opacity="0.22"/>
+            <path d="M137,106 C148,90 158,79 170,80 C186,81 198,94 214,106 Z" fill="var(--warm)" opacity="0.24"/>
+            <!-- Horizontal coexistence line -->
+            <line x1="68" y1="106" x2="214" y2="106" stroke="var(--error)" stroke-width="2.2"/>
+            <circle cx="68" cy="106" r="3.5" fill="var(--error)"/>
+            <circle cx="214" cy="106" r="3.5" fill="var(--error)"/>
+            <text x="100" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--cool)">S₁</text>
+            <text x="171" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">S₂</text>
+            <text x="155" y="166" text-anchor="middle" font-size="11" fill="var(--error)">实际气液共存线：面积 S₁ = S₂ (μ液 = μ气)</text>
+          </g>
+        </svg>`,
+
+      threeDistributions: `
+        <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="240" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">三大统计分布的直觉与曲线对比：平均占据数 f(ε) = 1 / [e^(α+βε) + η]</text>
+          <!-- Top 3 seat analogies -->
+          <g transform="translate(18,38)">
+            <rect width="192" height="72" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <text x="12" y="21" font-size="12" font-weight="700" fill="var(--primary)">MB 玻尔兹曼 (η = 0)</text>
+            <text x="12" y="39" font-size="11" fill="var(--text-secondary)">可分辨 / 经典高温低密极限</text>
+            <text x="12" y="57" font-size="11" fill="var(--muted)">座位随便坐 · 编号 A, B 分得清</text>
+          </g>
+          <g transform="translate(224,38)">
+            <rect width="192" height="72" rx="8" fill="var(--surface-alt)" stroke="var(--warm)"/>
+            <text x="12" y="21" font-size="12" font-weight="700" fill="var(--warm)">BE 玻色子 (η = −1)</text>
+            <text x="12" y="39" font-size="11" fill="var(--text-secondary)">全同整数自旋（光子/声子/⁴He）</text>
+            <text x="12" y="57" font-size="11" fill="var(--muted)">爱扎堆 · 同态粒子数不限 → BEC</text>
+          </g>
+          <g transform="translate(430,38)">
+            <rect width="192" height="72" rx="8" fill="var(--surface-alt)" stroke="var(--cool)"/>
+            <text x="12" y="21" font-size="12" font-weight="700" fill="var(--cool)">FD 费米子 (η = +1)</text>
+            <text x="12" y="39" font-size="11" fill="var(--text-secondary)">全同半整数自旋（电子/质子）</text>
+            <text x="12" y="57" font-size="11" fill="var(--muted)">泡利不相容 · 每态最多 1 个</text>
+          </g>
+          <!-- Bottom plot -->
+          <g transform="translate(18,122)">
+            <rect width="604" height="106" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="56" y1="88" x2="410" y2="88" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="56" y1="88" x2="56" y2="14" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="20" y="26" font-size="11.5" font-weight="700" fill="var(--text)">f(ε)</text>
+            <text x="416" y="92" font-size="11.5" font-weight="700" fill="var(--text)">(ε−μ)/kT</text>
+            <!-- f=1 dashed line -->
+            <line x1="56" y1="48" x2="405" y2="48" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+            <text x="38" y="52" font-size="11" fill="var(--muted)">1</text>
+            <!-- BE curve (diverges as x->0+) -->
+            <path d="M138,14 Q158,56 218,74 T395,85" fill="none" stroke="var(--warm)" stroke-width="2.6"/>
+            <!-- MB curve -->
+            <path d="M100,18 Q152,58 220,76 T395,86" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <!-- FD curve (bounded by 1) -->
+            <path d="M62,48 L112,48 Q168,49 194,68 T395,87" fill="none" stroke="var(--cool)" stroke-width="2.8"/>
+            <!-- Legend right -->
+            <text x="478" y="34" font-size="11.5" font-weight="700" fill="var(--warm)">— BE (低能冲高)</text>
+            <text x="478" y="54" font-size="11.5" font-weight="700" fill="var(--primary)">-- MB (指数衰减)</text>
+            <text x="478" y="74" font-size="11.5" font-weight="700" fill="var(--cool)">— FD (上限永 ≤ 1)</text>
+            <text x="478" y="94" font-size="10.5" fill="var(--muted)">高能右侧三条重合！</text>
+          </g>
+        </svg>`,
+
+      heatCapacity: `
+        <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="225" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">左：双原子气体热容（自由度逐级解冻）   |   右：固体热容（德拜 T³ 律 → 杜隆-珀蒂）</text>
+          <!-- Left: Diatomic gas -->
+          <g transform="translate(20,38)">
+            <rect width="290" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="44" y1="146" x2="274" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="44" y1="146" x2="44" y2="18" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="8" y="28" font-size="10.5" font-weight="700" fill="var(--text)">Cv/Nk</text>
+            <text x="254" y="162" font-size="11" font-weight="700" fill="var(--text)">log T</text>
+            <!-- Plateaus -->
+            <line x1="44" y1="112" x2="266" y2="112" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+            <line x1="44" y1="76" x2="266" y2="76" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+            <line x1="44" y1="40" x2="266" y2="40" stroke="var(--border-strong)" stroke-dasharray="3 3"/>
+            <text x="18" y="116" font-size="11" fill="var(--muted)">3/2</text>
+            <text x="18" y="80" font-size="11" fill="var(--muted)">5/2</text>
+            <text x="18" y="44" font-size="11" fill="var(--muted)">7/2</text>
+            <!-- Step curve -->
+            <path d="M46,112 L94,112 C112,112 118,76 138,76 L186,76 C206,76 212,40 232,40 L268,40" fill="none" stroke="var(--primary)" stroke-width="2.8"/>
+            <text x="72" y="132" text-anchor="middle" font-size="10.5" fill="var(--cool)">仅平动</text>
+            <text x="162" y="96" text-anchor="middle" font-size="10.5" fill="var(--primary)">+转动 (常温)</text>
+            <text x="244" y="60" text-anchor="middle" font-size="10.5" fill="var(--warm)">+振动</text>
+            <text x="115" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Θr</text>
+            <text x="208" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Θv</text>
+          </g>
+          <!-- Right: Debye Solid -->
+          <g transform="translate(330,38)">
+            <rect width="290" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="44" y1="146" x2="274" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="44" y1="146" x2="44" y2="18" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="8" y="28" font-size="10.5" font-weight="700" fill="var(--text)">Cv/Nk</text>
+            <text x="256" y="162" font-size="11" font-weight="700" fill="var(--text)">T/ΘD</text>
+            <!-- Classical 3Nk -->
+            <line x1="44" y1="42" x2="270" y2="42" stroke="var(--warm)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="26" y="46" font-size="11" font-weight="700" fill="var(--warm)">3</text>
+            <text x="176" y="34" font-size="10.5" fill="var(--warm)">经典极限 3NkB (杜隆-珀蒂)</text>
+            <!-- Debye curve -->
+            <path d="M44,146 C64,145 78,128 96,94 C116,60 150,48 268,44" fill="none" stroke="var(--primary)" stroke-width="2.8"/>
+            <!-- Einstein curve slightly lower at low T -->
+            <path d="M44,146 C72,146 88,136 106,100 C124,64 156,50 268,45" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="96" y="136" font-size="11" font-weight="700" fill="var(--primary)">低温 Cv ∝ T³</text>
+            <text x="166" y="114" font-size="10.5" fill="var(--muted)">虚线：爱因斯坦(指数衰减)</text>
+          </g>
+        </svg>`,
+
+      quantumGases: `
+        <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="225" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">左：金属自由电子费米面（仅 ~kBT 电子可激发）   |   右：玻色-爱因斯坦凝聚 (BEC)</text>
+          <!-- Left: Fermi step -->
+          <g transform="translate(20,38)">
+            <rect width="290" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="40" y1="146" x2="272" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="40" y1="146" x2="40" y2="20" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="16" y="30" font-size="11" font-weight="700" fill="var(--text)">f(ε)</text>
+            <text x="262" y="162" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">ε</text>
+            <text x="24" y="48" font-size="11" fill="var(--muted)">1</text>
+            <!-- Thermal zone highlight -->
+            <rect x="136" y="34" width="44" height="112" fill="var(--warm)" opacity="0.16"/>
+            <!-- T=0 step -->
+            <polyline points="40,44 158,44 158,146 266,146" fill="none" stroke="var(--cool)" stroke-width="2.6"/>
+            <!-- T>0 smoothed -->
+            <path d="M40,44 L126,44 C148,44 152,95 158,95 C164,95 168,146 192,146 L266,146" fill="none" stroke="var(--warm)" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="158" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cool)">εF</text>
+            <text x="92" y="35" text-anchor="middle" font-size="10.5" fill="var(--cool)">T=0 填满 (阶跃)</text>
+            <text x="220" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warm)">仅宽 ~kBT 激发</text>
+            <text x="220" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warm)">⇒ 电子热容 Cv ∝ T</text>
+          </g>
+          <!-- Right: BEC -->
+          <g transform="translate(330,38)">
+            <rect width="290" height="172" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <line x1="44" y1="146" x2="272" y2="146" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="44" y1="146" x2="44" y2="20" stroke="var(--text)" stroke-width="1.5"/>
+            <text x="8" y="30" font-size="10.5" font-weight="700" fill="var(--text)">N₀/N</text>
+            <text x="242" y="162" font-size="11" font-weight="700" fill="var(--text)">T / T꜀</text>
+            <text x="28" y="44" font-size="11" fill="var(--muted)">1</text>
+            <!-- Tc marker -->
+            <line x1="184" y1="34" x2="184" y2="146" stroke="var(--border-strong)" stroke-dasharray="4 3"/>
+            <text x="184" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">1 (T꜀)</text>
+            <!-- N0/N = 1 - (T/Tc)^(3/2) -->
+            <path d="M44,40 C98,42 146,84 184,146 L266,146" fill="none" stroke="var(--primary)" stroke-width="2.8"/>
+            <text x="206" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">凝聚相 (μ = 0)</text>
+            <text x="206" y="72" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">N₀/N = 1 − (T/T꜀)³/²</text>
+            <text x="232" y="124" text-anchor="middle" font-size="10.5" fill="var(--muted)">正常气相</text>
+            <text x="232" y="138" text-anchor="middle" font-size="10.5" fill="var(--muted)">(μ &lt; 0)</text>
+          </g>
+        </svg>`,
+
+      threeEnsembles: `
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="220" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">三大统计系综：按“盒子的边界条件”选对应桥梁</text>
+          <!-- Microcanonical -->
+          <g transform="translate(18,40)">
+            <rect width="192" height="164" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <rect x="48" y="16" width="96" height="54" rx="6" fill="var(--surface)" stroke="var(--text)" stroke-width="3.2"/>
+            <text x="96" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">孤立保温盒</text>
+            <text x="96" y="57" text-anchor="middle" font-size="10.5" fill="var(--muted)">不传热 · 不漏气</text>
+            <text x="96" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">微正则系综</text>
+            <text x="96" y="112" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">固定：N, V, E</text>
+            <text x="96" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">S = kB ln Ω</text>
+            <text x="96" y="154" text-anchor="middle" font-size="10.5" fill="var(--muted)">ρ = 1/Ω (等概率)</text>
+          </g>
+          <!-- Canonical -->
+          <g transform="translate(224,40)">
+            <rect width="192" height="164" rx="10" fill="var(--surface-alt)" stroke="var(--primary)" stroke-width="1.6"/>
+            <rect x="34" y="10" width="124" height="66" rx="8" fill="var(--warm)" opacity="0.14" stroke="var(--warm)" stroke-dasharray="4 3"/>
+            <rect x="52" y="20" width="88" height="46" rx="5" fill="var(--surface)" stroke="var(--primary)" stroke-width="2.2"/>
+            <text x="96" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">导热闭盒</text>
+            <text x="96" y="56" text-anchor="middle" font-size="10" fill="var(--warm)">大热源 T（传热）</text>
+            <text x="96" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">正则系综 ★最常用</text>
+            <text x="96" y="112" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">固定：N, V, T</text>
+            <text x="96" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">F = −kBT ln Z</text>
+            <text x="96" y="154" text-anchor="middle" font-size="10.5" fill="var(--muted)">Z = Σ e^(−βEs)</text>
+          </g>
+          <!-- Grand Canonical -->
+          <g transform="translate(430,40)">
+            <rect width="192" height="164" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <rect x="34" y="10" width="124" height="66" rx="8" fill="var(--cool)" opacity="0.14" stroke="var(--cool)" stroke-dasharray="4 3"/>
+            <rect x="52" y="20" width="88" height="46" rx="5" fill="var(--surface)" stroke="var(--cool)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="96" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cool)">透气开盒</text>
+            <text x="96" y="56" text-anchor="middle" font-size="10" fill="var(--cool)">热源 T + 粒子源 μ</text>
+            <text x="96" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">巨正则系综</text>
+            <text x="96" y="112" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">固定：μ, V, T</text>
+            <text x="96" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--cool)">−pV = −kBT ln Ξ</text>
+            <text x="96" y="154" text-anchor="middle" font-size="10.5" fill="var(--muted)">Ξ = Σ e^(−β(Es−μN))</text>
+          </g>
+        </svg>`,
+
+      fluctuationBridge: `
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="190" fill="var(--surface)"/>
+          <text x="18" y="24" font-size="13" font-weight="700" fill="var(--text)">配分函数连续求导链：一阶得平均值，二阶直接得涨落！</text>
+          <!-- Chain boxes -->
+          <rect x="20" y="48" width="140" height="68" rx="8" fill="var(--surface-alt)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="90" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">ln Z(β, V)</text>
+          <text x="90" y="98" text-anchor="middle" font-size="11" fill="var(--muted)">核心总账本</text>
+
+          <line x1="164" y1="82" x2="218" y2="82" stroke="var(--text)" stroke-width="2"/>
+          <polygon points="222,82 213,77 213,87" fill="var(--text)"/>
+          <text x="192" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">−∂/∂β</text>
+
+          <rect x="226" y="48" width="150" height="68" rx="8" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.6"/>
+          <text x="301" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">平均能量 Ē</text>
+          <text x="301" y="98" text-anchor="middle" font-size="11" fill="var(--muted)">宏观内能 U = Ē ∝ N</text>
+
+          <line x1="380" y1="82" x2="434" y2="82" stroke="var(--text)" stroke-width="2"/>
+          <polygon points="438,82 429,77 429,87" fill="var(--text)"/>
+          <text x="408" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">−∂/∂β</text>
+
+          <rect x="442" y="48" width="178" height="68" rx="8" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="2"/>
+          <text x="531" y="74" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--warm)">(ΔE)² = kBT² Cv</text>
+          <text x="531" y="98" text-anchor="middle" font-size="11" fill="var(--text-secondary)">能量方差 ∝ N</text>
+
+          <!-- Bottom takeaway bar -->
+          <rect x="20" y="132" width="600" height="44" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="320" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">
+            相对涨落 √(ΔE)² / Ē  ∝  1 / √N  ≈  10⁻¹¹（N ~ 10²³）⇒ 宏观极稳，三大系综在热力学极限下等价！
+          </text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 7 UNIFIED CHAPTERS ALIGNED WITH COURSE SYLLABUS (Ch.1-3 & Ch.6-9; Ch.4-5 omitted)
+    // =========================================================================
+    const TUTORIAL_MODULES = [
+      {
+        id: 'ch1',
+        shortTitle: 'Ch.1 热力学规律',
+        title: '第一章：热力学的基本规律（第零、一、二定律与熵）',
+        goal: '掌握物态系数关系 α = κT p β、第一/第二定律、卡诺定理与母方程 dU = T dS − p dV。',
+        sections: [
+          {
+            heading: '1.1 物态系数、第一定律与绝热/多方过程',
+            intuition: '第零定律定义温度 T，第一定律算能量总账：想让系统内能 U 增加，只有传热 Q 或外界做功 W 两条路。区分状态函数与过程量的诀窍：看它“只认起点终点”（U, S, p, V, T）还是“看走哪条路”（Q, W）。',
+            diagramKey: 'pvCarnot',
+            steps: [
+              `三个热力学“脾气系数”：体胀 <span class="m">α = ${fr('1', '<i>V</i>')}${pd('V', 'T', 'p')}</span>、压强 <span class="m">β = ${fr('1', '<i>p</i>')}${pd('p', 'T', 'V')}</span>、等温压缩 <span class="m">κ<sub>T</sub> = −${fr('1', '<i>V</i>')}${pd('V', 'p', 'T')}</span>，循环关系锁死 <strong><span class="m">α = κ<sub>T</sub><i>p</i>β</span></strong>（反推物态方程必用 <span class="m">d<i>V</i> = <i>V</i>α d<i>T</i> − <i>V</i>κ<sub>T</sub> d<i>p</i></span>）。`,
+              `第一定律：<span class="m">d<i>U</i> = δ<i>Q</i> + δ<i>W</i> = δ<i>Q</i> − <i>p</i> d<i>V</i></span>。等容 <span class="m"><i>Q</i><sub>V</sub> = Δ<i>U</i></span>；等压定义焓 <span class="m"><i>H</i> = <i>U</i> + <i>pV</i></span>，<span class="m"><i>Q</i><sub>p</sub> = Δ<i>H</i></span>；理想气体迈耶公式 <span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = <i>nR</i></span>。`,
+              `理想气体准静态绝热（<span class="m">δ<i>Q</i> = 0</span>）：<span class="m"><i>pV</i><sup>γ</sup> = const</span>（<span class="m">γ = <i>C</i><sub>p</sub>/<i>C</i><sub>V</sub> &gt; 1</span>），<i>p–V</i> 图上绝热线比等温线更陡；多方过程 <span class="m"><i>pV</i><sup>n</sup> = const</span> 的热容 <span class="m"><i>C</i><sub>n</sub> = <i>C</i><sub>V</sub>(<i>n</i>−γ)/(<i>n</i>−1)</span>。`
+            ],
+            example: `<strong>例题：已知某气体 α = R/(pV)、β = 1/T，求其物态方程。</strong><p>① 由 <span class="m">α = κ<sub>T</sub><i>p</i>β</span> 解出 <span class="m">κ<sub>T</sub> = α/(<i>p</i>β) = <i>RT</i>/(<i>p</i>²<i>V</i>)</span>；<br>② 代入全微分 <span class="m">d<i>V</i> = <i>V</i>α d<i>T</i> − <i>V</i>κ<sub>T</sub> d<i>p</i> = (<i>R</i>/<i>p</i>) d<i>T</i> − (<i>RT</i>/<i>p</i>²) d<i>p</i> = d(<i>RT</i>/<i>p</i>)</span>；<br>③ 直接积分得物态方程 <span class="m"><i>pV</i> = <i>RT</i></span>（含积分常数）。</p>`
+          },
+          {
+            heading: '1.2 第二定律、卡诺定理与熵增原理',
+            intuition: '能量守恒不禁止“凉水自己变热”，但现实是单行道。第二定律给出方向尺子——熵 S：孤立系统自发过程总让总熵增加（可逆时不变），绝不减少。',
+            steps: [
+              `卡诺定理：工作在高温 <span class="m"><i>T</i>₁</span> 与低温 <span class="m"><i>T</i>₂</span> 之间的一切热机，可逆机效率最大：<span class="m">η = 1 − <i>T</i>₂/<i>T</i>₁</span>。`,
+              `克劳修斯不等式：<span class="m">∮ ${fr('δ<i>Q</i>', '<i>T</i>')} ≤ 0</span>（可逆取等号）⇒ 导出状态函数熵 <span class="m">d<i>S</i> = (${fr('δ<i>Q</i>', '<i>T</i>')})<sub>rev</sub></span>，一般过程 <span class="m">d<i>S</i> ≥ δ<i>Q</i>/<i>T</i></span>。`,
+              `熵增原理：绝热/孤立系 <span class="m">Δ<i>S</i> ≥ 0</span>。算不可逆过程的 <span class="m">Δ<i>S</i></span>，必须在同初末态间自造可逆路径积分（理想气体通用式 <span class="m">Δ<i>S</i> = <i>C</i><sub>V</sub> ln(<i>T</i>/<i>T</i>₀) + <i>nR</i> ln(<i>V</i>/<i>V</i>₀)</span>）。`,
+              `热力学基本微分方程：<span class="eq">d<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i></span>全是状态函数，对可逆与不可逆过程的微变均成立。`
+            ],
+            example: `<strong>例题：1 mol 理想气体向真空自由膨胀，体积由 V 增至 3V，求熵变 ΔS。</strong><p>① 绝热自由膨胀不可逆（Q=0, W=0 ⇒ ΔU=0 ⇒ T 不变），绝不能用 Q/T = 0 乱算！<br>② 改走同初末态的可逆等温膨胀：<span class="m">Δ<i>S</i> = ∫<sub>rev</sub> δ<i>Q</i>/<i>T</i> = ∫ (<i>p</i>/<i>T</i>) d<i>V</i> = <i>R</i> ln 3 &gt; 0</span>。</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        shortTitle: 'Ch.2 均匀物质性质',
+        title: '第二章：均匀物质的热力学性质（势函数与麦克斯韦）',
+        goal: '掌握四大热力学势 U, H, F, G、麦克斯韦四式，熟练推导内能/焓方程、Cp−CV 与热辐射。',
+        sections: [
+          {
+            heading: '2.1 四大热力学势、特性函数与平衡判据',
+            intuition: '实验室很难控制“熵不变”，通常控温、控压或控体积。用勒让德变换换掉自变量，就能得到顺手的“方向盘”：等温等容看自由能 F 最小，等温等压看吉布斯函数 G 最小。',
+            diagramKey: 'thermoSquare',
+            steps: [
+              `内能 <span class="m"><i>U</i>(<i>S</i>, <i>V</i>)</span>：<span class="m">d<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i></span>；焓 <span class="m"><i>H</i>(<i>S</i>, <i>p</i>) = <i>U</i> + <i>pV</i></span>：<span class="m">d<i>H</i> = <i>T</i> d<i>S</i> + <i>V</i> d<i>p</i></span>（节流过程等焓）。`,
+              `自由能 <span class="m"><i>F</i>(<i>T</i>, <i>V</i>) = <i>U</i> − <i>TS</i></span>：<span class="m">d<i>F</i> = −<i>S</i> d<i>T</i> − <i>p</i> d<i>V</i></span>（<strong>等温等容</strong> <span class="m">d<i>F</i> ≤ 0</span>，平衡时 <i>F</i> 最小）。`,
+              `吉布斯函数 <span class="m"><i>G</i>(<i>T</i>, <i>p</i>) = <i>U</i> − <i>TS</i> + <i>pV</i></span>：<span class="m">d<i>G</i> = −<i>S</i> d<i>T</i> + <i>V</i> d<i>p</i></span>（<strong>等温等压</strong> <span class="m">d<i>G</i> ≤ 0</span>，平衡时 <i>G</i> 最小）。`,
+              `特性函数求导一步到位：已知 <span class="m"><i>F</i>(<i>T</i>,<i>V</i>)</span> 可直接得 <span class="m"><i>S</i> = −${pd('F', 'T', 'V')}</span>、<span class="m"><i>p</i> = −${pd('F', 'V', 'T')}</span> 与吉布斯-亥姆霍兹方程 <span class="m"><i>U</i> = <i>F</i> − <i>T</i>${pd('F', 'T', 'V')}</span>。`
+            ],
+            example: `<strong>例题：已知某系统自由能 F(T, V) = −aT⁴V/3，一口气求 p、S、U。</strong><p>对照 <span class="m">d<i>F</i> = −<i>S</i> d<i>T</i> − <i>p</i> d<i>V</i></span> 直接读偏导：<br>① <span class="m"><i>p</i> = −${pd('F', 'V', 'T')} = <i>aT</i>⁴/3</span>；② <span class="m"><i>S</i> = −${pd('F', 'T', 'V')} = (4/3)<i>aT</i>³<i>V</i></span>；<br>③ <span class="m"><i>U</i> = <i>F</i> + <i>TS</i> = (−1/3 + 4/3)<i>aT</i>⁴<i>V</i> = <i>aT</i>⁴<i>V</i></span>（正是光子气体！）。</p>`
+          },
+          {
+            heading: '2.2 麦克斯韦四式与三大高频推导',
+            intuition: '温度计测不到熵 S。麦克斯韦关系利用“二阶混合偏导相等”，把不可测的熵偏导翻译成可测的 p, V, T 偏导，是整章证明题的万能桥。',
+            steps: [
+              `四个麦克斯韦关系（口诀：微分式右边<strong>同号出正，异号出负</strong>）：<span class="eq">${pd('S', 'V', 'T')} = ${pd('p', 'T', 'V')} ，  ${pd('S', 'p', 'T')} = −${pd('V', 'T', 'p')}</span>以及 <span class="m">${pd('T', 'V', 'S')} = −${pd('p', 'S', 'V')}</span>，<span class="m">${pd('T', 'p', 'S')} = ${pd('V', 'S', 'p')}</span>。`,
+              `内能方程与焓方程：<span class="eq">${pd('U', 'V', 'T')} = <i>T</i>${pd('p', 'T', 'V')} − <i>p</i> ，  ${pd('H', 'p', 'T')} = <i>V</i> − <i>T</i>${pd('V', 'T', 'p')}</span>代入理想气体为 0；代入范氏气体得 <span class="m">${pd('U', 'V', 'T')} = <i>n</i>²<i>a</i>/<i>V</i>²</span>（克服分子引力做功）。`,
+              `热容差通用公式：<span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = <i>T</i>${pd('p', 'T', 'V')}${pd('V', 'T', 'p')} = −<i>T</i>${pd('V', 'T', 'p')}²${pd('p', 'V', 'T')} = ${fr('<i>TV</i>α²', 'κ<sub>T</sub>')} &gt; 0</span>。`,
+              `热辐射（<span class="m"><i>p</i> = <i>u</i>(<i>T</i>)/3</span>）代内能方程立刻推出斯特藩-玻耳兹曼定律 <span class="m"><i>u</i> = <i>aT</i>⁴</span>；节流过程（<span class="m">Δ<i>H</i> = 0</span>）焦汤系数 <span class="m">μ<sub>J-T</sub> = ${fr('1', '<i>C</i><sub>p</sub>')}[<i>T</i>${pd('V', 'T', 'p')} − <i>V</i>]</span>。`
+            ],
+            example: `<strong>例题：由热辐射压强 p = u(T)/3 推导能量密度 u = aT⁴。</strong><p>① 内能 <span class="m"><i>U</i> = <i>u</i>(<i>T</i>)<i>V</i></span>，故 <span class="m">${pd('U', 'V', 'T')} = <i>u</i></span>；<br>② 代入内能方程：<span class="m"><i>u</i> = <i>T</i>(d<i>p</i>/d<i>T</i>) − <i>p</i> = (<i>T</i>/3) d<i>u</i>/d<i>T</i> − <i>u</i>/3</span>；<br>③ 整理得 <span class="m">d<i>u</i>/<i>u</i> = 4 d<i>T</i>/<i>T</i></span>，积分即得 <span class="m"><i>u</i> = <i>aT</i>⁴</span>！</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        shortTitle: 'Ch.3 单元系相变',
+        title: '第三章：单元系的相变（化学势证明、克拉珀龙与二级相变）',
+        goal: '吃透稳定条件与“μ = g ≠ u”欧拉证明，掌握克拉珀龙、范氏临界点与埃伦费斯特方程。',
+        sections: [
+          {
+            heading: '3.1 稳定平衡条件、化学势 μ = g 证明与巨势 J',
+            intuition: '平衡只是极值，熵极大（δ²S < 0）才稳如泰山。打开容器大门允许粒子进出后，化学势 μ 衡量粒子的“逃跑倾向”，粒子永远从高 μ 流向低 μ。',
+            steps: [
+              `热力学稳定平衡条件（<span class="m">δ²<i>S</i> &lt; 0</span>）：<strong><span class="m"><i>C</i><sub>V</sub> &gt; 0</span></strong>（吸热升温）且 <strong><span class="m">${pd('p', 'V', 'T')} &lt; 0</span></strong>（即 <span class="m">κ<sub>T</sub> &gt; 0</span>，压缩增压）。`,
+              `开放系四个微分式统一加 <span class="m">+ μ d<i>n</i></span>：<span class="m">μ = ${pd('U', 'n', 'S,V')} = ${pd('H', 'n', 'S,p')} = ${pd('F', 'n', 'T,V')} = ${pd('G', 'n', 'T,p')}</span>。`,
+              `<strong>讲义专题必考证明（为什么 <span class="m">μ = <i>g</i></span> 却 <span class="m">μ ≠ <i>u</i></span>？）</strong>：<i>G</i>(<i>T</i>,<i>p</i>,<i>n</i>) 中 <i>T</i>,<i>p</i> 是强度量，故 <span class="m"><i>G</i> = <i>ng</i>(<i>T</i>,<i>p</i>) ⇒ μ = <i>g</i></span>；而 <i>U</i>(<i>S</i>,<i>V</i>,<i>n</i>) 是 <i>S</i>,<i>V</i>,<i>n</i> 的一次齐次函数，由欧拉定理：<span class="eq"><i>U</i> = <i>S</i>${pd('U', 'S', 'V,n')} + <i>V</i>${pd('U', 'V', 'S,n')} + <i>n</i>${pd('U', 'n', 'S,V')} = <i>TS</i> − <i>pV</i> + <i>n</i>μ ⇒ μ = ${fr('<i>U</i>−<i>TS</i>+<i>pV</i>', '<i>n</i>')} = <i>g</i> ≠ <i>u</i></span>`,
+              `开系专属特性函数——<strong>巨热力学势</strong>：<span class="m"><i>J</i> = <i>F</i> − μ<i>n</i> = −<i>pV</i></span>，<span class="m">d<i>J</i> = −<i>S</i> d<i>T</i> − <i>p</i> d<i>V</i> − <i>n</i> dμ</span>（第 8、9 章统计物理核心桥梁）。`
+            ],
+            example: `<strong>例题：两相 α, β 共存达到热、力、相变平衡需要什么条件？</strong><p>总吉布斯函数 <span class="m">d<i>G</i> = (μ<sup>α</sup> − μ<sup>β</sup>) d<i>n</i><sup>α</sup> = 0</span> ⇒ 必须同时满足：<span class="m"><i>T</i><sup>α</sup> = <i>T</i><sup>β</sup></span>、<span class="m"><i>p</i><sup>α</sup> = <i>p</i><sup>β</sup></span>、<span class="m">μ<sup>α</sup>(<i>T</i>,<i>p</i>) = μ<sup>β</sup>(<i>T</i>,<i>p</i>)</span>。</p>`
+          },
+          {
+            heading: '3.2 一级相变、范氏临界点、二级相变与第三定律',
+            intuition: '按化学势的“不光滑程度”分类：一阶导数（体积 v、熵 s）直接跳变是一级相变（有潜热）；一阶导数连续、二阶导数（cp, α, κT）跳变是二级相变（无潜热）。',
+            diagramKey: 'phaseDiagram',
+            steps: [
+              `沿相变线对 <span class="m">μ<sup>α</sup> = μ<sup>β</sup></span> 求微分，结合 <span class="m">dμ = −<i>S</i><sub>m</sub> d<i>T</i> + <i>V</i><sub>m</sub> d<i>p</i></span> 得<strong>克拉珀龙方程</strong>：<span class="eq">${fr('d<i>p</i>', 'd<i>T</i>')} = ${fr('<i>L</i>', '<i>T</i>(<i>V</i><sub>m</sub><sup>β</sup> − <i>V</i><sub>m</sub><sup>α</sup>)')}</span>冰融化 <span class="m">Δ<i>V</i><sub>m</sub> &lt; 0 ⇒ d<i>p</i>/d<i>T</i> &lt; 0</span>（加压降低熔点）。`,
+              `范氏气体临界点（水平拐点 <span class="m">${pd('p', 'V_m', 'T')} = ${pd('²p', 'V_m²', 'T')} = 0</span>）：必背 <span class="m"><i>V</i><sub>mc</sub> = 3<i>b</i></span>、<span class="m"><i>T</i><sub>c</sub> = 8<i>a</i>/(27<i>Rb</i>)</span>、<span class="m"><i>p</i><sub>c</sub> = <i>a</i>/(27<i>b</i>²)</span>；临界温度以下用<strong>麦克斯韦等面积法则</strong>定共存水平线。`,
+              `<strong>二级相变（埃伦费斯特方程）</strong>：对连续的 <span class="m"><i>s</i><sup>(1)</sup>=<i>s</i><sup>(2)</sup></span> 与 <span class="m"><i>v</i><sup>(1)</sup>=<i>v</i><sup>(2)</sup></span> 沿相界求微分，得：<span class="eq">${fr('d<i>p</i>', 'd<i>T</i>')} = ${fr('<i>c</i><sub>p</sub><sup>(2)</sup> − <i>c</i><sub>p</sub><sup>(1)</sup>', '<i>Tv</i>(α<sup>(2)</sup> − α<sup>(1)</sup>)')} = ${fr('α<sup>(2)</sup> − α<sup>(1)</sup>', 'κ<sub>T</sub><sup>(2)</sup> − κ<sub>T</sub><sup>(1)</sup>')}</span>`,
+              `热力学第三定律（能斯特定理）：<span class="m"><i>T</i> → 0</span> 时凝聚系等温 <span class="m">Δ<i>S</i><sub>T</sub> → 0</span>（绝对零度不可达到，低温下 <span class="m"><i>C</i><sub>V</sub>, <i>C</i><sub>p</sub>, α → 0</span>）。`
+            ],
+            example: `<strong>例题：气液相变中，为什么蒸气压随温度近似按指数增长？</strong><p>忽略 <span class="m"><i>V</i><sub>液</sub></span> 并将蒸气近似为理想气体 <span class="m"><i>V</i><sub>气</sub> ≈ <i>RT</i>/<i>p</i></span>，克拉珀龙方程化为克劳修斯-克拉珀龙方程 <span class="m">d(ln <i>p</i>)/d<i>T</i> = <i>L</i>/(<i>RT</i>²)</span>；若 L 近似为常数，积分即得 <span class="m"><i>p</i> ∝ exp(−<i>L</i>/<i>RT</i>)</span>。</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch6',
+        shortTitle: 'Ch.6 三大分布',
+        title: '第六章：近独立粒子的最概然分布（μ 空间与 MB/BE/FD）',
+        goal: '翻开微观盖子，掌握三维自由粒子态密度，用拉氏乘子法统一推出三种统计分布与经典极限。',
+        sections: [
+          {
+            heading: '6.1 μ 相空间态密度、等概率原理与玻耳兹曼熵',
+            intuition: '空气不会自发全挤到房间左半边，因为“均匀散开”对应的微观排法比“全挤一边”多出天文数字倍。宏观上看到的平衡态，就是微观排法 Ω 最多的那个最概然分布。',
+            steps: [
+              `<strong>等概率原理</strong>：平衡态孤立系统中，每个可能的微观态出现概率相等；玻耳兹曼熵 <span class="m"><i>S</i> = <i>k</i> ln Ω</span>（取对数保证独立系统 <span class="m">Ω = Ω₁Ω₂ ⇒ <i>S</i> = <i>S</i>₁ + <i>S</i>₂</span>）。`,
+              `单粒子 2<i>r</i> 维 μ 相空间中，每量子态占体积 <span class="m"><i>h</i><sup>r</sup></span>。三维自由粒子动量球壳内态数与<strong>能量态密度</strong>（必背起手式）：<span class="eq">dω = <i>g</i> ${fr('<i>V</i>·4π<i>p</i>² d<i>p</i>', '<i>h</i>³')} ，  <i>D</i>(ε) dε = <i>g</i> ${fr('2π<i>V</i>', '<i>h</i>³')}(2<i>m</i>)<sup>3/2</sup>ε<sup>1/2</sup> dε</span>`,
+              `光子（<span class="m">ε = ℏω = <i>cp</i></span>，两偏振 <span class="m"><i>g</i> = 2</span>）的频率态密度：<span class="m"><i>D</i>(ω) dω = ${fr('<i>V</i>ω² dω', 'π²<i>c</i>³')}</span>。`
+            ],
+            example: `<strong>例题：2 个粒子放进 3 个量子态里，按 MB、BE、FD 各有多少种微观状态？</strong><p>① 经典可分辨 MB：每个粒子 3 选 1 ⇒ <span class="m">3² = 9</span> 种；<br>② 全同玻色子 BE（可扎堆）：隔板法 <span class="m">C(3+2−1, 2) = 6</span> 种；<br>③ 全同费米子 FD（每态 ≤1）：<span class="m">C(3, 2) = 3</span> 种。</p>`
+          },
+          {
+            heading: '6.2 三种统计统一分布与经典极限条件',
+            intuition: '三种统计的唯一差别是“数微观排法的组合数公式不同”。在粒子总数 N 和总能量 E 约束下求 ln Ω 极大，瞬间得到只差一个 η（0, −1, +1）的统一公式。',
+            diagramKey: 'threeDistributions',
+            steps: [
+              `三种微观态数：<span class="m">Ω<sub>MB</sub> = <i>N</i>! ∏(ω<sub>l</sub><sup><i>a</i><sub>l</sub></sup>/<i>a</i><sub>l</sub>!)</span>；<span class="m">Ω<sub>BE</sub> = ∏(ω<sub>l</sub>+<i>a</i><sub>l</sub>−1)!/[<i>a</i><sub>l</sub>!(ω<sub>l</sub>−1)!]</span>；<span class="m">Ω<sub>FD</sub> = ∏ ω<sub>l</sub>!/[<i>a</i><sub>l</sub>!(ω<sub>l</sub>−<i>a</i><sub>l</sub>)!]</span>。`,
+              `在 <span class="m">Σ<i>a</i><sub>l</sub> = <i>N</i></span>、<span class="m">Σ<i>a</i><sub>l</sub>ε<sub>l</sub> = <i>E</i></span> 下用拉格朗日乘子求极大，统一得最概然分布：<span class="eq"><i>a</i><sub>l</sub> = ${fr('ω<sub>l</sub>', '<i>e</i><sup>α + βε<sub>l</sub></sup> + η')} &nbsp;&nbsp;(MB: η=0,&nbsp; BE: η=−1,&nbsp; FD: η=+1)</span>其中 <span class="m">β = ${fr('1', '<i>kT</i>')}</span>，<span class="m">α = −${fr('μ', '<i>kT</i>')}</span>（合记 <span class="m">α + βε = (ε − μ)/<i>kT</i></span>）。`,
+              `<strong>经典极限（非简并）条件</strong>：<span class="m"><i>e</i><sup>α</sup> ≫ 1</span> ⇔ 热德布罗意波长 <span class="m">λ = <i>h</i>/√(2π<i>mkT</i>)</span> 满足 <strong><span class="m"><i>n</i>λ³ ≪ 1</span></strong>（高温、低密度、大质量），此时 BE 与 FD 均退化为 MB。`
+            ],
+            example: `<strong>例题：比较常温常压下空气分子与金属自由电子的简并参数 nλ³。</strong><p>① 空气分子质量大、密度低 ⇒ <span class="m"><i>n</i>λ³ ~ 10<sup>−6</sup> ≪ 1</span>，严格满足经典 MB 条件；<br>② 铜中自由电子质量极轻、密度极高 ⇒ 室温下 <span class="m"><i>n</i>λ³ ≈ 3400 ≫ 1</span>，处于极强简并，必须用 FD 统计！</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch7',
+        shortTitle: 'Ch.7 玻耳兹曼统计',
+        title: '第七章：玻耳兹曼统计（配分函数 Z₁、吉布斯佯谬与热容）',
+        goal: '掌握“先算 Z₁ 再求导”全家桶，搞懂吉布斯佯谬如何通过除 N! 修正，吃透能量均分与固体热容。',
+        sections: [
+          {
+            heading: '7.1 单粒子配分函数 Z₁ 与吉布斯佯谬（绝对熵 S_Q）',
+            intuition: '单粒子配分函数 Z₁ 就像总账本：算出来之后求偏导，内能、压强、自由能全自动掉出来。不除 N! 时两瓶同种气体混合竟会算出熵增（吉布斯佯谬），除以 N! 才救活广延性！',
+            steps: [
+              `单粒子配分函数 <span class="m"><i>Z</i>₁ = Σ<sub>l</sub> ω<sub>l</sub> <i>e</i><sup>−βε<sub>l</sub></sup></span>（三维理想气体 <span class="m"><i>Z</i>₁ = <i>V</i>(2π<i>mkT</i>/<i>h</i>²)<sup>3/2</sup></span>）。直接求导得全家桶：<span class="eq"><i>U</i> = −<i>N</i> ${fr('∂ ln <i>Z</i>₁', '∂β')} ，  <i>p</i> = ${fr('<i>N</i>', 'β')}${fr('∂ ln <i>Z</i>₁', '∂<i>V</i>')} ，  <i>S</i><sub>C</sub> = <i>Nk</i>(ln <i>Z</i>₁ − β${fr('∂ ln <i>Z</i>₁', '∂β')})</span>`,
+              `<strong>吉布斯佯谬与修正</strong>：经典 <span class="m"><i>S</i><sub>C</sub></span> 含 <span class="m">ln <i>V</i></span> 而非 <span class="m">ln(<i>V</i>/<i>N</i>)</span>，不具广延性！因全同气体粒子不可分辨，须将 Ω 除以 <span class="m"><i>N</i>!</span>（熵减去 <span class="m"><i>k</i> ln <i>N</i>!</span>）：<span class="eq"><i>S</i><sub>Q</sub> = <i>S</i><sub>C</sub> − <i>k</i> ln <i>N</i>! ，  <i>F</i><sub>Q</sub> = −<i>NkT</i> ln <i>Z</i>₁ + <i>kT</i> ln <i>N</i>! ，  μ = −<i>kT</i> ln(${fr('<i>Z</i>₁', '<i>N</i>')})</span>（晶体定域原子可分辨，<strong>不除 N!</strong>。）`,
+              `麦克斯韦速率分布（<span class="m"><i>f</i>(<i>v</i>) ∝ <i>v</i>² <i>e</i><sup>−<i>mv</i>²/(2<i>kT</i>)</sup></span>）：最概然速率 <span class="m"><i>v</i><sub>p</sub> = √(2<i>kT</i>/<i>m</i>)</span> &lt; 平均速率 <span class="m">√(8<i>kT</i>/π<i>m</i>)</span> &lt; 方均根速率 <span class="m">√(3<i>kT</i>/<i>m</i>)</span>。`
+            ],
+            example: `<strong>例题：求二能级定域系统（能级 0 和 ε，非简并）的配分函数 Z₁ 与内能 U。</strong><p>① <span class="m"><i>Z</i>₁ = 1 + <i>e</i><sup>−βε</sup></span>；<br>② <span class="m"><i>U</i> = −<i>N</i> ∂ ln <i>Z</i>₁ / ∂β = <i>N</i>ε / (<i>e</i><sup>βε</sup> + 1)</span>。<br>极限检查：<span class="m"><i>T</i> → 0</span> 时 <span class="m"><i>U</i> → 0</span>；<span class="m"><i>T</i> → ∞</span> 时两态均分，<span class="m"><i>U</i> → <i>N</i>ε/2</span>。</p>`
+          },
+          {
+            heading: '7.2 能量均分定理、双原子冻结与固体热容',
+            intuition: '经典物理里每个平方项都分 (1/2)kT，但低温实验打脸了：双原子振动常温不工作，固体低温热容归零。爱因斯坦一语点破——能级量子化后，低温热能 kT 跨不过台阶 ħω，自由度被“冻住”了！',
+            diagramKey: 'heatCapacity',
+            steps: [
+              `能量均分定理：经典极限下，哈密顿量中每个独立二次项贡献 <span class="m">${fr('1', '2')}<i>kT</i></span>。双原子分子随温度升高依次解冻：平动 (<span class="m">3/2</span>) → 转动 (<span class="m">5/2</span>，常温) → 振动 (<span class="m">7/2</span>)。`,
+              `爱因斯坦固体模型：把固体看成 <span class="m">3<i>N</i></span> 个同频一维量子谐振子 <span class="m">ε<sub>n</sub> = (<i>n</i> + 1/2)ℏω</span>，配分函数 <span class="m"><i>Z</i>₁ = <i>e</i><sup>−βℏω/2</sup> / (1 − <i>e</i><sup>−βℏω</sup>)</span>，得热容：<span class="eq"><i>C</i><sub>V</sub> = 3<i>Nk</i>(${fr('Θ<sub>E</sub>', '<i>T</i>')})² ${fr('<i>e</i><sup>Θ<sub>E</sub>/<i>T</i></sup>', '(<i>e</i><sup>Θ<sub>E</sub>/<i>T</i></sup> − 1)²')}</span>`,
+              `德拜模型：考虑弹性格波声子色散，高温同样回到经典杜隆-珀蒂定律 <span class="m">3<i>Nk</i></span>，低温则精确给出实验的 <strong><span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i>³</span></strong> 律（爱因斯坦模型低温指数衰减略偏快）。`
+            ],
+            example: `<strong>例题：某二维谐振子经典哈密顿量 H = (p_x²+p_y²)/(2m) + k(x²+y²)/2，求高温摩尔定容热容。</strong><p>直接数独立平方项：共 4 个（p_x², p_y², x², y²）⇒ 单粒子平均能量 <span class="m">4 × (1/2)<i>kT</i> = 2<i>kT</i></span> ⇒ 每摩尔 <span class="m"><i>U</i> = 2<i>RT</i> ⇒ <i>C</i><sub>V,m</sub> = 2<i>R</i></span>。</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch8',
+        shortTitle: 'Ch.8 玻色与费米',
+        title: '第八章：玻色统计和费米统计（弱简并、BEC、光子与电子气）',
+        goal: '掌握量子巨配分函数 ln Ξ，吃透弱简并排斥/吸引、BEC、黑体辐射与金属自由电子气四问。',
+        sections: [
+          {
+            heading: '8.1 量子巨配分函数、弱简并、BEC 与光子气体',
+            intuition: '低温高密时粒子波函数重叠：费米子互相嫌弃像有“等效排斥力”（压强偏大），玻色子爱扎堆像有“等效吸引力”（压强偏小）。降温到 Tc 以下，玻色子雪崩式掉进基态成 BEC；而光子数不守恒，化学势天然为 0。',
+            diagramKey: 'quantumGases',
+            steps: [
+              `量子巨配分函数（上号 BE，下号 FD）：<span class="m">ln Ξ = ∓Σ ω<sub>l</sub> ln(1 ∓ <i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>，求导即得 <span class="m"><span style="text-decoration:overline">N</span> = −∂ ln Ξ/∂α</span>、<span class="m"><i>U</i> = −∂ ln Ξ/∂β</span>、<span class="m"><i>p</i> = (1/β) ∂ ln Ξ/∂<i>V</i></span>。`,
+              `<strong>弱简并修正</strong>：<span class="m"><i>U</i> = ${fr('3', '2')}<i>NkT</i>(1 ± ${fr('<i>n</i>λ³', '4√2 <i>g</i>')})</span>，<span class="m"><i>pV</i> = ${fr('2', '3')}<i>U</i></span>——<strong>费米子取 +（等效排斥，压强偏大），玻色子取 −（等效吸引，压强偏小）</strong>。`,
+              `<strong>玻色-爱因斯坦凝聚（BEC）</strong>：玻色子化学势必守 <span class="m">μ ≤ 0</span>；临界条件 <span class="m"><i>n</i>λ<sub>c</sub>³ = 2.612</span>；<span class="m"><i>T</i> &lt; <i>T</i><sub>c</sub></span> 时基态凝聚分数 <span class="m">${fr('<i>n</i>₀', '<i>n</i>')} = 1 − (${fr('<i>T</i>', '<i>T</i><sub>c</sub>')})<sup>3/2</sup></span>。`,
+              `<strong>光子气体（黑体辐射）</strong>：光子数不守恒 ⇒ <strong><span class="m">α = 0（μ = 0）</span></strong>；普朗克公式 <span class="m"><i>U</i>(ω,<i>T</i>)dω = ${fr('<i>V</i>ℏ', 'π²<i>c</i>³')}${fr('ω³ dω', '<i>e</i><sup>ℏω/<i>kT</i></sup>−1')}</span>，维恩位移 <span class="m">ℏω<sub>m</sub>/<i>kT</i> ≈ 2.822</span>，总能量 <span class="m"><i>U</i> ∝ <i>VT</i>⁴</span>，<span class="m"><i>p</i> = <i>U</i>/(3<i>V</i>)</span>，<span class="m"><i>S</i> ∝ <i>VT</i>³ → 0</span>。`
+            ],
+            example: `<strong>例题：理想玻色气体降到 T = Tc/2 时，凝聚在 ε = 0 基态的粒子占比是多少？</strong><p>直接套用 BEC 凝聚分数公式：<span class="m"><i>N</i>₀/<i>N</i> = 1 − (1/2)<sup>3/2</sup> = 1 − 1/(2√2) ≈ 64.6%</span>。</p>`
+          },
+          {
+            heading: '8.2 金属自由电子气（讲义 P53 四问核心！）',
+            intuition: '室温下铜的自由电子 nλ³ ≈ 3400，早已是强简并“费米海”。泡利原理让海深处的电子动弹不得，升温时只有水面薄薄一层 ~kT 的电子能吸热，这就是电子热容极小且线性正比于 T 的秘密！',
+            steps: [
+              `绝对零度 <span class="m"><i>T</i> = 0</span> 完全简并（<span class="m">ε &lt; μ(0)</span> 处 <span class="m"><i>f</i> = 1</span>，上方 <span class="m"><i>f</i> = 0</span>），由 <span class="m"><i>N</i> = ∫<sub>0</sub><sup>μ(0)</sup> <i>D</i>(ε) dε</span>（电子 <span class="m"><i>g</i> = 2</span>）解出<strong>费米能</strong>与零点能：<span class="eq">μ(0) = ${fr('ℏ²', '2<i>m</i>')}(3π²<i>n</i>)<sup>2/3</sup> ，  <i>U</i>(0) = ${fr('3', '5')}<i>N</i>μ(0) ，  <i>p</i>₀ = ${fr('2', '5')}<i>n</i>μ(0)</span>`,
+              `低温索末菲展开（<span class="m"><i>kT</i> ≪ μ(0)</span>）：<span class="m">μ(<i>T</i>) ≈ μ(0)[1 − ${fr('π²', '12')}(${fr('<i>kT</i>', 'μ(0)')})²]</span>；活跃电子占比 ~<span class="m"><i>kT</i>/μ(0)</span>，得出<strong>电子热容线性律</strong>：<span class="eq"><i>C</i><sub>V</sub> = ${fr('π²', '2')}<i>Nk</i> ${fr('<i>kT</i>', 'μ(0)')} = γ<i>T</i> ∝ <i>T</i></span>`,
+              `金属总热容 <span class="m"><i>C</i><sub>V</sub> = γ<i>T</i> + <i>AT</i>³</span>：室温下电子热容比晶格 <span class="m">3<i>Nk</i></span> 小两三个数量级可忽略；<strong>极低温</strong>下晶格 <span class="m"><i>T</i>³</span> 跌得比 <span class="m"><i>T</i></span> 快，电子热容反而占主导！`
+            ],
+            example: `<strong>例题：把三维自由电子气体积压缩为原来的一半（n 翻倍），μ(0) 和零点简并压 p₀ 变几倍？</strong><p>由标度律 <span class="m">μ(0) ∝ <i>n</i><sup>2/3</sup></span>、<span class="m"><i>p</i>₀ = (2/5)<i>n</i>μ(0) ∝ <i>n</i><sup>5/3</sup></span> ⇒ 密度翻倍后，费米能变为 <span class="m">2<sup>2/3</sup></span> 倍，简并压变为 <span class="m">2<sup>5/3</sup></span> 倍！</p>`
+          }
+        ]
+      },
+      {
+        id: 'ch9',
+        shortTitle: 'Ch.9 系综理论★',
+        title: '第九章：系综理论（12.7 & 12.10 白板压轴核心！）',
+        goal: '突破近独立限制！默写白板正则/巨正则求熵全过程、涨落推导、范氏方程与三行导 BE/FD。',
+        sections: [
+          {
+            heading: '9.1 Γ 空间、刘维尔定理与三大系综（白板求熵必背！）',
+            intuition: '粒子间有相互作用时总能量拆不开，就把整个 N 粒子系统当成 6N 维 Γ 空间里的“一个点”，构造无数个宏观相同副本组成系综。按边界条件（孤立/导热/透气）选微正则、正则或巨正则。',
+            diagramKey: 'threeEnsembles',
+            steps: [
+              `<strong>刘维尔定理</strong>：Γ 空间系综代表点像不可压缩流体，<span class="m">dρ/d<i>t</i> = ∂ρ/∂<i>t</i> + {ρ, <i>H</i>} = 0</span>；只要 ρ 仅是能量 <i>H</i> 的函数即处于稳态平衡。`,
+              `<strong>微正则系综 (N,V,E)</strong>：能壳内等概率 <span class="m">ρ<sub>s</sub> = 1/Ω</span>，<span class="m"><i>S</i> = <i>k</i> ln Ω</span>。`,
+              `<strong>正则系综 (N,V,T) — 12.7 白板必背</strong>：<span class="m"><i>Z</i> = Σ<sub>s</sub> <i>e</i><sup>−β<i>E</i><sub>s</sub></sup></span>，<span class="m"><i>U</i> = −∂ ln <i>Z</i>/∂β</span>，<span class="m"><i>Y</i> = −(1/β) ∂ ln <i>Z</i>/∂<i>y</i></span>；用 <span class="m">d ln <i>Z</i></span> 凑全微分导出熵与自由能：<span class="eq"><i>S</i> = <i>k</i>(ln <i>Z</i> − β${fr('∂ ln <i>Z</i>', '∂β')}) ，  <i>F</i> = <i>U</i> − <i>TS</i> = −<i>kT</i> ln <i>Z</i></span>`,
+              `<strong>巨正则系综 (V,T,μ) — 12.10 白板必背</strong>：<span class="m">Ξ = Σ<sub>N,s</sub> <i>e</i><sup>−α<i>N</i>−β<i>E</i><sub>s</sub></sup></span>，<span class="m"><span style="text-decoration:overline">N</span> = −∂ ln Ξ/∂α</span>，<span class="m"><i>U</i> = −∂ ln Ξ/∂β</span>；用 <span class="m">d ln Ξ</span> 消去 <span class="m">∂ ln Ξ/∂<i>y</i></span> 导出开系熵与巨势：<span class="eq"><i>S</i> = <i>k</i>(ln Ξ − α${fr('∂ ln Ξ', '∂α')} − β${fr('∂ ln Ξ', '∂β')}) ，  <i>J</i> = −<i>pV</i> = −<i>kT</i> ln Ξ</span>`
+            ],
+            example: `<strong>白板高频压轴：在巨正则系综下，不借用斯特林近似，三行严格推导 BE / FD 分布！</strong><p>每个单量子态 ε<sub>l</sub> 独立成开系，<span class="m">Ξ = ∏ Ξ<sub>l</sub></span>：<br>① 费米子（<span class="m"><i>a</i><sub>l</sub> = 0, 1</span>）：<span class="m">Ξ<sub>l</sub> = 1 + <i>e</i><sup>−α−βε<sub>l</sub></sup> ⇒ <span style="text-decoration:overline">a</span><sub>l</sub> = −∂ ln Ξ<sub>l</sub>/∂α = 1/(<i>e</i><sup>α+βε<sub>l</sub></sup> + 1)</span>；<br>② 玻色子（<span class="m"><i>a</i><sub>l</sub> = 0,1,2…</span>）：等比求和 <span class="m">Ξ<sub>l</sub> = 1/(1 − <i>e</i><sup>−α−βε<sub>l</sub></sup>) ⇒ <span style="text-decoration:overline">a</span><sub>l</sub> = 1/(<i>e</i><sup>α+βε<sub>l</sub></sup> − 1)</span>！</p>`
+          },
+          {
+            heading: '9.2 涨落推导、系综等价性与非理想气体第二位力系数',
+            intuition: '闭系能量和开系粒子数其实都在抖动，但算出相对涨落发现它正比于 1/√N（约 10⁻¹¹）——宏观稳如泰山，三大系综在热力学极限下完美等价！把分子相互作用放进正则位形积分，还能从微观推回范氏方程！',
+            diagramKey: 'fluctuationBridge',
+            steps: [
+              `<strong>正则系综能量涨落</strong>：<span class="eq"><span style="text-decoration:overline">(Δ<i>E</i>)²</span> = ${fr('∂² ln <i>Z</i>', '∂β²')} = −(${fr('∂<span style="text-decoration:overline">E</span>', '∂β')})<sub>V</sub> = <i>kT</i>² <i>C</i><sub>V</sub></span>相对涨落 <span class="m">√<span style="text-decoration:overline">(Δ<i>E</i>)²</span>/<span style="text-decoration:overline">E</span> ∝ 1/√<i>N</i> → 0</span>，证明正则与微正则在热力学极限下等价。`,
+              `<strong>巨正则系综粒子数涨落</strong>：<span class="m"><span style="text-decoration:overline">(Δ<i>N</i>)²</span> = −(${fr('∂<span style="text-decoration:overline">N</span>', '∂α')})<sub>β,V</sub> = <i>kT</i>${pd('<span style="text-decoration:overline">N</span>', 'μ', 'T,V')} = <i>kT</i>(${fr('<span style="text-decoration:overline">N</span>²', '<i>V</i>')}) κ<sub>T</sub></span>。气液临界点处 <span class="m">κ<sub>T</sub> → ∞</span> 导致密度大涨落（<strong>临界乳光</strong>）。`,
+              `<strong>非理想气体（§9.6 正则位形积分）</strong>：引入梅耶函数 <span class="m"><i>f</i><sub>ij</sub> = <i>e</i><sup>−βφ(<i>r</i><sub>ij</sub>)</sup> − 1</span>，保留二体项得位力展开 <span class="m"><i>pV</i> = <i>NkT</i>(1 + <i>B</i>/<i>V</i><sub>m</sub>)</span>，第二位力系数 <span class="m"><i>B</i> = −(<i>N</i><sub>A</sub>/2) ∫ <i>f</i><sub>12</sub> d<b>r</b> = <i>b</i> − <i>a</i>/(<i>RT</i>)</span>，成功从微观推回范氏方程！`
+            ],
+            example: `<strong>例题：已知单原子理想气体 U = (3/2)NkT，求正则系综中的能量相对涨落。</strong><p>① <span class="m"><i>C</i><sub>V</sub> = (3/2)<i>Nk</i></span> ⇒ <span class="m"><span style="text-decoration:overline">(Δ<i>E</i>)²</span> = <i>kT</i>²<i>C</i><sub>V</sub> = (3/2)<i>N</i>(<i>kT</i>)²</span>；<br>② 相对涨落 <span class="m">√<span style="text-decoration:overline">(Δ<i>E</i>)²</span> / <i>U</i> = √[(3/2)<i>N</i>] / [(3/2)<i>N</i>] = √(2 / 3<i>N</i>) ~ 10<sup>−11.5</sup></span>。</p>`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 36 HIGH-YIELD QUESTIONS (30 Chapter + 6 Comprehensive Synthesis, Balanced A/B/C/D)
+    // =========================================================================
+    const QUESTIONS = [
+      // Ch.1 (5)
+      {
+        id: 'q1', modId: 'ch1', secIdx: 1, module: 'Ch.1 热力学规律', tag: '核心概念',
+        prompt: '关于热力学基本方程 <span class="m">d<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i></span> 的适用范围，下列哪项表述最准确？',
+        options: [
+          '仅适用于准静态可逆过程',
+          '仅适用于理想气体的任意过程',
+          '适用于简单均匀系任意（包括不可逆）过程初末平衡态之间的微变',
+          '仅适用于绝热等容过程'
+        ],
+        answer: 2,
+        explain: '虽然推导过程借用了可逆过程 δQ = T dS 和 δW = −p dV，但最终方程中出现的 U, T, S, p, V 全是状态函数，因此只要系统初末态是相邻的平衡态，无论经历可逆还是不可逆过程，该微分关系都成立。',
+        trick: '方程里全是状态函数 ⇒ 与路径无关，可逆不可逆都成立！'
+      },
+      {
+        id: 'q2', modId: 'ch1', secIdx: 0, module: 'Ch.1 热力学规律', tag: '高频计算',
+        prompt: '1 mol 理想气体从同一初态出发，分别经等温膨胀和绝热膨胀达到相同的末体积 <span class="m"><i>V</i>₂</span>，两过程对外做功大小关系为：',
+        options: [
+          '等温膨胀做功更大',
+          '绝热膨胀做功更大',
+          '两者完全相等',
+          '取决于气体是单原子还是双原子，无法判断'
+        ],
+        answer: 0,
+        explain: '在 p–V 图上，经过同一点的绝热线斜率是等温线的 γ 倍（γ > 1），向下掉得更陡。因此膨胀到相同 V₂ 时，等温线一直在绝热线上方，曲线下面积（对外做功）更大。',
+        trick: 'p–V 图上“绝热比等温陡” ⇒ 膨胀时等温在上面积大！'
+      },
+      {
+        id: 'q3', modId: 'ch1', secIdx: 1, module: 'Ch.1 热力学规律', tag: '必考陷阱',
+        prompt: '一定量理想气体在刚性绝热容器内向真空自由膨胀，体积由 <span class="m"><i>V</i></span> 增大到 <span class="m">3<i>V</i></span>。该过程的熵变 <span class="m">Δ<i>S</i></span> 为：',
+        options: [
+          '0（因为绝热过程 Q = 0）',
+          '<span class="m"><i>nR</i> ln 3</span>',
+          '<span class="m">−<i>nR</i> ln 3</span>',
+          '<span class="m"><i>C</i><sub>V</sub> ln 3</span>'
+        ],
+        answer: 1,
+        explain: '绝热自由膨胀是不可逆过程，不能直接用 δQ/T = 0！因 Q=0、W=0 ⇒ ΔU=0 ⇒ 末温 T 不变。在同初末态间构造可逆等温膨胀：ΔS = ∫(p/T)dV = nR ln(3V/V) = nR ln 3 > 0。',
+        trick: '算不可逆过程 ΔS 的铁律：绝不用 Q/T，必须自造可逆路径！'
+      },
+      {
+        id: 'q4', modId: 'ch1', secIdx: 1, module: 'Ch.1 热力学规律', tag: '卡诺定理',
+        prompt: '一可逆热机工作在 <span class="m">600 K</span> 高温热源和 <span class="m">300 K</span> 低温热源之间。若每循环从高温热源吸热 <span class="m">1000 J</span>，则向低温热源放热和对外净功分别为：',
+        options: [
+          '放热 250 J，净功 750 J',
+          '放热 600 J，净功 400 J',
+          '放热 300 J，净功 700 J',
+          '放热 500 J，净功 500 J'
+        ],
+        answer: 3,
+        explain: '可逆卡诺热机效率 η = 1 − T₂/T₁ = 1 − 300/600 = 50%。因此净功 W = ηQ₁ = 500 J，放热 Q₂ = Q₁ − W = 500 J（且满足 Q₁/T₁ = Q₂/T₂）。',
+        trick: '卡诺机效率只看热力学温度比 η = 1 − T₂/T₁（切记用开尔文 K）。'
+      },
+      {
+        id: 'q5', modId: 'ch1', secIdx: 1, module: 'Ch.1 热力学规律', tag: '概念辨析',
+        prompt: '关于热力学第二定律和熵增原理，下列判断正确的是：',
+        options: [
+          '任何系统的熵都不可能减少',
+          '绝热可逆过程的熵变一定为零',
+          '克劳修斯不等式 ∮ δQ/T ≤ 0 中，T 指的是系统自身的瞬时温度',
+          '冰箱把热量从低温传到高温违背了第二定律'
+        ],
+        answer: 1,
+        explain: '只有孤立系统（或绝热系统）才保证 ΔS ≥ 0，非孤立系放热时熵可以减少（如水结冰）；绝热可逆过程 δQ=0 且可逆，故 dS=0（等熵过程）；克劳修斯不等式中的 T 是热源温度；冰箱消耗了外界电功，不违背第二定律。',
+        trick: '绝热 + 可逆 = 等熵（dS = 0）；非孤立系熵可以减小！'
+      },
+
+      // Ch.2 (5)
+      {
+        id: 'q6', modId: 'ch2', secIdx: 0, module: 'Ch.2 均匀物质性质', tag: '平衡判据',
+        prompt: '在<strong>等温、等压</strong>且无非体积功的条件下，一个封闭系统自发演化的方向和达到平衡的条件是：',
+        options: [
+          '自由能 F 减小，平衡时 F 最小',
+          '内能 U 减小，平衡时 U 最小',
+          '吉布斯函数 G 减小，平衡时 G 最小',
+          '焓 H 增大，平衡时 H 最大'
+        ],
+        answer: 2,
+        explain: '等温等容看自由能 F（dF ≤ 0，平衡 F 最小）；等温等压看吉布斯函数 G（dG ≤ 0，平衡 G 最小）。',
+        trick: '记住自然自变量就行：F(T,V) 管等温等容，G(T,p) 管等温等压！'
+      },
+      {
+        id: 'q7', modId: 'ch2', secIdx: 1, module: 'Ch.2 均匀物质性质', tag: '麦克斯韦关系',
+        prompt: `利用热力学正方形或 <span class="m">d<i>G</i> = −<i>S</i> d<i>T</i> + <i>V</i> d<i>p</i></span>，偏导数 <span class="m">${pd('S', 'p', 'T')}</span> 等于：`,
+        options: [
+          `<span class="m">−${pd('V', 'T', 'p')}</span>`,
+          `<span class="m">${pd('V', 'T', 'p')}</span>`,
+          `<span class="m">${pd('p', 'T', 'V')}</span>`,
+          `<span class="m">−${pd('p', 'V', 'T')}</span>`
+        ],
+        answer: 0,
+        explain: '由 dG = −S dT + V dp，利用二阶混合偏导相等：∂(−S)/∂p|T = ∂V/∂T|p ⇒ (∂S/∂p)T = −(∂V/∂T)p。',
+        trick: 'G 对应的 dG = −S dT + V dp 一负一正 ⇒ 麦克斯韦关系一定带负号！'
+      },
+      {
+        id: 'q8', modId: 'ch2', secIdx: 1, module: 'Ch.2 均匀物质性质', tag: '能态方程',
+        prompt: `某气体的物态方程为 <span class="m"><i>p</i>(<i>V</i> − <i>nb</i>) = <i>nRT</i></span>（仅考虑分子固有体积，无分子间吸引），则其内能对体积的偏导 <span class="m">${pd('U', 'V', 'T')}</span> 等于：`,
+        options: [
+          '<span class="m"><i>nb</i> / <i>V</i>²</span>',
+          '<span class="m">−<i>p</i></span>',
+          '<span class="m"><i>nRT</i> / (<i>V</i> − <i>nb</i>)</span>',
+          '0'
+        ],
+        answer: 3,
+        explain: '代入能态方程 (∂U/∂V)T = T(∂p/∂T)V − p。这里 p = nRT/(V−nb)，所以 T(∂p/∂T)V = nRT/(V−nb) = p，相减恰好为 0！说明分子间无吸引项 a/V² 时，内能依然不依赖体积。',
+        trick: '只要 p 正比于 T，能态方程 T(∂p/∂T)V − p 必恒等于 0！'
+      },
+      {
+        id: 'q9', modId: 'ch2', secIdx: 1, module: 'Ch.2 均匀物质性质', tag: '节流过程',
+        prompt: '在焦耳-汤姆孙多孔塞节流实验中，气体稳定流过多孔塞前后，下列哪个热力学量保持不变？',
+        options: [
+          '温度 T',
+          '焓 H',
+          '熵 S',
+          '自由能 F'
+        ],
+        answer: 1,
+        explain: '节流过程是绝热不可逆膨胀，外界在两侧对气体做净功 p₁V₁ − p₂V₂ = U₂ − U₁ ⇒ U₁ + p₁V₁ = U₂ + p₂V₂，即初末态焓相等（H₁ = H₂）；因为不可逆且绝热，熵必定增加（S₂ > S₁）。',
+        trick: '节流三大特征：绝热、不可逆（熵增）、初末等焓（H₁ = H₂）！'
+      },
+      {
+        id: 'q10', modId: 'ch2', secIdx: 1, module: 'Ch.2 均匀物质性质', tag: '热辐射',
+        prompt: '已知平衡热辐射的辐射压强与能量密度满足 <span class="m"><i>p</i> = <i>u</i>(<i>T</i>)/3</span>，则其熵密度 <span class="m"><i>s</i> = <i>S</i>/<i>V</i></span> 与能量密度 <span class="m"><i>u</i></span> 的关系为：',
+        options: [
+          '<span class="m"><i>s</i> = <i>u</i> / <i>T</i></span>',
+          '<span class="m"><i>s</i> = <i>u</i> / (3<i>T</i>)</span>',
+          '<span class="m"><i>s</i> = 4<i>u</i> / (3<i>T</i>)</span>',
+          '<span class="m"><i>s</i> = 2<i>u</i> / (3<i>T</i>)</span>'
+        ],
+        answer: 2,
+        explain: '由 U = uV = aT⁴V，沿等容线或由 G = U − TS + pV = 0（光子 μ = 0 ⇒ G = 0！）立刻得 TS = U + pV = uV + (1/3)uV = (4/3)uV ⇒ s = 4u/(3T) = (4/3)aT³！',
+        trick: '光子 μ = 0 ⇒ G = U − TS + pV = 0 ⇒ 一秒口算 s = (u + p)/T = 4u/(3T)！'
+      },
+
+      // Ch.3 (5)
+      {
+        id: 'q11', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '化学势专题',
+        prompt: '对单组元均匀系统，化学势 <span class="m">μ</span> 与下列四个摩尔热力学势中的哪一个严格相等？',
+        options: [
+          '摩尔吉布斯函数 <span class="m"><i>g</i> = <i>G</i> / <i>n</i></span>',
+          '摩尔自由能 <span class="m"><i>f</i> = <i>F</i> / <i>n</i></span>',
+          '摩尔内能 <span class="m"><i>u</i> = <i>U</i> / <i>n</i></span>',
+          '摩尔焓 <span class="m"><i>h</i> = <i>H</i> / <i>n</i></span>'
+        ],
+        answer: 0,
+        explain: '虽然 μ = (∂U/∂n)S,V = (∂F/∂n)T,V = (∂G/∂n)T,p，但只有 G(T, p, n) 的其他两个自变量 T, p 全是强度量，故 G(T,p,n) = ng(T,p) ⇒ μ = g。',
+        trick: '偏导都等于 μ，但直接除以 n 等于 μ 的只有 G/n！'
+      },
+      {
+        id: 'q12', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '欧拉证明★',
+        prompt: `讲义专题思考：既然 <span class="m"><i>U</i> = <i>nu</i></span> 且 <span class="m">μ = ${pd('U', 'n', 'S,V')}</span>，为什么不能直接得出 <span class="m">μ = <i>u</i></span>？`,
+        options: [
+          '因为内能 U 不是广延量',
+          '因为固定总 S, V 改变摩尔数 n 时，摩尔熵 s = S/n 与摩尔体积 v = V/n 也跟着变，u(s,v) 不是常数',
+          '因为只有理想气体才满足 U = nu',
+          '因为 μ = (∂U/∂n)T,p，而不是固定 S, V'
+        ],
+        answer: 1,
+        explain: 'G(T,p,n) 中 T, p 是强度量，固定 T, p 改 n 时 g(T,p) 不变；而 U(S,V,n) 中 S, V 是广延量，固定总 S, V 往里加物质 n 时，单摩尔分摊的 s = S/n 和 v = V/n 会被压缩，由欧拉齐次定理可得 U = TS − pV + nμ ⇒ μ = g ≠ u。',
+        trick: '强度量 (T,p) 固定时 g 不动；广延量 (S,V) 固定时 s,v 会被压小！'
+      },
+      {
+        id: 'q13', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '二级相变',
+        prompt: '按埃伦费斯特分类法，二级相变在相变点处的典型热力学特征是：',
+        options: [
+          '化学势 μ 不连续，无潜热',
+          '有相变潜热 L ≠ 0，但体积不突变',
+          '熵和体积连续（无潜热、无体积突变），但热容 <span class="m"><i>c</i><sub>p</sub></span>、体胀系数 <span class="m">α</span> 等二阶偏导发生跃变',
+          '化学势的所有各阶偏导全部连续'
+        ],
+        answer: 2,
+        explain: '平衡相变点处化学势 μ 本身总是连续的。一级相变是 μ 的一阶偏导（−s, v）突变（有潜热、体积变）；二级相变是 μ 与一阶偏导均连续，二阶偏导（cp, α, κT）发生有限跃变，相界斜率由埃伦费斯特方程给出。',
+        trick: '几级相变 = 化学势 μ 的第几阶偏导开始突变！'
+      },
+      {
+        id: 'q14', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '临界点',
+        prompt: '求范德瓦尔斯气体临界点坐标 <span class="m">(<i>p</i><sub>c</sub>, <i>V</i><sub>mc</sub>, <i>T</i><sub>c</sub>)</span> 时，除物态方程外，还需联立的两个数学条件是：',
+        options: [
+          `<span class="m">${pd('p', 'T', 'v')} = 0</span> 与 <span class="m">${pd('²p', 'T²', 'v')} = 0</span>`,
+          `<span class="m">${pd('U', 'v', 'T')} = 0</span> 与 <span class="m">${pd('S', 'v', 'T')} = 0</span>`,
+          `<span class="m">${pd('v', 'T', 'p')} = 0</span> 与 <span class="m">${pd('p', 'v', 'S')} = 0</span>`,
+          `<span class="m">${pd('p', 'v', 'T')} = 0</span> 与 <span class="m">${pd('²p', 'v²', 'T')} = 0</span>`
+        ],
+        answer: 3,
+        explain: '临界等温线在临界点处切线水平且凹凸性改变（水平拐点），故 p 对 v 的一阶和二阶恒温偏导同时为零，由此解出 Vmc = 3b, Tc = 8a/(27Rb), pc = a/(27b²)。',
+        trick: '临界点 = p–v 临界等温线的水平拐点 ⇒ 一阶、二阶对 v 偏导全为 0！'
+      },
+      {
+        id: 'q15', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '第三定律',
+        prompt: '根据热力学第三定律（能斯特热定理），当温度 <span class="m"><i>T</i> → 0</span> 时，下列哪个结论必定成立？',
+        options: [
+          '凝聚系的定压热容 <span class="m"><i>C</i><sub>p</sub> → 0</span>，体胀系数 <span class="m">α → 0</span>',
+          '所有气体的压强趋于恒定非零值',
+          '系统的内能 U 必须等于零',
+          '系统的自由能 F 发散至无穷大'
+        ],
+        answer: 0,
+        explain: 'T→0 时等温过程 ΔS→0，意味着 (∂S/∂p)T → 0，结合麦克斯韦关系 (∂S/∂p)T = −(∂V/∂T)p ⇒ α → 0；同时为保证 S = ∫(Cp/T)dT 有限，Cp 和 CV 必须随 T→0 趋于 0。',
+        trick: '第三定律推论：T → 0 时 ΔS → 0，同时 CV, Cp, α 全趋于 0！'
+      },
+
+      // Ch.6 (5)
+      {
+        id: 'q16', modId: 'ch6', secIdx: 0, module: 'Ch.6 三大分布', tag: '相空间态数',
+        prompt: '一个无自旋（<span class="m"><i>g</i> = 1</span>）的自由粒子被限制在体积为 <span class="m"><i>V</i></span> 的三维箱子内，其动量大小小于 <span class="m"><i>p</i></span> 的量子态总数约等于：',
+        options: [
+          `<span class="m">${fr('<i>V</i> · 4π<i>p</i>²', '<i>h</i>³')}</span>`,
+          `<span class="m">${fr('<i>V</i> · (4/3)π<i>p</i>³', '<i>h</i>³')}</span>`,
+          `<span class="m">${fr('<i>V</i> · (4/3)π<i>p</i>³', '<i>h</i>²')}</span>`,
+          `<span class="m">${fr('<i>V</i> · π<i>p</i>³', '3<i>h</i>³')}</span>`
+        ],
+        answer: 1,
+        explain: '三维 6 维 μ 相空间中，位置体积为 V，动量球体积为 (4/3)πp³，每个量子态占相体积 h³，相除即得 Ω(p) = V · (4/3)πp³ / h³。',
+        trick: '相空间体积 ÷ h^(自由度数)：三维粒子是 V × (4/3)πp³ ÷ h³！'
+      },
+      {
+        id: 'q17', modId: 'ch6', secIdx: 1, module: 'Ch.6 三大分布', tag: '经典极限',
+        prompt: '下列关于玻色子（BE）和费米子（FD）的说法中，哪一项是正确的？',
+        options: [
+          '玻色子自旋为半整数，遵守泡利不相容原理',
+          '费米子的化学势在任何温度下都必须小于等于零',
+          '全同粒子在高温、低密度（<span class="m"><i>e</i><sup>α</sup> ≫ 1</span> 即 <span class="m"><i>n</i>λ³ ≪ 1</span>）极限下，BE 和 FD 都退化为玻耳兹曼分布',
+          '玻耳兹曼分布要求粒子必须不可分辨'
+        ],
+        answer: 2,
+        explain: '玻色子是整数自旋（无泡利限制，且要求 μ ≤ 0）；费米子是半整数自旋（遵守泡利原理，低温金属电子 μ ≈ μ(0) > 0）；当 e^α ≫ 1（nλ³ ≪ 1）时分母 ±1 可忽略，两者皆退化为 MB 分布。',
+        trick: 'BE：整数自旋、η=−1、μ≤0；FD：半整数自旋、η=+1、每态 ≤1。'
+      },
+      {
+        id: 'q18', modId: 'ch6', secIdx: 0, module: 'Ch.6 三大分布', tag: '数微观态',
+        prompt: '把 2 个全同粒子放进 3 个不同的量子态里，分别按玻色统计（BE）和费米统计（FD）计算，微观状态数各有多少种？',
+        options: [
+          'BE：9 种；FD：6 种',
+          'BE：6 种；FD：6 种',
+          'BE：3 种；FD：3 种',
+          'BE：6 种；FD：3 种'
+        ],
+        answer: 3,
+        explain: 'FD 每态最多放 1 个，即从 3 个态中选 2 个：C(3,2) = 3 种；BE 允许扎堆（同态放 2 个有 3 种 + 分开放有 3 种），即 C(3+2−1, 2) = C(4,2) = 6 种！（可分辨 MB 才是 3² = 9 种。）',
+        trick: '小数字手数最稳：FD 是 C(ω,a)，BE 是隔板法 C(ω+a−1, a)！'
+      },
+      {
+        id: 'q19', modId: 'ch6', secIdx: 0, module: 'Ch.6 三大分布', tag: '玻耳兹曼熵',
+        prompt: '在玻耳兹曼关系 <span class="m"><i>S</i> = <i>k</i> ln Ω</span> 中，之所以必须取对数 <span class="m">ln</span>，最核心的物理原因是：',
+        options: [
+          '使两个独立复合系统的总熵满足可加性（<span class="m">Ω = Ω₁Ω₂ ⇒ <i>S</i> = <i>S</i>₁ + <i>S</i>₂</span>）',
+          '因为 Ω 的数值经常小于 1',
+          '为了让熵成为强度量',
+          '仅为了简化斯特林近似计算，没有物理意义'
+        ],
+        answer: 0,
+        explain: '两个独立子系统合在一起时，总微观态数是相乘的（Ω = Ω₁Ω₂），而宏观熵是广延量必须相加（S = S₁ + S₂）。唯一满足 f(xy) = f(x)+f(y) 的光滑函数就是对数函数。',
+        trick: '乘法（态数）变加法（广延量熵）⇒ 只能是对数！'
+      },
+      {
+        id: 'q20', modId: 'ch6', secIdx: 1, module: 'Ch.6 三大分布', tag: '拉格朗日乘子',
+        prompt: '在推导最概然分布 <span class="m"><i>a</i><sub>l</sub> = ω<sub>l</sub> / (<i>e</i><sup>α+βε<sub>l</sub></sup> + η)</span> 时，拉格朗日乘子 <span class="m">α</span> 和 <span class="m">β</span> 分别对应哪两个宏观量？',
+        options: [
+          '<span class="m">α = 1/(<i>kT</i>)</span>，<span class="m">β = −μ/(<i>kT</i>)</span>',
+          '<span class="m">α = −μ/(<i>kT</i>)</span>，<span class="m">β = 1/(<i>kT</i>)</span>',
+          '<span class="m">α = μ/(<i>kT</i>)</span>，<span class="m">β = <i>kT</i></span>',
+          '<span class="m">α = −<i>pV</i>/(<i>kT</i>)</span>，<span class="m">β = 1/(<i>kT</i>)</span>'
+        ],
+        answer: 1,
+        explain: 'α 绑定粒子数守恒约束 Σa_l = N，所以和化学势 μ 对应：α = −μ/(kT)；β 绑定能量守恒约束 Σa_l ε_l = E，所以和温度对应：β = 1/(kT)，于是 α + βε = (ε − μ)/(kT)。',
+        trick: '合起来背最不会错符号：α + βε = (ε − μ) / (kT)！'
+      },
+
+      // Ch.7 (3)
+      {
+        id: 'q21', modId: 'ch7', secIdx: 0, module: 'Ch.7 玻耳兹曼统计', tag: '吉布斯佯谬',
+        prompt: '对全同近独立理想气体，计算经典熵 <span class="m"><i>S</i><sub>C</sub></span> 后必须减去 <span class="m"><i>k</i> ln <i>N</i>!</span> 得到绝对熵 <span class="m"><i>S</i><sub>Q</sub></span>，其根本目的是：',
+        options: [
+          '因为每个粒子有 N 种自旋状态',
+          '为了抵消普朗克常数 h 的量纲',
+          '考虑全同粒子不可分辨性，使熵含 ln(V/N) 满足广延性并消除同种气体混合的吉布斯佯谬',
+          '仅在绝对零度附近才需要除以 N!'
+        ],
+        answer: 2,
+        explain: '若不除以 N!，经典熵 SC 里是 N ln V 而非 N ln(V/N)，两瓶同温同压同种气体连通混合后竟会算出熵增（吉布斯佯谬）。除以 N! 源于量子全同性，让 ln V − ln N 合成 ln(V/N)，同时化学势 μ = −kT ln(Z₁/N)。',
+        trick: '气体全同粒子要除 N!（S_Q = S_C − k ln N!），晶体定域原子不除 N!。'
+      },
+      {
+        id: 'q22', modId: 'ch7', secIdx: 1, module: 'Ch.7 玻耳兹曼统计', tag: '能量均分',
+        prompt: '某二维理想谐振子系统的经典哈密顿量为 <span class="m"><i>H</i> = (<i>p</i><sub>x</sub>² + <i>p</i><sub>y</sub>²)/(2<i>m</i>) + (1/2)<i>k</i>(<i>x</i>² + <i>y</i>²)</span>，在高温经典极限下，每摩尔该系统的定容热容 <span class="m"><i>C</i><sub>V,m</sub></span> 为：',
+        options: [
+          '<span class="m"><i>R</i></span>',
+          '<span class="m">(3/2)<i>R</i></span>',
+          '<span class="m">3<i>R</i></span>',
+          '<span class="m">2<i>R</i></span>'
+        ],
+        answer: 3,
+        explain: '哈密顿量共有 4 个独立的平方项（px², py², x², y²）。按能量均分定理，每项贡献 (1/2)kT，单粒子平均能量 = 4 × (1/2)kT = 2kT，故每摩尔 U = 2RT ⇒ CV,m = 2R。',
+        trick: '直接数哈密顿量里的独立二次项个数 n，平均能量 = (n/2)kT！'
+      },
+      {
+        id: 'q23', modId: 'ch7', secIdx: 1, module: 'Ch.7 玻耳兹曼统计', tag: '固体热容',
+        prompt: '低温（<span class="m"><i>T</i> ≪ Θ<sub>D</sub></span>）下，三维非金属绝缘晶体的定容热容 <span class="m"><i>C</i><sub>V</sub></span> 随温度的变化规律符合德拜定律：',
+        options: [
+          '<span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i>³</span>',
+          '<span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i></span>',
+          '<span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i><sup>3/2</sup></span>',
+          '<span class="m"><i>C</i><sub>V</sub> = 3<i>Nk</i></span>（常数）'
+        ],
+        answer: 0,
+        explain: '经典杜隆-珀蒂定律恒为 3Nk 在低温失效；爱因斯坦模型用量子谐振子解释了冻结；德拜模型进一步计入格波色散，低温精确给出 CV ∝ T³（与实验吻合）。',
+        trick: '低温标度律必背：晶格声子（德拜）T³、金属电子 T¹、黑体辐射 u ∝ T⁴！'
+      },
+
+      // Ch.8 (3)
+      {
+        id: 'q24', modId: 'ch8', secIdx: 0, module: 'Ch.8 玻色与费米', tag: 'BEC',
+        prompt: '理想玻色气体发生玻色-爱因斯坦凝聚（BEC）时，若温度降到临界温度的一半（<span class="m"><i>T</i> = <i>T</i><sub>c</sub>/2</span>），凝聚到基态的粒子占比 <span class="m"><i>n</i><sub>0</sub>/<i>n</i></span> 约为：',
+        options: [
+          '50%（<span class="m">1 − 1/2</span>）',
+          '65%（<span class="m">1 − (1/2)<sup>3/2</sup> ≈ 0.646</span>）',
+          '75%（<span class="m">1 − (1/2)²</span>）',
+          '87.5%（<span class="m">1 − (1/2)³</span>）'
+        ],
+        answer: 1,
+        explain: 'BEC 基态凝聚分数公式为 n₀/n = 1 − (T/Tc)^(3/2)。代入 T/Tc = 1/2，(1/2)^(3/2) = 1/(2√2) ≈ 0.354，因此 n₀/n ≈ 1 − 0.354 = 64.6%。',
+        trick: '三维 BEC 指数是 3/2：n₀/n = 1 − (T/Tc)^(3/2)！'
+      },
+      {
+        id: 'q25', modId: 'ch8', secIdx: 1, module: 'Ch.8 玻色与费米', tag: 'P53四问★',
+        prompt: '金属中自由电子气在常温下对热容的贡献远小于经典能量均分预测的 <span class="m">(3/2)<i>Nk</i></span>，其根本原因是：',
+        options: [
+          '电子质量太小，动能可以忽略',
+          '金属晶格屏蔽了温度变化',
+          '泡利不相容原理使费米海深处的电子无法被激发，仅费米面附近 ~<span class="m"><i>kT</i></span> 宽度的电子可吸热跃迁',
+          '电子在常温下发生了玻色-爱因斯坦凝聚'
+        ],
+        answer: 2,
+        explain: '铜的费米温度 TF ≈ 8.2×10⁴ K，室温 T ≈ 300 K 远低于 TF。绝大多数电子被泡利原理锁在费米海深处动弹不得，只有约 kT/μ(0) 比例的电子可吸热，得 CV = (π²/2)Nk·kT/μ(0) = γT ≪ (3/2)Nk。',
+        trick: 'P53 四问灵魂：只有费米面厚 ~kT 的幸运电子能动 ⇒ CV ∝ T！'
+      },
+      {
+        id: 'q36', modId: 'ch8', secIdx: 0, module: 'Ch.8 玻色与费米', tag: '弱简并修正',
+        prompt: '在弱简并（<span class="m"><i>n</i>λ³</span> 较小但不可忽略）条件下，与同温同密度的经典理想气体相比，理想费米气体和理想玻色气体的压强表现分别是：',
+        options: [
+          '费米气体压强偏小（等效吸引），玻色气体压强偏大（等效排斥）',
+          '费米气体压强偏大（等效排斥），玻色气体压强偏小（等效吸引）',
+          '两者压强均比经典理想气体偏大',
+          '两者压强与经典理想气体严格相等'
+        ],
+        answer: 1,
+        explain: '弱简并一阶展开给出 U = (3/2)NkT [1 ± nλ³/(4√2 g)]，pV = (2/3)U。费米子取正号（泡利不相容产生等效排斥，能量和压强偏大）；玻色子取负号（喜欢扎堆产生等效吸引，能量和压强偏小）。',
+        trick: '费米子社恐排斥 ⇒ 取 + 压强偏大；玻色子爱扎堆吸引 ⇒ 取 − 压强偏小！'
+      },
+
+      // Ch.9 (5)
+      {
+        id: 'q26', modId: 'ch9', secIdx: 0, module: 'Ch.9 系综理论★', tag: '系综桥梁',
+        prompt: '三大统计系综中，巨正则系综的巨配分函数 <span class="m">Ξ(<i>T</i>, <i>V</i>, μ)</span> 直接对应的热力学势是：',
+        options: [
+          '熵 <span class="m"><i>S</i> = <i>k</i> ln Ξ</span>',
+          '自由能 <span class="m"><i>F</i> = −<i>kT</i> ln Ξ</span>',
+          '吉布斯函数 <span class="m"><i>G</i> = −<i>kT</i> ln Ξ</span>',
+          '巨热力学势 <span class="m"><i>J</i> = −<i>pV</i> = −<i>kT</i> ln Ξ</span>（即 <span class="m"><i>pV</i> = <i>kT</i> ln Ξ</span>）'
+        ],
+        answer: 3,
+        explain: '三大桥梁一一对应：微正则 Ω → S = k ln Ω；正则 Z → F = −kT ln Z；巨正则 Ξ → 巨势 J = U − TS − μN̄ = −pV = −kT ln Ξ。',
+        trick: '背死三桥：Ω→S，Z→F，Ξ→−pV！'
+      },
+      {
+        id: 'q27', modId: 'ch9', secIdx: 1, module: 'Ch.9 系综理论★', tag: '能量涨落',
+        prompt: '在正则系综（固定 <span class="m"><i>N</i>, <i>V</i>, <i>T</i></span>）中，系统总能量的均方涨落（方差）<span class="m"><span style="text-decoration:overline">(Δ<i>E</i>)²</span></span> 等于：',
+        options: [
+          '<span class="m"><i>kT</i>² <i>C</i><sub>V</sub></span>',
+          '<span class="m"><i>kT</i> <i>C</i><sub>V</sub></span>',
+          '<span class="m"><i>kT</i>² <i>C</i><sub>p</sub></span>',
+          '0（正则系综能量严格守恒）'
+        ],
+        answer: 0,
+        explain: '正则系综与大热源交换热量，能量并不严格固定！由 ∂² ln Z / ∂β² = −(∂Ē/∂β)V = kT² (∂Ē/∂T)V = kT² CV（注意恒容下是 CV，不是 Cp）。',
+        trick: '正则配分函数固定 V ⇒ 能量涨落一定是 kT² CV（相对涨落 ∝ 1/√N）！'
+      },
+      {
+        id: 'q28', modId: 'ch9', secIdx: 1, module: 'Ch.9 系综理论★', tag: '粒子数涨落',
+        prompt: '在气液临界点附近观察到流体变得浑浊发白（<strong>临界乳光</strong>），用巨正则系综粒子数涨落公式解释，是因为临界点处：',
+        options: [
+          '温度 T 趋于绝对零度',
+          `等温压缩率 <span class="m">κ<sub>T</sub> = −(1/<i>V</i>)${pd('V', 'p', 'T')} → ∞</span>，导致密度涨落急剧增大`,
+          '分子质量增大',
+          '压强 p 变为负值'
+        ],
+        answer: 1,
+        explain: '由巨正则粒子数涨落 (ΔN)² = kT(∂N̄/∂μ)T,V = kT(N̄²/V)κT，临界点处等温线水平 (∂p/∂V)T = 0 ⇒ κT 发散，宏观尺度上出现强烈密度涨落，对可见光产生强散射即临界乳光。',
+        trick: '临界点 (∂p/∂V)T = 0 ⇒ κT → ∞ ⇒ 粒子数/密度大涨落 ⇒ 临界乳光！'
+      },
+      {
+        id: 'q29', modId: 'ch9', secIdx: 0, module: 'Ch.9 系综理论★', tag: '系综退化',
+        prompt: '一个由 <span class="m"><i>N</i></span> 个互不相互作用的定域一维量子谐振子组成的系统，单个振子的正则配分函数为 <span class="m"><i>Z</i>₁</span>，则整个系统的正则配分函数 <span class="m"><i>Z</i></span> 为：',
+        options: [
+          '<span class="m"><i>N</i> · <i>Z</i>₁</span>',
+          '<span class="m"><i>Z</i>₁<sup><i>N</i></sup> / <i>N</i>!</span>',
+          '<span class="m"><i>Z</i>₁<sup><i>N</i></sup></span>',
+          '<span class="m"><i>N</i>! · <i>Z</i>₁</span>'
+        ],
+        answer: 2,
+        explain: '无相互作用时总能量是各粒子能量之和，指数化相乘 ⇒ 配分函数相乘（不是相加！）。又因为题目明确是“定域”谐振子（位置可分辨），不需要除以 N!，直接为 Z = Z₁^N。',
+        trick: '独立系统配分函数“相乘”；定域不除 N!，气体全同才除 N!。'
+      },
+      {
+        id: 'q30', modId: 'ch9', secIdx: 0, module: 'Ch.9 系综理论★', tag: '12.10白板★',
+        prompt: '<strong>12.10 课堂白板核心推导</strong>：在巨正则系综中，用巨配分函数 <span class="m">Ξ(α, β, <i>V</i>)</span> 表示的系统统计熵 <span class="m"><i>S</i></span> 为：',
+        options: [
+          `<span class="m"><i>S</i> = <i>k</i>(ln Ξ + α${fr('∂ ln Ξ', '∂α')} + β${fr('∂ ln Ξ', '∂β')})</span>`,
+          `<span class="m"><i>S</i> = <i>k</i>(ln Ξ − β${fr('∂ ln Ξ', '∂β')})</span>`,
+          `<span class="m"><i>S</i> = −<i>kT</i> ln Ξ</span>`,
+          `<span class="m"><i>S</i> = <i>k</i>(ln Ξ − α${fr('∂ ln Ξ', '∂α')} − β${fr('∂ ln Ξ', '∂β')})</span>`
+        ],
+        answer: 3,
+        explain: '对照 12.10 白板推导：将 U = −∂lnΞ/∂β、N̄ = −∂lnΞ/∂α、Y = −(1/β)∂lnΞ/∂y 代入 β(dU − Ydy − μdN̄)，用全微分 d ln Ξ 消去 ∂lnΞ/∂y dy，立刻合并为 d(ln Ξ − α∂lnΞ/∂α − β∂lnΞ/∂β)，乘以 k 得熵 S！',
+        trick: '正则只有 −β∂lnZ/∂β，巨正则多了粒子数一项 −α∂lnΞ/∂α，两项全是减号！'
+      },
+
+      // Comprehensive Synthesis (5) — tagged modId:'comp', linked to core tutorial sections
+      {
+        id: 'q31', modId: 'comp', refModId: 'ch2', secIdx: 0, module: '综合压轴', tag: '综合推导',
+        prompt: '已知某系统的自由能为 <span class="m"><i>F</i>(<i>T</i>, <i>V</i>) = −<i>aT</i>⁴<i>V</i>/3</span>（<span class="m"><i>a</i></span> 为正常数），则该系统的压强 <span class="m"><i>p</i></span> 和内能 <span class="m"><i>U</i></span> 分别为：',
+        options: [
+          '<span class="m"><i>p</i> = <i>aT</i>⁴/3</span>，<span class="m"><i>U</i> = <i>aT</i>⁴<i>V</i></span>',
+          '<span class="m"><i>p</i> = −<i>aT</i>⁴/3</span>，<span class="m"><i>U</i> = <i>aT</i>⁴<i>V</i>/3</span>',
+          '<span class="m"><i>p</i> = 4<i>aT</i>³<i>V</i>/3</span>，<span class="m"><i>U</i> = 4<i>aT</i>⁴<i>V</i>/3</span>',
+          '<span class="m"><i>p</i> = <i>aT</i>⁴</span>，<span class="m"><i>U</i> = 3<i>aT</i>⁴<i>V</i></span>'
+        ],
+        answer: 0,
+        explain: '由 dF = −S dT − p dV：① p = −(∂F/∂V)T = aT⁴/3；② S = −(∂F/∂T)V = (4/3)aT³V；③ U = F + TS = (−1/3 + 4/3)aT⁴V = aT⁴V。这正是光子气体的全部热力学性质！',
+        trick: '给特性函数 F(T,V) 考大题的标准三板斧：求 p、求 S、算 U = F + TS！'
+      },
+      {
+        id: 'q32', modId: 'comp', refModId: 'ch8', secIdx: 1, module: '综合压轴', tag: '综合推导',
+        prompt: '对三维极端相对论性自由费米气体（能量色散 <span class="m">ε = <i>cp</i></span>），其压强 <span class="m"><i>p</i></span> 与内能密度 <span class="m"><i>u</i> = <i>U</i>/<i>V</i></span> 满足：',
+        options: [
+          '<span class="m"><i>p</i> = (2/3)<i>u</i></span>',
+          '<span class="m"><i>p</i> = (1/3)<i>u</i></span>',
+          '<span class="m"><i>p</i> = (1/2)<i>u</i></span>',
+          '<span class="m"><i>p</i> = <i>u</i></span>'
+        ],
+        answer: 1,
+        explain: '三维自由粒子的普适关系只看色散幂次 ε ∝ p^s：总有 pV = (s/3)U！非相对论 ε ∝ p² (s=2) ⇒ p = (2/3)u；极端相对论 ε = cp (s=1，与光子相同！) ⇒ p = (1/3)u（与是玻色子还是费米子无关）。',
+        trick: '万能结论：d 维空间、ε ∝ p^s 的理想量子/经典气体，恒有 p = (s/d) u！'
+      },
+      {
+        id: 'q33', modId: 'comp', refModId: 'ch7', secIdx: 0, module: '综合压轴', tag: '综合推导',
+        prompt: '一个由 <span class="m"><i>N</i></span> 个无相互作用自旋-1/2 磁矩组成的顺磁体，外磁场 <span class="m"><i>B</i></span> 下每个磁矩只有 <span class="m">−μ<sub>0</sub><i>B</i></span> 和 <span class="m">+μ<sub>0</sub><i>B</i></span> 两个能级。其单粒子配分函数 <span class="m"><i>Z</i>₁</span> 与低温极限熵 <span class="m"><i>S</i>(<i>T</i>→0)</span> 为：',
+        options: [
+          '<span class="m"><i>Z</i>₁ = 2 sinh(βμ<sub>0</sub><i>B</i>)</span>，<span class="m"><i>S</i> → <i>Nk</i> ln 2</span>',
+          '<span class="m"><i>Z</i>₁ = 2 cosh(βμ<sub>0</sub><i>B</i>)</span>，<span class="m"><i>S</i> → <i>Nk</i> ln 2</span>',
+          '<span class="m"><i>Z</i>₁ = 2 cosh(βμ<sub>0</sub><i>B</i>)</span>，<span class="m"><i>S</i> → 0</span>',
+          '<span class="m"><i>Z</i>₁ = <i>e</i><sup>βμ<sub>0</sub><i>B</i></sup></span>，<span class="m"><i>S</i> → 0</span>'
+        ],
+        answer: 2,
+        explain: 'Z₁ = e^(βμ₀B) + e^(−βμ₀B) = 2 cosh(βμ₀B)。T→0（β→∞）时所有磁矩全部整齐排列在基态 −μ₀B，微观态数 Ω = 1 ⇒ S = k ln 1 = 0（高温 T→∞ 时才趋于 Nk ln 2）。',
+        trick: '二能级 ±Δ 的配分函数永远是 2 cosh(βΔ)；T→0 全落基态，S→0！'
+      },
+      {
+        id: 'q34', modId: 'comp', refModId: 'ch9', secIdx: 0, module: '综合压轴', tag: '综合推导',
+        prompt: '如果某理想气体在正则系综中的配分函数满足 <span class="m">ln <i>Z</i> = <i>N</i> ln(<i>V</i>/<i>N</i>) + (3/2)<i>N</i> ln <i>T</i> + <i>N</i>·<i>c</i></span>（<span class="m"><i>c</i></span> 为常数），直接用 <span class="m"><i>F</i> = −<i>kT</i> ln <i>Z</i></span> 求出的物态方程和内能是：',
+        options: [
+          '<span class="m"><i>pV</i> = (3/2)<i>NkT</i></span>，<span class="m"><i>U</i> = <i>NkT</i></span>',
+          '<span class="m"><i>pV</i> = <i>NkT</i></span>，<span class="m"><i>U</i> = (5/2)<i>NkT</i></span>',
+          '<span class="m"><i>pV</i> = (2/3)<i>NkT</i></span>，<span class="m"><i>U</i> = (3/2)<i>NkT</i></span>',
+          '<span class="m"><i>pV</i> = <i>NkT</i></span>，<span class="m"><i>U</i> = (3/2)<i>NkT</i></span>'
+        ],
+        answer: 3,
+        explain: '① p = −(∂F/∂V)T = kT (∂ ln Z/∂V)T = NkT/V ⇒ pV = NkT；② U = kT² (∂ ln Z/∂T)V = kT² · (3/2)N/T = (3/2)NkT！',
+        trick: '记住 ln Z 里的系数直接读答案：ln V 系数 → pV/(NkT)；ln T 系数 → U/(NkT)！'
+      },
+      {
+        id: 'q35', modId: 'comp', refModId: 'ch8', secIdx: 1, module: '综合压轴', tag: '综合推导',
+        prompt: '若把三维金属自由电子气的体积压缩为原来的一半（粒子数 <span class="m"><i>N</i></span> 不变，数密度 <span class="m"><i>n</i></span> 变为 2 倍），则其费米能 <span class="m">μ(0)</span> 和零点简并压 <span class="m"><i>p</i><sub>0</sub></span> 分别变为原来的几倍？',
+        options: [
+          '<span class="m">μ(0)</span> 变 <span class="m">2<sup>2/3</sup></span> 倍，<span class="m"><i>p</i><sub>0</sub></span> 变 <span class="m">2<sup>5/3</sup></span> 倍',
+          '<span class="m">μ(0)</span> 变 <span class="m">2</span> 倍，<span class="m"><i>p</i><sub>0</sub></span> 变 <span class="m">2</span> 倍',
+          '<span class="m">μ(0)</span> 变 <span class="m">2<sup>1/3</sup></span> 倍，<span class="m"><i>p</i><sub>0</sub></span> 变 <span class="m">2<sup>4/3</sup></span> 倍',
+          '<span class="m">μ(0)</span> 不变，<span class="m"><i>p</i><sub>0</sub></span> 变 <span class="m">2</span> 倍'
+        ],
+        answer: 0,
+        explain: '三维费米能 μ(0) ∝ n^(2/3)，零点简并压 p₀ = (2/5) n μ(0) ∝ n^(5/3)。密度翻倍，μ(0) 变 2^(2/3) 倍，p₀ 变 2^(5/3) 倍（简并压抗压能力远强于经典等温气体）。',
+        trick: '三维费米气体标度律：μ(0) ∝ n^(2/3)，p₀ ∝ n^(5/3)！'
+      }
+    ];
+
+    // =========================================================================
+    // INTERACTIVE CHEAT SHEET DATA
+    // =========================================================================
+    const POTENTIALS = [
+      {
+        id: 'U', name: '内能 U', vars: '(S, V)',
+        def: '基本能量函数',
+        diff: 'd<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i>',
+        criterion: '绝热等容（S, V 固定）：平衡时 U 极小',
+        maxwell: `${pd('T', 'V', 'S')} = −${pd('p', 'S', 'V')}`
+      },
+      {
+        id: 'H', name: '焓 H', vars: '(S, p)',
+        def: '<i>H</i> = <i>U</i> + <i>pV</i>',
+        diff: 'd<i>H</i> = <i>T</i> d<i>S</i> + <i>V</i> d<i>p</i>',
+        criterion: '等压吸热 Q<sub>p</sub> = ΔH；绝热节流过程 ΔH = 0',
+        maxwell: `${pd('T', 'p', 'S')} = ${pd('V', 'S', 'p')}`
+      },
+      {
+        id: 'F', name: '自由能 F', vars: '(T, V)',
+        def: '<i>F</i> = <i>U</i> − <i>TS</i>',
+        diff: 'd<i>F</i> = −<i>S</i> d<i>T</i> − <i>p</i> d<i>V</i>',
+        criterion: '等温等容（T, V 固定）：平衡时 F 最小；正则系综 F = −k<sub>B</sub>T ln Z',
+        maxwell: `${pd('S', 'V', 'T')} = ${pd('p', 'T', 'V')}`
+      },
+      {
+        id: 'G', name: '吉布斯函数 G', vars: '(T, p)',
+        def: '<i>G</i> = <i>U</i> − <i>TS</i> + <i>pV</i> = <i>N</i>μ',
+        diff: 'd<i>G</i> = −<i>S</i> d<i>T</i> + <i>V</i> d<i>p</i>',
+        criterion: '等温等压（T, p 固定）：平衡时 G 最小；两相平衡 μ<sup>α</sup> = μ<sup>β</sup>',
+        maxwell: `${pd('S', 'p', 'T')} = −${pd('V', 'T', 'p')}`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'thermo-stat-review-v2';
+    const THEME_KEY = 'thermo-stat-theme';
+
+    let currentMode = 'tutorial'; // 'tutorial' | 'quiz' | 'cheat'
+    let activeTutorialId = 'ch1';
+    let highlightSecIdx = null;
+    let activePotentialId = 'F';
+
+    let selectedFilterId = 'all'; // 'all' | 'ch1'..'ch6' | 'comp'
+    let isRetryMode = false;
+    let deck = [];
+    let currentIndex = 0;
+
+    let answers = {};
+    let retryAnswers = {};
+    let wrongSet = new Set();
+    let readModules = new Set();
+    let returnState = null;
+    let storageMode = 'memory';
+    let clearArmed = false;
+    let clearTimer = null;
+
+    function initTheme() {
+      let theme = null;
+      try { theme = localStorage.getItem(THEME_KEY); } catch {}
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
+      try { localStorage.setItem(THEME_KEY, theme); } catch {}
+    }
+
+    function saveProgress() {
+      const payload = JSON.stringify({
+        answers,
+        wrongIds: [...wrongSet],
+        readIds: [...readModules],
+        currentMode,
+        activeTutorialId,
+        selectedFilterId,
+        currentIndex
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, payload);
+        storageMode = 'localStorage';
+      } catch {
+        try {
+          window.name = 'THERMO_STATE:' + payload;
+          storageMode = 'window.name';
+        } catch {
+          storageMode = 'memory';
+        }
+      }
+      updateSaveBadge();
+    }
+
+    function loadProgress() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) storageMode = 'localStorage';
+      } catch {}
+      if (!raw) {
+        try {
+          if (window.name && window.name.startsWith('THERMO_STATE:')) {
+            raw = window.name.slice('THERMO_STATE:'.length);
+            storageMode = 'window.name';
+          }
+        } catch {}
+      }
+      updateSaveBadge();
+      if (!raw) return false;
+      try {
+        const d = JSON.parse(raw);
+        if (d.answers && typeof d.answers === 'object') answers = d.answers;
+        if (Array.isArray(d.wrongIds)) wrongSet = new Set(d.wrongIds);
+        if (Array.isArray(d.readIds)) {
+          const valid = new Set(TUTORIAL_MODULES.map(m => m.id));
+          readModules = new Set(d.readIds.filter(id => valid.has(id)));
+        }
+        if (['tutorial', 'quiz', 'cheat'].includes(d.currentMode)) currentMode = d.currentMode;
+        if (TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
+        if (['all', 'comp', ...TUTORIAL_MODULES.map(m => m.id)].includes(d.selectedFilterId)) selectedFilterId = d.selectedFilterId;
+        if (typeof d.currentIndex === 'number') currentIndex = d.currentIndex;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function updateSaveBadge() {
+      const el = document.getElementById('saveStatusBadge');
+      if (!el) return;
+      el.textContent = storageMode === 'localStorage' ? '✓ 本地自动保存' : '会话内记住进度';
+    }
+
+    function getActiveAnswerMap() {
+      return isRetryMode ? retryAnswers : answers;
+    }
+
+    // =========================================================================
+    // RENDERING: MODE TABS & TUTORIAL
+    // =========================================================================
+    function updateTabSubtitles() {
+      const done = Object.keys(answers).length;
+      document.getElementById('tutorialTabSub').textContent = `7 章核心 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
+      document.getElementById('quizTabSub').textContent = `36 道高频题 · 已做 ${done}/${QUESTIONS.length}`;
+    }
+
+    function updateWrongBadge() {
+      document.getElementById('wrongCountBadge').textContent = wrongSet.size;
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
+    }
+
+    function updateModeButtons() {
+      document.getElementById('modeTutorialBtn').classList.toggle('active', currentMode === 'tutorial');
+      document.getElementById('modeQuizBtn').classList.toggle('active', currentMode === 'quiz' && !isRetryMode);
+      document.getElementById('modeCheatBtn').classList.toggle('active', currentMode === 'cheat');
+      updateTabSubtitles();
+    }
+
+    function renderSectionBlock(sec, isHighlighted) {
+      const diagramHtml = sec.diagramKey && DIAGRAMS[sec.diagramKey]
+        ? `<div class="svg-box">${DIAGRAMS[sec.diagramKey]}</div>`
+        : '';
+      const stepsHtml = sec.steps.map((st, i) => `
+        <li class="theory-item">
+          <span class="step-num">${i + 1}</span>
+          <div>${st}</div>
+        </li>`).join('');
+
+      return `
+        <div class="sec-block ${isHighlighted ? 'highlighted' : ''}">
+          <h3 class="sec-title">${sec.heading}</h3>
+          <div class="intuition-box">
+            <span class="label-tag label-warm">人话直觉</span>
+            <div>${sec.intuition}</div>
+          </div>
+          ${diagramHtml}
+          <div>
+            <span class="label-tag label-primary">核心理论</span>
+            <ul class="theory-list">${stepsHtml}</ul>
+          </div>
+          <div class="example-box">
+            <span class="label-tag label-muted">典型例题</span>
+            <div>${sec.example}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderTutorial() {
+      const nav = document.getElementById('tutorialNavBar');
+      nav.innerHTML = TUTORIAL_MODULES.map(m => {
+        const active = m.id === activeTutorialId;
+        const isRead = readModules.has(m.id);
+        return `<button type="button" data-tut-id="${m.id}" class="pill tut-nav-btn ${active ? 'active' : ''}">${isRead ? '✓ ' : ''}${m.shortTitle}</button>`;
+      }).join('');
+
+      document.getElementById('backToQuizBtn').classList.toggle('hidden', !returnState);
+
+      const mod = TUTORIAL_MODULES.find(m => m.id === activeTutorialId) || TUTORIAL_MODULES[0];
+      const modQs = QUESTIONS.filter(q => q.modId === mod.id);
+      const done = modQs.filter(q => answers[q.id] !== undefined).length;
+      const idx = TUTORIAL_MODULES.findIndex(m => m.id === mod.id);
+      const nextMod = TUTORIAL_MODULES[idx + 1];
+      const isRead = readModules.has(mod.id);
+
+      document.getElementById('tutorialContent').innerHTML = `
+        <article class="card">
+          <div class="chapter-head">
+            <div>
+              <h2>${mod.title}</h2>
+              <p class="chapter-goal">${mod.goal}</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" id="toggleReadModBtn" data-mod-id="${mod.id}" class="btn ${isRead ? 'btn-success-soft' : ''}">
+                ${isRead ? '✓ 已学完本章' : '标记已学'}
+              </button>
+              <span class="badge">本章题 ${done}/${modQs.length}</span>
+            </div>
+          </div>
+          <div class="section-stack">
+            ${mod.sections.map((s, sIdx) => `<div id="tut-sec-${sIdx}">${renderSectionBlock(s, highlightSecIdx === sIdx)}</div>`).join('')}
+          </div>
+          <div class="chapter-foot">
+            <button type="button" id="practiceThisModBtn" data-mod-id="${mod.id}" class="btn btn-primary">
+              刷本章习题 (${done}/${modQs.length}) →
+            </button>
+            ${nextMod
+              ? `<button type="button" data-tut-id="${nextMod.id}" class="btn tut-nav-btn">下一章：${nextMod.shortTitle} →</button>`
+              : `<button type="button" data-filter-jump="comp" class="btn">挑战综合压轴题 →</button>`}
+          </div>
+        </article>`;
+
+      if (highlightSecIdx !== null) {
+        const target = document.getElementById(`tut-sec-${highlightSecIdx}`);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
+      }
+      updateTabSubtitles();
+    }
+
+    // =========================================================================
+    // RENDERING: QUIZ VIEW
+    // =========================================================================
+    function renderTopicFilters() {
+      const bar = document.getElementById('topicFilterBar');
+      if (isRetryMode) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const items = [
+        { id: 'all', label: '全部', qs: QUESTIONS },
+        ...TUTORIAL_MODULES.map(m => ({ id: m.id, label: m.shortTitle, qs: QUESTIONS.filter(q => q.modId === m.id) })),
+        { id: 'comp', label: '综合压轴', qs: QUESTIONS.filter(q => q.modId === 'comp') }
+      ];
+      bar.innerHTML = items.map(it => {
+        const done = it.qs.filter(q => answers[q.id] !== undefined).length;
+        return `<button type="button" data-filter-id="${it.id}" class="pill topic-filter-btn ${it.id === selectedFilterId ? 'active' : ''}">${it.label} (${done}/${it.qs.length})</button>`;
+      }).join('');
+    }
+
+    function buildDeck(keepSavedIndex = false) {
+      if (isRetryMode) {
+        deck = QUESTIONS.filter(q => wrongSet.has(q.id));
+      } else if (selectedFilterId === 'all') {
+        deck = [...QUESTIONS];
+      } else {
+        deck = QUESTIONS.filter(q => q.modId === selectedFilterId);
+      }
+
+      document.getElementById('summaryCard').classList.add('hidden');
+
+      if (!deck.length) {
+        document.getElementById('quizCard').classList.add('hidden');
+        document.getElementById('emptyStateCard').classList.remove('hidden');
+        renderTopicFilters();
+        updateStats();
+        saveProgress();
+        return;
+      }
+
+      document.getElementById('emptyStateCard').classList.add('hidden');
+      document.getElementById('quizCard').classList.remove('hidden');
+
+      const map = getActiveAnswerMap();
+      if (!keepSavedIndex) {
+        const firstUnanswered = deck.findIndex(q => map[q.id] === undefined);
+        currentIndex = firstUnanswered >= 0 ? firstUnanswered : 0;
+      } else {
+        currentIndex = Math.max(0, Math.min(currentIndex, deck.length - 1));
+      }
+
+      renderTopicFilters();
+      renderQuestion();
+      updateStats();
+      saveProgress();
+    }
+
+    function updateStats() {
+      const map = getActiveAnswerMap();
+      let correct = 0, wrong = 0;
+      deck.forEach(q => {
+        if (map[q.id] !== undefined) {
+          if (map[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      document.getElementById('totalDoneBadge').textContent = `总已做 ${Object.keys(answers).length}/${QUESTIONS.length}`;
+      document.getElementById('correctStat').textContent = correct;
+      document.getElementById('wrongStat').textContent = wrong;
+      document.getElementById('progressText').textContent = deck.length
+        ? `${isRetryMode ? '错题专练 · ' : ''}第 ${currentIndex + 1} / ${deck.length} 题`
+        : '错题专练 · 0 / 0';
+      document.getElementById('progressBar').style.width = `${deck.length ? ((currentIndex + 1) / deck.length) * 100 : 0}%`;
+
+      document.getElementById('questionNavPills').innerHTML = deck.map((q, idx) => {
+        const ans = map[q.id];
+        let cls = '';
+        if (ans !== undefined) cls = ans === q.answer ? 'ok' : 'bad';
+        if (idx === currentIndex) cls += ' cur';
+        return `<button type="button" data-q-idx="${idx}" class="q-pill q-pill-btn ${cls}">${idx + 1}</button>`;
+      }).join('');
+
+      updateWrongBadge();
+      updateTabSubtitles();
+    }
+
+    function getQuestionTargetSection(q) {
+      const targetModId = q.refModId || q.modId;
+      const mod = TUTORIAL_MODULES.find(m => m.id === targetModId) || TUTORIAL_MODULES[0];
+      const sec = mod.sections[q.secIdx] || mod.sections[0];
+      return { mod, sec, secIdx: q.secIdx || 0 };
+    }
+
+    function toggleStudyGuide() {
+      const panel = document.getElementById('studyGuidePanel');
+      const btn = document.getElementById('studyGuideBtn');
+      const q = deck[currentIndex];
+      if (!q) return;
+      if (panel.classList.contains('hidden')) {
+        const { sec } = getQuestionTargetSection(q);
+        document.getElementById('guideTitle').textContent = sec.heading;
+        document.getElementById('guideBody').innerHTML = renderSectionBlock(sec, false);
+        panel.classList.remove('hidden');
+        btn.textContent = '收起精讲';
+      } else {
+        panel.classList.add('hidden');
+        btn.textContent = '看本题精讲';
+      }
+    }
+
+    function renderQuestion() {
+      if (!deck.length) return;
+      const q = deck[currentIndex];
+      const map = getActiveAnswerMap();
+
+      document.getElementById('studyGuidePanel').classList.add('hidden');
+      document.getElementById('studyGuideBtn').textContent = '看本题精讲';
+      document.getElementById('qBadge').textContent = q.module;
+      document.getElementById('qTag').textContent = isRetryMode ? '错题强化' : q.tag;
+      document.getElementById('qPrompt').innerHTML = q.prompt;
+
+      const chosen = map[q.id];
+      const answered = chosen !== undefined;
+      document.getElementById('redoSingleBtn').classList.toggle('hidden', !answered);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('optionsList').innerHTML = q.options.map((opt, idx) => {
+        let cls = '';
+        if (answered) {
+          if (idx === q.answer) cls = 'opt-ok';
+          else if (idx === chosen) cls = 'opt-bad';
+          else cls = 'opt-dim';
+        }
+        return `<button type="button" data-opt-idx="${idx}" ${answered ? 'disabled' : ''} class="opt-btn ${cls}">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('');
+
+      const fb = document.getElementById('feedbackBox');
+      if (answered) {
+        const ok = chosen === q.answer;
+        fb.classList.remove('hidden', 'ok', 'bad');
+        fb.classList.add(ok ? 'ok' : 'bad');
+        document.getElementById('feedbackTitle').innerHTML = ok
+          ? '<span style="color:var(--success)">✓ 回答正确</span>'
+          : '<span style="color:var(--error)">✗ 回答有误，看一眼解析</span>';
+        document.getElementById('feedbackExplain').innerHTML = q.explain;
+        document.getElementById('feedbackTrick').innerHTML = '💡 ' + q.trick;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? '查看本轮成绩 →' : '下一题 →';
+      updateStats();
+    }
+
+    function chooseOption(idx) {
+      const q = deck[currentIndex];
+      if (!q) return;
+      const map = getActiveAnswerMap();
+      if (map[q.id] !== undefined) return;
+      map[q.id] = idx;
+      if (isRetryMode) {
+        if (idx === q.answer) {
+          answers[q.id] = idx;
+          wrongSet.delete(q.id);
+        }
+      } else {
+        if (idx === q.answer) wrongSet.delete(q.id);
+        else wrongSet.add(q.id);
+      }
+      renderTopicFilters();
+      renderQuestion();
+      saveProgress();
+    }
+
+    function showSummary() {
+      const map = getActiveAnswerMap();
+      let correct = 0;
+      deck.forEach(q => { if (map[q.id] === q.answer) correct++; });
+      const rate = deck.length ? Math.round((correct / deck.length) * 100) : 100;
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('summaryCard').classList.remove('hidden');
+      document.getElementById('summaryTitle').textContent = rate >= 85 ? `稳了！正确率 ${rate}%` : `本轮完成 · 正确率 ${rate}%`;
+      document.getElementById('summaryDesc').textContent =
+        `本组共 ${deck.length} 题，答对 ${correct} 题，答错 ${deck.length - correct} 题。` +
+        (wrongSet.size > 0 ? `错题本还有 ${wrongSet.size} 题，点“只重练错题”立刻清零。` : '错题本已清空，继续保持！');
+      document.getElementById('summaryRetryWrongBtn').classList.toggle('hidden', wrongSet.size === 0);
+    }
+
+    // =========================================================================
+    // RENDERING: FORMULA CHEAT SHEET (ONE-SCREEN EXAM REFERENCE)
+    // =========================================================================
+    function renderCheatSheet() {
+      const pot = POTENTIALS.find(p => p.id === activePotentialId) || POTENTIALS[2];
+      document.getElementById('cheatView').innerHTML = `
+        <div class="card cheat-card">
+          <h3>
+            <span>一、四大热力学势与麦克斯韦速查</span>
+            <span class="badge">点选势函数切换</span>
+          </h3>
+          <div class="pot-switcher">
+            ${POTENTIALS.map(p => `<button type="button" data-pot-id="${p.id}" class="pill pot-btn ${p.id === pot.id ? 'active' : ''}">${p.name} ${p.vars}</button>`).join('')}
+          </div>
+          <div class="pot-detail">
+            <div><strong>定义：</strong><span class="m">${pot.def}</span></div>
+            <div><strong>全微分：</strong><span class="m">${pot.diff}</span></div>
+            <div><strong>麦克斯韦关系：</strong><span class="m">${pot.maxwell}</span></div>
+            <div><strong>物理用途：</strong>${pot.criterion}</div>
+          </div>
+          <div class="svg-box" style="margin-top:12px;">${DIAGRAMS.thermoSquare}</div>
+        </div>
+
+        <div class="card cheat-card">
+          <h3>二、近独立粒子三大分布对比</h3>
+          <div class="table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr><th>统计类型</th><th>适用对象</th><th>每态粒子数</th><th>最概然分布 <span class="m"><i>a</i><sub>l</sub>/ω<sub>l</sub></span></th><th>典型物理实例</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>MB 玻尔兹曼</strong></td><td>经典可分辨 / 极限 <span class="m"><i>e</i><sup>α</sup> ≫ 1</span></td><td>不限</td><td><span class="m"><i>e</i><sup>−(α+βε)</sup></span></td><td>常温理想气体、顺磁体</td></tr>
+                <tr><td><strong>BE 玻色</strong></td><td>全同整数自旋（<span class="m">μ ≤ 0</span>）</td><td>不限（爱扎堆）</td><td><span class="m">1 / (<i>e</i><sup>α+βε</sup> − 1)</span></td><td>光子（μ=0）、声子、BEC</td></tr>
+                <tr><td><strong>FD 费米</strong></td><td>全同半整数自旋</td><td>0 或 1（泡利）</td><td><span class="m">1 / (<i>e</i><sup>α+βε</sup> + 1)</span></td><td>金属自由电子气、白矮星</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card cheat-card">
+          <h3>三、三大统计系综与涨落公式</h3>
+          <div class="table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr><th>系综</th><th>固定量</th><th>概率 / 配分函数</th><th>热力学桥梁</th><th>核心涨落</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>微正则</strong></td><td><span class="m"><i>N</i>, <i>V</i>, <i>E</i></span></td><td><span class="m">Ω(<i>N</i>,<i>V</i>,<i>E</i>)</span></td><td><span class="m"><i>S</i> = <i>k</i><sub>B</sub> ln Ω</span></td><td><span class="m">Δ<i>E</i> = 0, Δ<i>N</i> = 0</span></td></tr>
+                <tr><td><strong>正则</strong></td><td><span class="m"><i>N</i>, <i>V</i>, <i>T</i></span></td><td><span class="m"><i>Z</i> = Σ<i>e</i><sup>−β<i>E</i><sub>s</sub></sup></span></td><td><span class="m"><i>F</i> = −<i>k</i><sub>B</sub><i>T</i> ln <i>Z</i></span></td><td><span class="m"><span style="text-decoration:overline">(Δ<i>E</i>)²</span> = <i>k</i><sub>B</sub><i>T</i>²<i>C</i><sub>V</sub></span></td></tr>
+                <tr><td><strong>巨正则</strong></td><td><span class="m">μ, <i>V</i>, <i>T</i></span></td><td><span class="m">Ξ = Σ<i>e</i><sup>−β(<i>E</i><sub>s</sub>−μ<i>N</i>)</sup></span></td><td><span class="m">−<i>pV</i> = −<i>k</i><sub>B</sub><i>T</i> ln Ξ</span></td><td><span class="m"><span style="text-decoration:overline">(Δ<i>N</i>)²</span> = <i>k</i><sub>B</sub><i>T</i>${pd('<span style="text-decoration:overline">N</span>', 'μ', 'T,V')}</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card cheat-card">
+          <h3>四、考前必背高频公式与白板核心</h3>
+          <div class="scale-grid">
+            <div class="scale-item"><strong>物态系数与热容差</strong><span><span class="m">α = κ<sub>T</sub><i>p</i>β</span>，<span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = <i>TV</i>α²/κ<sub>T</sub></span></span></div>
+            <div class="scale-item"><strong>能态与焓方程</strong><span><span class="m">${pd('U', 'V', 'T')} = <i>T</i>${pd('p', 'T', 'V')} − <i>p</i></span></span></div>
+            <div class="scale-item"><strong>一/二级相变斜率</strong><span>克拉珀龙 <span class="m"><i>L</i>/(<i>T</i>Δ<i>V</i><sub>m</sub>)</span>；埃伦费斯特 <span class="m">Δ<i>c</i><sub>p</sub>/(<i>Tv</i>Δα)</span></span></div>
+            <div class="scale-item"><strong>黑体辐射（μ=0）</strong><span><span class="m"><i>u</i> = <i>aT</i>⁴，<i>p</i> = <i>u</i>/3</span>，维恩 <span class="m">ℏω<sub>m</sub>/<i>kT</i> ≈ 2.822</span></span></div>
+            <div class="scale-item"><strong>德拜低温热容</strong><span><span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i>³</span>（高温 <span class="m">3<i>Nk</i></span>）</span></div>
+            <div class="scale-item"><strong>金属自由电子气</strong><span><span class="m">μ(0) ∝ <i>n</i><sup>2/3</sup>，<i>U</i>(0) = (3/5)<i>N</i>μ(0)，<i>C</i><sub>V</sub> = γ<i>T</i></span></span></div>
+            <div class="scale-item"><strong>BEC 凝聚分数</strong><span><span class="m"><i>n</i>₀/<i>n</i> = 1 − (<i>T</i>/<i>T</i><sub>c</sub>)<sup>3/2</sup></span>（<span class="m"><i>n</i>λ<sub>c</sub>³ = 2.612</span>）</span></div>
+            <div class="scale-item"><strong>12.7 / 12.10 白板求熵</strong><span>正则 <span class="m"><i>k</i>(ln<i>Z</i> − β∂ln<i>Z</i>/∂β)</span>；巨正则再减 <span class="m">α∂lnΞ/∂α</span></span></div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & EVENT HANDLERS
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      returnState = null;
+      isRetryMode = false;
+      highlightSecIdx = null;
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.toggle('hidden', mode !== 'tutorial');
+      document.getElementById('quizView').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('cheatView').classList.toggle('hidden', mode !== 'cheat');
+
+      if (mode === 'tutorial') {
+        renderTutorial();
+        updateWrongBadge();
+        saveProgress();
+      } else if (mode === 'quiz') {
+        buildDeck(false);
+      } else {
+        renderCheatSheet();
+        updateWrongBadge();
+        saveProgress();
+      }
+    }
+
+    function openTutorialModule(modId, secIdx = null) {
+      activeTutorialId = modId;
+      highlightSecIdx = secIdx;
+      renderTutorial();
+      saveProgress();
+    }
+
+    function jumpToTutorialFromQuestion() {
+      const q = deck[currentIndex];
+      if (!q) return;
+      const { mod, secIdx } = getQuestionTargetSection(q);
+      returnState = { selectedFilterId, index: currentIndex, isRetryMode };
+      activeTutorialId = mod.id;
+      highlightSecIdx = secIdx;
+      currentMode = 'tutorial';
+      updateModeButtons();
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('cheatView').classList.add('hidden');
+      document.getElementById('tutorialView').classList.remove('hidden');
+      renderTutorial();
+      saveProgress();
+    }
+
+    function returnToQuiz() {
+      if (!returnState) return;
+      const st = returnState;
+      returnState = null;
+      highlightSecIdx = null;
+      currentMode = 'quiz';
+      selectedFilterId = st.selectedFilterId;
+      isRetryMode = st.isRetryMode;
+      currentIndex = st.index;
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      buildDeck(true);
+    }
+
+    function startWrongRetry() {
+      if (wrongSet.size === 0) return;
+      returnState = null;
+      currentMode = 'quiz';
+      isRetryMode = true;
+      retryAnswers = {};
+      updateModeButtons();
+      document.getElementById('tutorialView').classList.add('hidden');
+      document.getElementById('cheatView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      buildDeck(false);
+    }
+
+    function handleClearAllClick() {
+      const btn = document.getElementById('clearAllBtn');
+      if (!clearArmed) {
+        clearArmed = true;
+        btn.textContent = '确认清空？(再点一次)';
+        btn.style.color = 'var(--error)';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          clearArmed = false;
+          btn.textContent = '清空全部';
+          btn.style.color = '';
+        }, 3500);
+        return;
+      }
+      clearTimeout(clearTimer);
+      clearArmed = false;
+      btn.textContent = '清空全部';
+      btn.style.color = '';
+      answers = {};
+      retryAnswers = {};
+      wrongSet = new Set();
+      readModules = new Set();
+      isRetryMode = false;
+      currentIndex = 0;
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      try { window.name = ''; } catch {}
+      updateModeButtons();
+      if (currentMode === 'tutorial') { renderTutorial(); updateWrongBadge(); }
+      else if (currentMode === 'quiz') { buildDeck(false); }
+      else { renderCheatSheet(); updateWrongBadge(); }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.id === 'themeToggleBtn') {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        return;
+      }
+      if (btn.id === 'retryWrongBtn' || btn.id === 'summaryRetryWrongBtn') { startWrongRetry(); return; }
+      if (btn.id === 'backToQuizBtn') { returnToQuiz(); return; }
+      if (btn.id === 'studyGuideBtn') { toggleStudyGuide(); return; }
+      if (btn.id === 'jumpToTutorialBtn') { jumpToTutorialFromQuestion(); return; }
+      if (btn.id === 'redoSingleBtn') {
+        const q = deck[currentIndex];
+        if (!q) return;
+        delete getActiveAnswerMap()[q.id];
+        renderTopicFilters();
+        renderQuestion();
+        saveProgress();
+        return;
+      }
+      if (btn.id === 'resetDeckBtn' || btn.id === 'summaryResetBtn') {
+        const map = getActiveAnswerMap();
+        deck.forEach(q => { delete map[q.id]; });
+        currentIndex = 0;
+        document.getElementById('summaryCard').classList.add('hidden');
+        document.getElementById('quizCard').classList.remove('hidden');
+        renderTopicFilters();
+        renderQuestion();
+        saveProgress();
+        return;
+      }
+      if (btn.id === 'clearAllBtn') { handleClearAllClick(); return; }
+      if (btn.id === 'prevBtn') {
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); saveProgress(); }
+        return;
+      }
+      if (btn.id === 'nextBtn') {
+        if (currentIndex < deck.length - 1) { currentIndex++; renderQuestion(); saveProgress(); }
+        else showSummary();
+        return;
+      }
+      if (btn.id === 'summaryReviewBtn') {
+        document.getElementById('summaryCard').classList.add('hidden');
+        document.getElementById('quizCard').classList.remove('hidden');
+        renderQuestion();
+        return;
+      }
+      if (btn.id === 'toggleReadModBtn') {
+        const mid = btn.dataset.modId;
+        if (readModules.has(mid)) readModules.delete(mid); else readModules.add(mid);
+        renderTutorial();
+        saveProgress();
+        return;
+      }
+      if (btn.id === 'practiceThisModBtn') {
+        returnState = null;
+        currentMode = 'quiz';
+        selectedFilterId = btn.dataset.modId;
+        isRetryMode = false;
+        updateModeButtons();
+        document.getElementById('tutorialView').classList.add('hidden');
+        document.getElementById('quizView').classList.remove('hidden');
+        buildDeck(false);
+        return;
+      }
+      if (btn.dataset.filterJump) {
+        returnState = null;
+        currentMode = 'quiz';
+        selectedFilterId = btn.dataset.filterJump;
+        isRetryMode = false;
+        updateModeButtons();
+        document.getElementById('tutorialView').classList.add('hidden');
+        document.getElementById('quizView').classList.remove('hidden');
+        buildDeck(false);
+        return;
+      }
+      if (btn.dataset.mode) { switchMode(btn.dataset.mode); return; }
+      if (btn.classList.contains('tut-nav-btn') && btn.dataset.tutId) { openTutorialModule(btn.dataset.tutId, null); return; }
+      if (btn.classList.contains('topic-filter-btn') && btn.dataset.filterId) {
+        selectedFilterId = btn.dataset.filterId;
+        isRetryMode = false;
+        buildDeck(false);
+        return;
+      }
+      if (btn.classList.contains('q-pill-btn') && btn.dataset.qIdx !== undefined) {
+        currentIndex = Number(btn.dataset.qIdx);
+        document.getElementById('summaryCard').classList.add('hidden');
+        document.getElementById('quizCard').classList.remove('hidden');
+        renderQuestion();
+        saveProgress();
+        return;
+      }
+      if (btn.classList.contains('opt-btn') && btn.dataset.optIdx !== undefined) {
+        chooseOption(Number(btn.dataset.optIdx));
+        return;
+      }
+      if (btn.classList.contains('pot-btn') && btn.dataset.potId) {
+        activePotentialId = btn.dataset.potId;
+        renderCheatSheet();
+        return;
+      }
+    });
+
+    // Boot
+    initTheme();
+    const restored = loadProgress();
+    updateModeButtons();
+    document.getElementById('tutorialView').classList.toggle('hidden', currentMode !== 'tutorial');
+    document.getElementById('quizView').classList.toggle('hidden', currentMode !== 'quiz');
+    document.getElementById('cheatView').classList.toggle('hidden', currentMode !== 'cheat');
+    if (currentMode === 'tutorial') {
+      renderTutorial();
+      updateWrongBadge();
+    } else if (currentMode === 'quiz') {
+      buildDeck(restored);
+    } else {
+      renderCheatSheet();
+      updateWrongBadge();
+    }
+  </script>
+</body>
+</html>

@@ -1338,6 +1338,77 @@ dialog::backdrop{background:#070c17bb;backdrop-filter:blur(4px)}
 
 
 </style>
+<style>
+/* Open reading and guided derivations share the very same lines. */
+.readPage .reasoning { margin:32px 0 24px; min-width:0; color:var(--ink); }
+.readPage .reasoning [hidden] { display:none!important; }
+.readPage .reasoning button,.readPage .reasoning summary { cursor:pointer; font:inherit; text-align:left; box-sizing:border-box; color:var(--ink); overflow-wrap:anywhere; white-space:normal; }
+.readPage .reasoning summary { font-size:14px; line-height:1.65; }
+.readPage .reasoning :is(button,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.readPage .reasonBar,.readPage .guideBar { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:10px; }
+.readPage .reasonBar { border-top:1px solid var(--edge); padding-top:18px; }
+.readPage .reasonBar:before { content:""; flex:1; height:1px; background:var(--edge); order:1; }
+.readPage .reasonBar button { order:2; }
+.readPage .reasoning h2 { margin:14px 0 20px; font:650 clamp(21px,2.4vw,26px)/1.32 system-ui,sans-serif; letter-spacing:-.02em; }
+.readPage .reasoning h2 .zhMatch { font-weight:500; font-size:17px; line-height:1.55; margin:6px 0; letter-spacing:.02em; }
+.readPage .reasoning .lessonTag { font-size:12px; font-weight:650; color:var(--accent); letter-spacing:.095em; text-transform:uppercase; }
+.readPage .reasoning :is(.lessonTag,button[data-reason-action],.recallLabel,summary,.trialReply b) > .zhMatch { display:inline; margin:0 0 0 4px; font:inherit; color:inherit; letter-spacing:0; }
+.readPage .reasoning button[data-reason-action],.readPage .microNav [data-part=deep] { color:var(--accent); background:var(--soft); border-radius:8px; font-weight:550; border:1px solid transparent; }
+.readPage .reasoning button[data-reason-action] { font-size:13px; padding:9px 12px; line-height:1.5; min-height:40px; }
+.readPage .reasoning button[data-reason-action]:hover,.readPage .reasoning button[aria-pressed=true] { border-color:var(--accent); }
+.readPage .reasoning button[data-reason-action=continue] { background:var(--accent); color:var(--keytext); font-size:14px; }
+.readPage .reasoning .recallBox { background:var(--raised); padding:12px 16px; border-radius:10px; margin:18px 0 24px; }
+.readPage .recallLabel { font-size:13px; font-weight:550; color:var(--quiet); margin-bottom:5px; }
+.readPage .reasoning details { padding:0; background:transparent; border:0; margin:0; }
+.readPage .reasoning details:not(:first-of-type) { border-top:1px solid var(--edge); }
+.readPage .reasoning summary { display:list-item; padding:8px 0; list-style:revert; }
+.readPage .reasoning summary b { color:var(--accent); font:600 13px/1.6 ui-monospace,monospace; margin-right:7px; }
+.readPage .reasoning summary::marker { color:var(--lineInk); }
+.readPage .reasoning summary:hover,.readPage .reasoning details[open] > summary { color:var(--accent); }
+.readPage .reasoning .recallBody { padding-bottom:12px; }
+.readPage .reasoning .reasonList { list-style:none; margin:24px 0 0; padding:0; }
+.readPage .reasoning li.reasonRow { display:block; min-width:0; position:relative; margin:0; padding:0 0 26px 43px; }
+.readPage .reasonRow:focus { outline:none; }
+.readPage .reasonRow:before { content:""; position:absolute; inset:32px auto 3px 14px; width:1px; background:var(--edge); }
+.readPage .reasonRow:last-child:before { display:none; }
+.readPage .reasonRow .reasonNumber { position:absolute; left:0; top:0; width:29px; height:29px; border-radius:50%; background:var(--soft); text-align:center; color:var(--accent); font:600 13px/29px ui-monospace,monospace; }
+.readPage .reasonRow:focus > .reasonNumber { background:var(--accent); color:var(--keytext); }
+.readPage .reasoning .reasonRow p { margin:0; }
+.readPage .reasoning .reasonMath { margin:13px 0 0; padding:10px 14px; font:500 17px/1.7 "Cambria Math","STIX Two Math","DejaVu Sans",system-ui,sans-serif; background:var(--raised); border-left:2px solid var(--lineInk); color:var(--ink); text-align:left; overflow-wrap:anywhere; min-width:0; border-radius:0 7px 7px 0; font-variant-numeric:tabular-nums; }
+.readPage .reasonMath > div + div { margin-top:7px; }
+.readPage .reasonMath > div:last-child { color:var(--accent); }
+.readPage .reasonMath sup,.readPage .reasonMath sub { font-size:.77em; line-height:0; }
+.readPage .reasoning .recallBody p,.readPage .reasoning .recallBody .reasonMath { font-size:15px; }
+.readPage .reasoning .recallBody .reasonMath { background:var(--base); }
+.readPage .reasoning .trial { padding:19px; margin:2px 0 26px; background:var(--panel); border:1px solid var(--edge); border-radius:12px; }
+.readPage .trial .trialQuestion { margin:9px 0 15px; font-weight:550; }
+.readPage .trialOptions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.readPage .trialOptions button { display:flex; gap:10px; align-items:center; min-height:50px; background:var(--raised); border:1px solid var(--edge); font-size:16px; line-height:1.5; border-radius:9px; padding:11px; }
+.readPage .trialOptions button b { font:600 12px/1.5 ui-monospace,monospace; color:var(--quiet); }
+.readPage .trialOptions button:hover { border-color:var(--lineInk); }
+.readPage .trialOptions button[aria-pressed=true] { color:var(--accent); background:var(--soft); border-color:var(--accent); }
+.readPage .trialOptions button.missed { border-style:dashed; }
+.readPage .trialOptions button .zhMatch { margin:0; font-size:14px; }
+.readPage .trialReply:not(:empty) { margin-top:16px; }
+.readPage .trialReply b { color:var(--accent); font-size:15px; }
+.readPage .trialReply p { margin:5px 0 14px; font-size:16px; }
+@media(max-width:620px) {
+ .readPage .reasoning .reasonBar:before { display:none; }
+ .readPage .reasoning .lessonTag { font-size:11px; letter-spacing:.06em; }
+ .readPage .reasoning button[data-reason-action] { padding:7px 9px; font-size:12px; }
+ .readPage .reasoning li.reasonRow { padding:0 0 23px 34px; }
+ .readPage .reasonRow .reasonNumber { width:25px; height:25px; font-size:11px; line-height:25px; }
+ .readPage .reasonRow:before { left:12px; top:28px; }
+ .readPage .reasoning .reasonMath { font-size:15px; padding:10px; line-height:1.72; }
+ .readPage .reasoning .trial,.readPage .reasoning .recallBox { padding:13px; }
+ .readPage .trialOptions button { font-size:15px; padding:9px; gap:8px; }
+ .readPage .reasoning .recallBody .reasonRow { padding-left:30px; }
+}
+@media(max-width:440px){ .readPage .trialOptions { grid-template-columns:minmax(0,1fr); gap:8px; } }
+@media print { .reasoning .reasonBar button,.reasoning .recallBox,.reasoning .guideBar { display:none!important; } .readPage .reasoning .reasonList li.reasonRow[hidden]{display:block!important} .reasonRow{break-inside:avoid} }
+
+.readPage .sheet .curveKey{font-size:13px;overflow-wrap:anywhere;color:var(--quiet);margin:4px 0 8px;line-height:1.7}.curveKey b{color:var(--primary);margin-right:6px}.curveKey i{margin:0 6px 0 14px;color:var(--warm)}
+</style>
 </head>
 <body class="thermodynamics">
   <header id="mast"><div class="frame">
@@ -1350,7 +1421,7 @@ dialog::backdrop{background:#070c17bb;backdrop-filter:blur(4px)}
       <button data-group="all">全部章节</button><button data-group="current">本节导航</button>
 
     </div>
-    <input type="search" id="matchText" placeholder="搜索章节、概念或公式，如 entropy" aria-label="搜索课程"/>
+    <input type="search" id="matchText" placeholder="搜章节、公式或推导，如熵" aria-label="搜索课程"/>
     </div><div id="matches"></div>
     <div class="findActions">
       <button data-go-mode="quiz">英文练习 ↗</button><button data-go-mode="cheat">公式速查 ↗</button>
@@ -3716,7 +3787,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       for(const id of ids.split(' ')) curves[id]={title,xName,yName,min,max,x0,fn,caption,shade};
     }
     plot('0.1',["Temperature change", "温度变化"],'T₂ / K','ΔT / K',240,340,310,x=>x-280,["The initial temperature is 280 K. Start at 310 K, then move the final temperature below 280 K and watch the sign change.", "初温为 280 K。把末温从 310 K 向下调到 280 K 以下，观察正负号的变化。"]);
-    plot('0.3 0.4 0.5',["Tangent slope", "切线斜率"],'x','y',0,5,2,x=>x*x,["The orange line is tangent to y = x². Its slope at the selected point is 2x.", "橙线是 y = x² 的切线，所选点处的斜率为 2x。"]);
+    plot('0.3',["Tangent slope", "切线斜率"],'x','y',0,5,2,x=>x*x,["The orange line is tangent to y = x². Its slope at the selected point is 2x.", "橙线是 y = x² 的切线，所选点处的斜率为 2x。"]);
     plot('0.6',["Area under the curve", "曲线下面积"],'x','2x',0,5,3,x=>2*x,["The shaded area under 2x from zero to x equals x².", "2x 曲线下从零到 x 的阴影面积等于 x²。"],true);
     plot('0.7',["Natural logarithm", "自然对数"],'x','ln x',0.1,5,2,Math.log,["The natural logarithm crosses zero at x = 1.", "自然对数在 x = 1 处经过零值。"]);
     plot('0.8 6.4 9.2',["Equal weights", "相同权重"],'Favourable states','Probability',0,20,5,x=>x/20,["There are 20 equally likely outcomes. Select how many satisfy the condition.", "有 20 个等可能结果。选择其中满足条件的个数。"]);
@@ -3746,26 +3817,71 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     plot('8.3',["Condensate fraction", "凝聚比例"],'T/Tc','N₀/N',0,1.5,0.5,x=>Math.max(0,1-x**1.5),["The ground-state fraction vanishes at and above the critical temperature.", "在临界温度及以上，基态比例为零。"]);
     plot('9.5a 9.11a',["Relative fluctuations", "相对涨落"],'N/N₀','Fluctuation ratio',1,100,25,x=>1/Math.sqrt(x),["Increasing the mean particle number reduces relative fluctuations as 1/√N.", "平均粒子数增加时，相对涨落按 1/√N 减小。"]);
     plot('9.10',["Single occupancy", "单占据"],'Occupied weight','Mean count',0,9,3,x=>x/(1+x),["The empty state has weight one. Change the weight of the occupied state.", "空态权重为一。改变占据态的权重。"]);
+    // A companion curve is dashed. Both the point and the readout use the same functions.
+    function compareCurve(id,name,fn){
+      curves[id].other=fn;
+      curves[id].otherName=name;
+    }
+    plot('0.2',['Convert pressure work','体积功的单位换算'],'ΔV / L','W_by / J',0,6,2,x=>30*x,['Hold p at 30 kPa. Increase ΔV by 1 L. The extra work is 30 J because kPa·L equals J.','保持 p 为 30 kPa。将 ΔV 增加 1 L，功就多出 30 J，因为 kPa·L 等于 J。']);
+    plot('0.4',['Hold y constant in z = xy','固定 y，比较 z = xy 的斜率'],'x','z',0,5,2,x=>3*x,['The solid line holds y = 3, the dashed line y = 1. Increase x by one. Each change in z gives the corresponding partial derivative.','实线固定 y = 3，虚线固定 y = 1。让 x 增加一，两条线上 z 的增量就分别是对应偏导。']);
+    compareCurve('0.4','z (y=1)',x=>x);
+    plot('0.5',['Differential and actual change','微分与真实增量'],'h','Δ(xy)',0,1,0.6,x=>5*x+x*x,['Start at (2,3) and add h to both variables. The exact change is 5h + h². Compare the dashed approximation 5h at h = 1 and h = 0.1. The error shrinks one hundredfold.','从 (2,3) 出发，两个变量都增加 h。真实变化是 5h + h²，虚线近似为 5h。分别试 h = 1 和 h = 0.1，误差缩小到百分之一。']);
+    compareCurve('0.5','dz',x=>5*x);
+    plot('1.1',['Test mechanical equilibrium','检验力学平衡'],'p₁ / kPa','F / N',50,150,125,x=>(x-100)*10,['A 0.01 m² partition has 100 kPa on its right. Move the left pressure through 100 kPa. The signed net force changes direction where the pressures balance.','面积为 0.01 m² 的隔板右侧为 100 kPa。将左侧压强调过 100 kPa，在压力平衡处，合力方向发生改变。']);
+    plot('1.10',['Test a proposed heat engine','检验假想热机'],'W_out / J','ΔS_total / (J/K)',0,100,60,w=>(100-w)/300-100/600,['Draw 100 J from 600 K and reject the rest to 300 K. Above 50 J of work the total entropy change goes negative. Such a cycle is impossible even though the energy balances.','从 600 K 热源取热 100 J，余热排给 300 K 冷源。输出功超过 50 J 时，总熵变为负。即使能量平衡，这种循环也不可能实现。']);
+    plot('2.1a',['Test the Maxwell relation from F','检验由 F 得到的麦克斯韦关系'],'V / L','(∂p/∂T)ᵥ  kPa/K',1,10,4,x=>8.314/x,['For one mole of ideal gas both slopes equal R/V. Double V. The entropy gained per small extra litre at fixed T halves, just like the pressure rise per kelvin at fixed V.','一摩尔理想气体的两个斜率都等于 R/V。将 V 加倍，定温下每小段体积增加对应的熵增率减半，定容压强随温度的斜率也减半。']);
+    plot('2.2',['Internal pressure from attraction','吸引作用产生的内压力'],'V / V₀','(∂U/∂V)ₜ / (a/V₀²)',1,5,2,x=>1/(x*x),['The attraction term gives a/V². At twice the volume the slope falls to one quarter. The dashed ideal-gas value is zero at all volumes.','吸引项给出 a/V²。体积翻倍，斜率减到四分之一。虚线代表理想气体，所有体积下都为零。']);
+    compareCurve('2.2','Ideal',x=>0);
+    plot('2.4',['Integration at two temperatures','两条等温积分曲线'],'V','U',1,6,2,x=>3-4/x,['Both curves have slope 4/V² at the same V. Their separation stays at 2 because the two values of f(T) are 3 and 5. A volume derivative loses this information.','同一 V 处两条曲线的斜率都是 4/V²。两条线的间距始终为 2，因为 f(T) 分别取 3 和 5。对体积求导会丢失这条信息。']);
+    compareCurve('2.4','U₂',x=>5-4/x);
+    plot('3.2a',['Grand potential in a uniform phase','均匀相的巨势'],'V / L','J / joule',0,6,2,x=>-200*x,['Hold T and μ fixed so p = 200 kPa stays constant. Each extra litre lowers the grand potential by 200 J. Verify the coefficient of dV.','固定 T、μ，使压强维持 200 kPa。每增加一升，巨势降低 200 J。用它核对 dV 的系数。']);
+    plot('3.4',['Vapor pressure from integration','积分得到的饱和蒸气压'],'T / K','p / p₀',290,350,320,t=>Math.exp((30000/8.314)*(1/300-1/t)),['Take constant L = 30 kJ/mol and ideal vapor. At 300 K the pressure is p₀. Raise T and compare the pressure ratios for two equal temperature steps. The slope is changing.','取恒定 L = 30 kJ/mol，蒸气视为理想气体。300 K 时压强为 p₀。升温后比较两段相同温升的压强比，会发现斜率在变化。']);
+    plot('3.5',['Critical isotherm','临界等温线'],'v / v_c','p / p_c',0.6,2.6,1,x=>8/(3*x-1)-3/x**2,['In reduced variables p/p_c = 8/(3x − 1) − 3/x². Move through x = 1. The curve flattens at the critical point but continues downward on both sides of its horizontal tangent.','用约化变量写 p/p_c = 8/(3x − 1) − 3/x²。将 x 调过 1。曲线在临界点变平，在水平切线两侧仍沿下降方向延伸。']);
+    compareCurve('3.5','Tangent',x=>1);
+    plot('3.7',['A jump or a continuous slope?','斜率是跳变还是连续？'],'(T − T₀) / K','s − s₀',-2,2,0.5,x=>x<0?x:2*x,['This model shows the continuous entropy of a second-order transition. The slope changes at zero. In the dashed first-order model the two limiting entropies differ by one, so latent heat is nonzero.','实线模拟二级相变，熵连续但斜率在零处改变。虚线模拟一级相变，两侧熵的极限值相差一，因此潜热非零。']);
+    compareCurve('3.7','First order',x=>x<0?x-0.5:x+0.5);
+    plot('6.1',['An orbit in phase space','相空间的一条轨道'],'q','p ≥ 0',-1,1,0,x=>Math.sqrt(Math.max(0,1-x*x)),['In scaled units a harmonic oscillator follows q² + p² = 1. At one interior position two opposite momenta are possible. The two values agree at a turning point.','取适当单位后，谐振子的轨道满足 q² + p² = 1。内部同一位置可以对应两个方向相反的动量。到达转折点时两者相同。']);
+    compareCurve('6.1','p ≤ 0',x=>-Math.sqrt(Math.max(0,1-x*x)));
+    plot('6.3',['Conserving both totals','同时守恒的两个总量'],'a₂','a₁',0,3,1,x=>6-2*x,['Use six particles with total energy 6ε on levels 0, ε and 2ε. Move one more particle into level 2. Two must leave level 1 and one must enter level 0. Check that both totals hold.','六个粒子占据 0、ε、2ε 三层，总能量为 6ε。每让最高层多一个粒子，中层就要少两个，最低层多一个。核对总人数和总能量。']);
+    compareCurve('6.3','a₀',x=>x);
+    plot('6.7',['Two particles in g states','两个粒子放入 g 个态'],'g','W_BE',1,9,3,x=>x*(x+1)/2,['Compare Bose counts with the Fermi counts. The difference equals g. Those extra configurations put both particles into the same state, with g choices for that state.','比较玻色与费米的计数。两者之差恰为 g。多出的配置把两个粒子放进同一态，这个态有 g 种选择。']);
+    compareCurve('6.7','W_FD',x=>x*(x-1)/2);
+    plot('7.6',['Test extensivity','检验广延性'],'Scale factor r','Excess S / (rNk)',1,5,2,r=>Math.log(r),['Scale N and V by r. The labeled count produces a spurious excess per particle of k ln r. The dashed curve includes 1/N! and vanishes to leading order.','将 N 和 V 同时乘 r。标号计数给每粒子多出虚假的 k ln r。虚线计入阶乘修正，主导阶多出的熵为零。']);
+    compareCurve('7.6','Corrected',x=>0);
+    plot('8.5a',['Electronic and lattice heat capacities','电子热容与晶格热容'],'T / T_cross','Cₑ / C_cross',0,1.5,0.5,x=>x,['Scale T so the linear electronic term and the dashed cubic lattice term meet at 1. Below that point, halve T. The two contributions fall by factors of 2 and 8.','把两项相等时的温度定为单位温度。电子线性项与虚线所示的晶格三次项在 1 处相交。低于该点时将温度减半，两项分别降至二分之一与八分之一。']);
+    compareCurve('8.5a','Lattice',x=>x**3);
+    plot('9.1',['A phase region under free motion','自由运动下的相空间区域'],'t','Width in q',0,3,1,x=>1+x,['In units with mass 1, free motion sends (q,p) to (q + pt,p). A unit square becomes a parallelogram. Its projection widens to 1 + t while each horizontal slice keeps length 1, so the area stays 1.','取质量为 1，自由运动将 (q,p) 变到 (q + pt,p)。单位正方形变成平行四边形。在 q 轴的投影变宽为 1 + t，但每个水平切片的长度仍为 1，总面积仍为 1。']);
+    compareCurve('9.1','Area',x=>1);
+    plot('9.3',['Temperature from an entropy slope','熵斜率与温度'],'E / E₀','T₀ / T',1,6,2,x=>1/x,['For Ω proportional to E raised to a positive power, the entropy slope is proportional to 1/E. Double E. The slope halves, which means the temperature doubles.','若 Ω 正比于 E 的某个正次幂，熵的斜率就正比于 1/E。让 E 翻倍，斜率减半，即温度翻倍。']);
+    const twoStateEntropy=x=>Math.log1p(Math.exp(-x))+x/(1+Math.exp(x));
+    plot('9.5',['Entropy of two levels','两能级的熵'],'βΔ','S / k',0,8,1,twoStateEntropy,['Take energies 0 and Δ. The dashed term is ln Z. The gap between the curves is βU. At zero gap both states are equally probable, so S/k = ln 2.','取能级 0 和 Δ，虚线为 ln Z。两条曲线之差是 βU。能隙为零时两态等可能，因此 S/k = ln 2。']);
+    compareCurve('9.5','ln Z',x=>Math.log1p(Math.exp(-x)));
+    plot('9.6',['Competing virial corrections','维里修正的竞争'],'T / T_B','B₂ / b',0.5,3,1,x=>1-1/x,['The Boyle temperature T_B = a/(bk) cancels the leading correction. Below it attraction dominates. Above it the excluded volume dominates.','玻意耳温度 T_B = a/(bk) 让首项修正抵消。低于它时吸引占主导，高于它时排除体积占主导。']);
+    plot('9.11',['Entropy of one Fermi state','单个费米态的熵'],'β(ε−μ)','S / k',-6,6,0,twoStateEntropy,['Only occupations 0 and 1 are possible. Move through μ = ε. Entropy peaks when both occupations are equally probable and falls when either one becomes almost certain.','只允许占据 0 或 1。将参数调过 μ = ε。两种占据等可能时熵最高，任一占据几乎确定时熵减小。']);
+    compareCurve('9.11','⟨N⟩',x=>1/(1+Math.exp(x)));
+    const discreteUnits = new Set(['0.8','0.9','6.3','6.4','6.5','6.7','7.4','7.5','9.2']);
     function drawGraph(c,x,node,u){
       const {fn,min,max,xName,yName,shade}=c;
       const fmt=v=>Number(v.toFixed(4));
       const samples=Array.from({length:101},(_,i)=>min+(max-min)*i/100);
-      const bottom=Math.min(0,...samples.map(fn)),top=Math.max(0,...samples.map(fn));
+      const domain=c.other?[...samples.map(fn),...samples.map(c.other)]:samples.map(fn);
+      const bottom=Math.min(0,...domain),top=Math.max(0,...domain);
       const X=v=>52+302*(v-min)/(max-min), Y=v=>24+134*(top-v)/(top-bottom);
       const path=(f,values=samples)=>values.map((v,i)=>(i?'L':'M')+X(v)+','+Y(f(v))).join(' ');
-      const point=fn(x),slope=['0.3','0.4','0.5'].includes(u.id);
-      const discrete=['0.9','6.5','7.4','7.5','6.4','9.2','0.8'].includes(u.id);
+      const point=fn(x),slope=u.id==='0.3';
+      const discrete=discreteUnits.has(u.id);
       const lines=discrete?Array.from({length:max-min+1},(_,i)=>min+i):samples;
       node.querySelector('.chart').innerHTML=`<svg viewBox="0 0 372 202" role="img" aria-label="${safeText(c.title.join(" · "))}"><defs><clipPath id="plotClip-${courseIds.get(u.id)}"><rect x="51" y="22" width="305" height="139"/></clipPath></defs>
         <g stroke="var(--border-strong)" fill="none"><path d="M52 24V158H354"/><path d="M52 ${Y(0)}H354" stroke-dasharray="4 4"/></g>
         <g fill="var(--text-secondary)" font-size="12"><text x="52" y="14">${yName}</text><text x="354" y="197" text-anchor="end">${xName}</text><text x="45" y="30" text-anchor="end">${fmt(top)}</text><text x="45" y="159" text-anchor="end">${fmt(bottom)}</text><text x="52" y="176" text-anchor="middle">${min}</text><text x="354" y="176" text-anchor="middle">${max}</text></g>
         ${shade?`<path d="M52 158L52 ${Y(fn(min))} L${X(x)} ${Y(point)} V158Z" fill="var(--primary)" opacity=".2"/>`:''}
         <g fill="none" stroke-width="2.4" stroke="var(--primary)">${discrete?lines.map(v=>`<circle cx="${X(v)}" cy="${Y(fn(v))}" r="3"/>`).join(''):`<path d="${path(fn)}"/>`}
+        ${c.other?(discrete?lines.map(v=>`<rect x="${X(v)-3}" y="${Y(c.other(v))-3}" width="6" height="6" stroke="var(--warm)"/>`).join(""):`<path d="${path(c.other)}" stroke="var(--warm)" stroke-dasharray="6 5" stroke-width="2"/>`):""}
         ${u.id==='1.8'?`<path d="${path(v=>200/v)}" stroke-dasharray="5 4" stroke-width="1.5"/>`:''}
         ${slope?`<path d="${path(v=>point+2*x*(v-x))}" stroke="var(--warm)" clip-path="url(#plotClip-${courseIds.get(u.id)})"/>`:''}
         <path d="M${X(x)} 158V${Y(point)}H52" stroke="var(--warm)" stroke-dasharray="3 4" stroke-width="1.3"/></g>
         <circle fill="var(--warm)" stroke="var(--surface)" stroke-width="2" cx="${X(x)}" cy="${Y(point)}" r="5.5"/></svg>`;
-      node.querySelector('.plotVal').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　Slope = '+fmt(2*x):shade?u.id==='1.4'?'　W_by = '+fmt(100*(x-1))+' J　W_on = '+fmt(-100*(x-1))+' J':'　Area = '+fmt(x*x):'');
+      node.querySelector('.plotVal').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(c.other?'　'+c.otherName+' = '+fmt(c.other(x)):'')+(slope?'　Slope = '+fmt(2*x):shade?u.id==='1.4'?'　W_by = '+fmt(100*(x-1))+' J　W_on = '+fmt(-100*(x-1))+' J':'　Area = '+fmt(x*x):'');
     }
     function bindFigure(node,u){
       const c=curves[u.id];
@@ -5063,7 +5179,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     function syncSupport(){
       const active=currentMode==='tutorial' ? document.getElementById('unit-'+currentUnit().id) : null;
       const line=strip.getBoundingClientRect().bottom+10;
-      const anchor=active && ([...active.querySelectorAll(':scope > *, .onPaper li, .check label, .studyTable tr, .depth > *, .wireList li, .paperItem, .paperItem > *, .timerPanel > *')]
+      const anchor=active && ([...active.querySelectorAll(':scope > *, .onPaper li, .check label, .studyTable tr, .depth > *, .reasonRow, .reasonMath, .trial, .trialReply, .recall')]
         .filter(n=>!n.classList.contains('zhMatch') && n.offsetHeight && n.getBoundingClientRect().top<=line).pop() || active);
       const before=anchor?.getBoundingClientRect().top;
       const visible=chineseOn();
@@ -5096,6 +5212,2869 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     function exerciseFormat(u){
       return ['Enter a number or fraction without units, e.g. 0.375 or 3/8.','填数值或分数，不写单位，如 0.375 或 3/8。'];
     }
+    // In-lesson explanations, a concept check and optional prerequisite links.
+    const explanations = {
+  "0.1": {
+    "title": [
+      "What does the sign tell us?",
+      "温差的正负代表什么？"
+    ],
+    "steps": [
+      [
+        "Call the unknown change x. Adding it to the first reading must reproduce the last one. This is a way to decide the subtraction order without guessing.",
+        "把未知变化记为 x。把它加到初温上，必须得到末温。有了这个检验，就不用猜减法顺序。",
+        "T₁ + x = T₂   ⇒   x = T₂ − T₁"
+      ],
+      [
+        "Suppose T goes from 305 K to 290 K. Check both candidates by adding them back. Only one returns 290 K.",
+        "从 305 K 变到 290 K，把两个候选值分别加回去。只有一个能还原末温。",
+        "305 + 15 = 320 ˑ 305 + (−15) = 290"
+      ],
+      [
+        "Changing the zero of the scale adds the same constant to both readings. It cancels in a difference. It survives in a ratio, which is why gas laws use absolute temperatures.",
+        "换温标零点时，两个读数都加上相同常数。相减时它抵消，相除时却不会，所以气体定律中的温度比要用绝对温度。",
+        "(t₂ + 273.15) − (t₁ + 273.15) = t₂ − t₁"
+      ]
+    ],
+    "quiz": [
+      "A change from 10 °C to 20 °C doubles the absolute temperature. True?",
+      "从 10 ℃ 升到 20 ℃，绝对温度翻倍了吗？",
+      "No^没有",
+      "Yes^翻倍了",
+      "The increase is 10 K. The ratio is 293.15/283.15 ≈ 1.035. Check which operation the question asks for.",
+      "温度增加了 10 K，比值为 293.15/283.15 ≈ 1.035。先看题目要求相减还是相除。"
+    ],
+    "extra": []
+  },
+  "0.2": {
+    "title": [
+      "How can pressure times volume be an energy?",
+      "压强乘体积为什么有能量的单位？"
+    ],
+    "steps": [
+      [
+        "Take a flat boundary of area A. By the definition of pressure, a uniform pressure p exerts force pA. The letter N in a unit means newton.",
+        "取面积为 A 的平面边界。根据压强的定义，均匀压强 p 产生的力为 pA。单位里的 N 表示牛顿。",
+        "p = F/A   ⇒   F = pA"
+      ],
+      [
+        "Move this boundary a distance x parallel to the force. It sweeps out volume Ax. The work is force times distance, so the area cancels when we write the work using volume.",
+        "边界沿力的方向移动距离 x，扫过的体积是 Ax。功等于力乘位移，因此改用体积表示就能消去面积。",
+        "W = Fx = pAx = pΔV"
+      ],
+      [
+        "A cubic metre contains a thousand litres. In kPa·L the two powers of ten cancel. A unit check tells us the kind of quantity, but cannot decide its sign.",
+        "一立方米有一千升。kPa·L 的两个十次幂正好抵消。单位检查能判断物理量的类型，不能判断功的正负。",
+        "1 kPa·L = 10³ Pa × 10⁻³ m³ = 1 J"
+      ]
+    ],
+    "quiz": [
+      "How much is 2 MPa × 3 L?",
+      "2 MPa × 3 L 等于多少？",
+      "6000 J",
+      "6 J",
+      "Mega contributes 10⁶ and litre contributes 10⁻³. A factor of 10³ remains.",
+      "兆是 10⁶，升带来 10⁻³，相乘还剩因子 10³。"
+    ],
+    "extra": []
+  },
+  "0.3": {
+    "title": [
+      "How does a slope at one point exist?",
+      "一个点上的斜率怎么求？"
+    ],
+    "steps": [
+      [
+        "For y = x² start at x = 3 and move by a nonzero amount h. Two points define a straight line. Its slope is the average change in y per unit x.",
+        "以 y = x² 为例，从 x = 3 出发，横向移动非零距离 h。两点确定一条直线，其斜率是每单位 x 对应的平均变化。",
+        "[(3 + h)² − 3²]/h = (6h + h²)/h"
+      ],
+      [
+        "Divide by h while it is still nonzero. For h = 0.1 the slope is 6.1. For h = −0.1 it is 5.9. Both approach 6 as the step shrinks.",
+        "趁 h 还不为零先约分。h 取 0.1 时斜率为 6.1，取 −0.1 时为 5.9。缩小步长，两边都趋近 6。",
+        "6 + h → 6   (h → 0)"
+      ],
+      [
+        "Replace 3 by any x to get 2x. For a composite function, multiply the two slopes because the intermediate change cancels. This is the chain rule.",
+        "把 3 换成任意 x 就得到 2x。遇到复合函数，两段变化率相乘，中间量的变化被约掉，这就是链式法则。",
+        "y = u², u = 3x   ⇒   dy/dx = 2u × 3 = 18x"
+      ],
+      [
+        "One useful shortcut for later steps is the power rule. In (x + h)³ the term linear in h is 3x²h. Divide by h and let h approach zero. Higher powers of h disappear. The same reasoning gives the factor n for positive integer powers. The rule extends to real powers when x is positive.",
+        "后面常用幂函数求导。展开 (x + h)³，含 h 一次的项为 3x²h。除以 h 后让 h 趋零，原来高次的 h 项就消失。正整数次幂同理会带出 n。x 为正时该公式也适用于实数次幂。",
+        "d(xⁿ)/dx = nx^(n−1) ˑ d(1/x)/dx = −1/x²,   d√x/dx = 1/(2√x)"
+      ]
+    ],
+    "quiz": [
+      "For y = (2x)², what is the slope at x = 1?",
+      "y = (2x)² 在 x = 1 的斜率是多少？",
+      "8",
+      "4",
+      "The outer square gives 2(2x). The inner quantity 2x changes twice as fast as x. Multiply by 2 once more.",
+      "外层平方给出 2(2x)。内层 2x 的变化率是 2，还要再乘一次 2。"
+    ],
+    "extra": []
+  },
+  "0.4": {
+    "title": [
+      "Why can one point give two different slopes?",
+      "同一个状态，为什么会有两种斜率？"
+    ],
+    "steps": [
+      [
+        "Set z = xy and start at (2,3). Hold y at 3. Moving x from 2 to 2.1 takes z from 6 to 6.3. Divide by the change in x.",
+        "令 z = xy，从 (2,3) 出发。把 y 固定为 3，x 从 2 到 2.1，z 就从 6 到 6.3。除以 x 的变化量。",
+        "(∂z/∂x)ᵧ = 0.3/0.1 = 3"
+      ],
+      [
+        "Go back to the same point. Hold x at 2 instead. The same step in y only changes z by 0.2. The subscript specifies the constraint that creates the difference.",
+        "回到同一点，改为固定 x = 2。让 y 走同样的一步，z 只变 0.2。下标规定了产生这种差别的约束。",
+        "(∂z/∂y)ₓ = 0.2/0.1 = 2"
+      ],
+      [
+        "Apply this to gas pressure p = cT/V with c constant. Fixing V makes c/V the coefficient of T. Fixing T leaves a reciprocal of V, whose slope is negative.",
+        "用于气体压强 p = cT/V，c 是常数。固定 V 时，c/V 是 T 的系数。固定 T 时，只剩 V 的倒数在变，它的斜率为负。",
+        "(∂p/∂T)ᵥ = c/V ˑ (∂p/∂V)ₜ = −cT/V²"
+      ]
+    ],
+    "quiz": [
+      "For z = x²y, what is (∂z/∂x)ᵧ at (2,3)?",
+      "z = x²y 时，(2,3) 处的 (∂z/∂x)ᵧ 是多少？",
+      "12",
+      "4",
+      "Replace y by 3 before differentiating. A fixed multiplier remains in the answer. The slope of 3x² is 6x.",
+      "先把 y 换成 3 再求导。固定的乘数要保留，3x² 的导数是 6x。"
+    ],
+    "extra": [
+      "0.3"
+    ]
+  },
+  "0.5": {
+    "title": [
+      "Where does the product rule come from?",
+      "乘积微分为什么有两项？"
+    ],
+    "steps": [
+      [
+        "Change both factors in z = xy. Subtract the old product and expand every term. This equation is exact even for large changes.",
+        "让 z = xy 的两个因子一起改变。新乘积减去旧乘积，逐项展开。这一步对大变化量也精确成立。",
+        "Δz = (x + Δx)(y + Δy) − xy ˑ = yΔx + xΔy + ΔxΔy"
+      ],
+      [
+        "Halve both increments. The first two terms halve but the last falls to one quarter. The differential keeps the part that scales linearly with the step.",
+        "让两个增量都减半。前两项也减半，最后一项却变成四分之一。微分只保留随步长成正比缩小的部分。",
+        "dz = y dx + x dy"
+      ],
+      [
+        "You can also run the rule backwards. If β and U both vary, β dU alone is missing a term. Add and subtract it to get a complete differential. This is the key step in the entropy proof.",
+        "还可以倒着用。若 β 与 U 都变，单独的 β dU 就缺一项。把它加上再减掉，即可凑出完整微分。这就是后面推熵的关键一步。",
+        "β dU = d(βU) − U dβ"
+      ]
+    ],
+    "quiz": [
+      "What is T dS when T can vary?",
+      "当 T 可以改变时，T dS 等于什么？",
+      "d(TS) − S dT",
+      "d(TS)",
+      "Expand d(TS) first. It contains both T dS and S dT. Only at fixed T does the second term vanish.",
+      "先展开 d(TS)，里面既有 T dS 又有 S dT。固定 T 时第二项才会消失。"
+    ],
+    "extra": [
+      "0.4"
+    ]
+  },
+  "0.6": {
+    "title": [
+      "Why subtract the values of an antiderivative?",
+      "定积分为什么是上限值减下限值？"
+    ],
+    "steps": [
+      [
+        "Let f(x) give a rate of change. On a short interval of width Δx, the amount gained is nearly the rate times the width. Sum the strips, then shrink their widths to zero.",
+        "设 f(x) 是变化率。在宽度为 Δx 的短区间里，增加量约等于变化率乘宽度。将小条相加，再让每条的宽度趋近零。",
+        "Σ f(xᵢ)Δx → ∫ₐᵇ f(x) dx"
+      ],
+      [
+        "If F has derivative f, each small gain is a change in F. Adding adjacent changes cancels the intermediate values. Only the two endpoints survive.",
+        "若 F 的导数是 f，每段积累就是 F 的变化。相邻变化相加时，中间的函数值抵消，只剩两端。",
+        "[F(c) − F(a)] + [F(b) − F(c)] = F(b) − F(a)"
+      ],
+      [
+        "For f = 2x, the derivative of x² gives exactly the rate we need. From 1 to 3 the signed area is 8. Reversing the limits reverses every increment.",
+        "若 f = 2x，x² 的导数恰好等于所需的变化率。从 1 到 3，有向面积为 8。交换上下限，每一小段增量都反号。",
+        "∫₁³ 2x dx = 3² − 1² = 8"
+      ],
+      [
+        "Reverse the power rule for other powers. To get xⁿ after taking a derivative, start one power higher, then divide out the coefficient n + 1. The exceptional exponent −1 leads to the logarithm in the next section.",
+        "对其他幂次可以反用求导法则。想在求导后得到 xⁿ，就先升一次幂，再除掉求导将带出的 n + 1。例外的 −1 次幂会引出下一节的对数。",
+        "∫ xⁿ dx = x^(n+1)/(n+1) + C   (n ≠ −1) ˑ ∫ √x dx = (2/3)x^(3/2) + C"
+      ],
+      [
+        "A substitution changes both the variable and the width. For example, u = x² gives du = 2x dx. Convert the limits too. You will use this in the Gaussian integral and the photon gas.",
+        "换元时变量和每小段宽度都要换。例如 u = x² 给出 du = 2x dx。上下限也要跟着变。高斯积分和光子气体会用到这一步。",
+        "∫₀² 2x (1 + x²) dx = ∫₀⁴ (1 + u) du ˑ = [u + u²/2]₀⁴ = 12"
+      ]
+    ],
+    "quiz": [
+      "Evaluate ∫₃¹ 2x dx.",
+      "求 ∫₃¹ 2x dx。",
+      "−8",
+      "8",
+      "The width dx is directed. Evaluate the primitive at the upper limit 1 first, then subtract its value at 3.",
+      "dx 有方向。先代入写在上方的 1，再减去代入 3 的结果。"
+    ],
+    "extra": [
+      "0.3"
+    ]
+  },
+  "0.7": {
+    "title": [
+      "Why does a reciprocal produce a logarithm?",
+      "为什么对倒数积分会出现对数？"
+    ],
+    "steps": [
+      [
+        "The exponential eˣ is the function whose slope equals its value and whose value at zero is 1. Write x = eʸ with x positive. Then y is by definition ln x.",
+        "指数函数 eˣ 的斜率等于函数值，且在零处取 1。对正数 x 写成 x = eʸ，按定义 y 就是 ln x。",
+        "dx/dy = eʸ = x   ⇒   dy/dx = 1/x"
+      ],
+      [
+        "Taking the reciprocal slope reverses the axes locally. This gives an antiderivative of 1/x. At the endpoints a ratio appears because subtracting exponents divides their powers.",
+        "局部交换两轴，斜率取倒数。这就找到了 1/x 的原函数。端点相减时出现比值，因为指数相减对应幂相除。",
+        "∫ₐᵇ dx/x = ln b − ln a = ln(b/a)"
+      ],
+      [
+        "More generally, a small change dZ changes ln Z by dZ/Z. If Z depends on β, apply the chain rule. This is why a derivative of a log can produce a normalized average.",
+        "更一般地，Z 变化 dZ 时，ln Z 的微分为 dZ/Z。若 Z 依赖 β，就用链式法则。这解释了对数求导为何能产生归一化的平均值。",
+        "d ln Z/dβ = (1/Z)(dZ/dβ)"
+      ],
+      [
+        "To differentiate exp(u), remember that its slope in u equals itself and multiply by the slope of u. For a constant energy E, increasing β reduces the weight of a positive E. This checks the minus sign.",
+        "对 exp(u) 求导时，先用它对 u 的导数等于自身，再乘 u 的变化率。若能量 E 为正常数，增大 β 会降低权重，这也检验了负号。",
+        "exp(u) = eᵘ ˑ d exp(−βE)/dβ = −E exp(−βE)"
+      ]
+    ],
+    "quiz": [
+      "Which is larger, ∫₁² dx/x or ∫₂⁴ dx/x?",
+      "∫₁² dx/x 和 ∫₂⁴ dx/x 哪个更大？",
+      "Equal^一样大",
+      "The second^第二个",
+      "Both upper limits are twice the lower limit. Each integral is ln 2. Doubling the width also halves the height at matching points.",
+      "两个区间的上限都是下限的两倍，积分都等于 ln 2。宽度翻倍的同时，对应位置的高度减半。"
+    ],
+    "extra": [
+      "0.3",
+      "0.6"
+    ]
+  },
+  "0.8": {
+    "title": [
+      "How do weights become probabilities?",
+      "权重怎么变成概率？"
+    ],
+    "steps": [
+      [
+        "Suppose energies 0 and 6 occur in a ratio of 3 to 1. The numbers 3 and 1 are relative weights. Divide each by their sum to make the total probability one.",
+        "能量 0 和 6 的出现次数之比为 3 比 1。这里的 3 和 1 是相对权重。各自除以权重之和，让总概率为一。",
+        "P₀ = 3/4, P₆ = 1/4"
+      ],
+      [
+        "Imagine exactly four measurements in that proportion. Adding the four readings and dividing by four gives the same result as weighting each distinct energy once.",
+        "按此比例取四次读数。将四个读数相加再除以四，与对每个不同的能量按概率加权一次结果相同。",
+        "⟨E⟩ = (0 + 0 + 0 + 6)/4 = 1.5"
+      ],
+      [
+        "To measure spread, square the deviations before averaging so positive and negative deviations cannot cancel. Expanding the square gives the form used for fluctuations.",
+        "衡量分散程度时，先把偏差平方再平均，这样正负偏差不会抵消。展开平方就得到计算涨落的公式。",
+        "⟨(E − ⟨E⟩)²⟩ = ⟨E²⟩ − ⟨E⟩²"
+      ]
+    ],
+    "quiz": [
+      "For these same two energies, what is ⟨E²⟩?",
+      "仍用这两个能量，⟨E²⟩ 是多少？",
+      "9",
+      "2.25",
+      "Square each possible reading before averaging. The 6 contributes 36/4. Squaring the mean gives the different quantity ⟨E⟩².",
+      "先对每个可能读数平方，再取平均。6 的贡献是 36/4。把均值直接平方得到另一个量 ⟨E⟩²。"
+    ],
+    "extra": []
+  },
+  "0.9": {
+    "title": [
+      "Why divide by r factorial?",
+      "为什么选 r 个要除以 r!？"
+    ],
+    "steps": [
+      [
+        "Choose two labels from A, B, C, D. There are four choices for the first and three for the second. The product counts ordered pairs.",
+        "从 A、B、C、D 中选两个。第一个有四种选法，第二个有三种。相乘得到的是有序对数。",
+        "4 × 3 = 4!/2! = 12"
+      ],
+      [
+        "For a group of two, AB and BA describe the same group. Every group was counted twice. With r labels each group is counted r! times.",
+        "只看二人组时，AB 与 BA 是同一组。每组都被数了两次。若有 r 个标签，每组会被数 r! 次。",
+        "C(4,2) = 12/2! = 6"
+      ],
+      [
+        "For very large n, write ln(n!) as a sum of logarithms. The area under ln x approximates the sum. Differentiating x ln x − x gives ln x. This explains the leading terms of Stirling’s formula.",
+        "n 很大时把 ln(n!) 写成许多对数之和，用 ln x 下方的面积近似求和。x ln x − x 的导数是 ln x，这就解释了斯特林公式的主要两项。",
+        "ln(n!) = Σ ln j ≈ ∫₁ⁿ ln x dx ˑ = n ln n − n + 1 ≈ n ln n − n"
+      ]
+    ],
+    "quiz": [
+      "Two of four states must be marked, and the marks are identical. How many choices are there?",
+      "四个态中选两个打上相同的标记，有几种选法？",
+      "6",
+      "12",
+      "Choose two positions. The order of marking is irrelevant. This is also how we will count two identical fermions when each state can hold at most one.",
+      "选出两个位置，标记的先后次序无关。后面计算两个全同费米子的占法也会用到它，因为每个态至多容纳一个。"
+    ],
+    "extra": [
+      "0.7"
+    ]
+  },
+  "1.1": {
+    "title": [
+      "How do we test for equilibrium?",
+      "如何判断系统真的平衡了？"
+    ],
+    "steps": [
+      [
+        "Imagine lifting a constraint between two parts of a system. A conducting boundary allows energy to pass as heat. If a net heat flow starts, the two parts were out of thermal equilibrium.",
+        "设想解除系统两部分之间的一项限制。导热边界允许能量以热的形式传递。若出现净热流，原来两部分就没有达到热平衡。",
+        "T₁ = T₂"
+      ],
+      [
+        "A movable flat partition of area A tests mechanical balance. In the absence of other forces the two pressures must cancel. A conducting wall may still be rigid, so this is a separate condition.",
+        "用面积为 A 的可移动平隔板检验力学平衡。没有其他力时，两侧压力必须抵消。导热壁也可以固定不动，所以这是另一项条件。",
+        "F = (p₁ − p₂)A = 0   ⇒   p₁ = p₂"
+      ],
+      [
+        "If particles can pass, there must also be no net transfer of matter at equilibrium. When judging a system, list the allowed exchanges first. A steady flow can give constant readings while energy keeps passing through.",
+        "若还允许粒子穿过，平衡时也不能有净物质迁移。判断前先列出允许的交换。稳定流动时读数也可保持不变，但能量仍在持续通过系统。"
+      ]
+    ],
+    "quiz": [
+      "Two regions at equal T are separated by a rigid wall. Must their pressures be equal?",
+      "等温的两区之间有固定硬壁，压强必然相等吗？",
+      "No^不一定",
+      "Yes^一定",
+      "The wall can sustain a force difference. Equal T rules out the thermal driving force but leaves the mechanical constraint in place.",
+      "硬壁能承受两侧的力差。温度相等只消除了传热驱动力，力学约束仍然存在。"
+    ],
+    "extra": []
+  },
+  "1.2": {
+    "title": [
+      "What makes a thermometer useful?",
+      "温度计的读数为什么可以比较？"
+    ],
+    "steps": [
+      [
+        "Let C be a thermometer in thermal equilibrium with A. Its reading assigns a number to A. Let it equilibrate separately with B and obtain the same reading under the same calibration.",
+        "设温度计 C 与 A 达到热平衡，用示数给 A 标上一个数。再让它单独与 B 达到热平衡，按同一标定得到相同读数。",
+        "T_A = T_C,  T_B = T_C"
+      ],
+      [
+        "The zeroth law says that A and B would be in thermal equilibrium with each other. This is an experimental principle. Algebra alone cannot establish that no net heat would flow.",
+        "第零定律说，此时若让 A、B 接触，它们彼此也热平衡。这是一条经验原理。仅靠代数不能断定接触后没有净热流。",
+        "T_A = T_B"
+      ],
+      [
+        "The choice of scale is a separate issue. Kelvin and Celsius use equal intervals with different zeros. In a gas equation, moving from 0 °C to 100 °C changes the absolute temperature by a factor of about 1.366.",
+        "温标的选择是另一件事。开尔文与摄氏温标间隔相同、零点不同。气体方程中，从 0 ℃ 到 100 ℃，绝对温度变为原来的约 1.366 倍。",
+        "373.15/273.15 ≈ 1.366"
+      ]
+    ],
+    "quiz": [
+      "Does thermal equilibrium imply equal internal energies?",
+      "热平衡意味着内能相等吗？",
+      "No^不意味着",
+      "Yes^意味着",
+      "At the same temperature twice as much of the same ideal gas has twice the internal energy with the same reference. Temperature alone does not specify the amount of matter.",
+      "在同一参考基准下，同温同种理想气体的量加倍，内能也加倍。温度不能告诉我们物质有多少。"
+    ],
+    "extra": []
+  },
+  "1.3": {
+    "title": [
+      "Why do the gas variables combine as pV/T?",
+      "气体的三个变量为什么组合成 pV/T？"
+    ],
+    "steps": [
+      [
+        "For a fixed amount of dilute gas, measurements show that doubling the volume at fixed temperature halves the pressure. Thus pV depends only on T for that sample.",
+        "一定量稀薄气体的测量表明，恒温下体积翻倍时压强减半。因此对这份气体，pV 只依赖 T。",
+        "p₁V₁ = p₂V₂   (T₁ = T₂)"
+      ],
+      [
+        "At fixed volume, pressure is proportional to absolute temperature in the ideal limit. Combining the two observations makes pV/T constant. Doubling the sample at the same p,T doubles V, so the constant scales with the amount n.",
+        "理想极限下，定容时压强正比于绝对温度。合并两条实验规律，pV/T 是常数。同温同压下气体的量加倍，体积加倍，故常数与摩尔数 n 成正比。",
+        "pV/T = nR"
+      ],
+      [
+        "One mole contains Nₐ particles. Dividing the molar gas constant R by this count gives the constant k per particle. The two ways to count the gas must give the same pressure.",
+        "一摩尔含有 Nₐ 个粒子。摩尔气体常数 R 除以这个数，就得到按单粒子计的常数 k。两种计数方式算出的压强必须相同。",
+        "N = nNₐ,  k = R/Nₐ   ⇒   nRT = NkT"
+      ]
+    ],
+    "quiz": [
+      "For a fixed sample, T doubles in kelvin and V triples. What is p₂/p₁?",
+      "一定量气体的开尔文温度变为两倍，体积变为三倍，p₂/p₁ 为多少？",
+      "2/3",
+      "3/2",
+      "Divide p₂ = nRT₂/V₂ by p₁ = nRT₁/V₁. Temperature enters directly and volume enters inversely.",
+      "用 p₂ = nRT₂/V₂ 除以 p₁ = nRT₁/V₁。温度比保持原顺序，体积比要取倒数。"
+    ],
+    "extra": [
+      "0.2"
+    ]
+  },
+  "1.3a": {
+    "title": [
+      "What changes when T and p both move?",
+      "温度和压强同时改变，体积怎么变？"
+    ],
+    "steps": [
+      [
+        "Fix the amount of gas and regard V as a function of T and p. First change T at fixed p. Then change p at fixed T. To first order the two contributions add.",
+        "固定气体的量，把 V 看成 T 和 p 的函数。先定压改变温度，再定温改变压强。一阶近似下，两项贡献相加。",
+        "dV = (∂V/∂T)ₚ dT + (∂V/∂p)ₜ dp"
+      ],
+      [
+        "Divide by V so we can compare samples of different sizes. Name the first slope per volume α. Add a minus sign when defining κₜ because increasing pressure normally reduces volume.",
+        "除以 V 后就能比较大小不同的样品。第一项的单位体积斜率叫体胀系数 α。定义等温压缩系数 κₜ 时加负号，因为增压通常使体积减小。",
+        "α = (∂V/∂T)ₚ / V ˑ κₜ = −(∂V/∂p)ₜ / V"
+      ],
+      [
+        "For V = nRT/p, differentiation gives α = 1/T and κₜ = 1/p. If V is held fixed, the two changes must cancel. This gives a useful pressure derivative for real substances too.",
+        "对 V = nRT/p 求导得到 α = 1/T、κₜ = 1/p。若保持 V 不变，两种效应必须抵消，由此得到对实际物质也有用的压强偏导。",
+        "0 = α dT − κₜ dp   ⇒   (∂p/∂T)ᵥ = α/κₜ"
+      ],
+      [
+        "Some questions give the pressure coefficient β instead. Its definition divides the last pressure slope by p. This use of β belongs to thermodynamic response. In statistical physics the same letter will mean inverse thermal energy.",
+        "有些题给的是压强系数 β。按定义，把上一步压强对温度的斜率再除以 p。这里 β 描述热力学响应，统计物理中同一字母将表示热能尺度的倒数。",
+        "β = (∂p/∂T)ᵥ / p = α/(pκₜ) ˑ α = pβκₜ"
+      ]
+    ],
+    "quiz": [
+      "An ideal gas warms by 1% in kelvin and its pressure rises by 2%. Predict the first-order volume change.",
+      "理想气体绝对温度升高 1%，压强升高 2%，体积的一阶相对变化是多少？",
+      "−1%",
+      "+3%",
+      "The fractional change is dT/T − dp/p. Compression wins by one percentage point. The exact ratio is 1.01/1.02.",
+      "相对变化为 dT/T − dp/p。压缩效应多一个百分点。精确体积比是 1.01/1.02。"
+    ],
+    "extra": [
+      "0.4",
+      "0.5"
+    ]
+  },
+  "1.4": {
+    "title": [
+      "Which pressure belongs in the work integral?",
+      "功的积分里用哪个压强？"
+    ],
+    "steps": [
+      [
+        "Take the gas as our system. An outward displacement dx of a piston of area A increases the gas volume. The surroundings push inward, opposite to this displacement.",
+        "取气体为系统。面积 A 的活塞向外移动 dx 时，气体体积增大。外界的力向内，与位移反向。",
+        "dV = A dx ˑ δW_on = −p_ext A dx = −p_ext dV"
+      ],
+      [
+        "Sum the small contributions. The symbol δ reminds us that the pressure during the process matters. Only in mechanical balance can we replace the external pressure by the gas pressure along the path.",
+        "把每一小段功加起来。δ 提醒我们，过程中的压强有影响。只有沿途保持力学平衡，才可以把外压换成气体自身的压强。",
+        "W_on = −∫ p_ext dV"
+      ],
+      [
+        "For reversible isothermal expansion of an ideal gas substitute p = nRT/V. Temperature is constant, so nRT comes outside. Expansion into vacuum over the same volume interval gives zero work instead.",
+        "理想气体可逆等温膨胀时，代入 p = nRT/V。温度不变，nRT 可提到积分外。若同样的体积变化是向真空膨胀，功就为零。",
+        "W_on = −nRT ∫ dV/V = −nRT ln(V₂/V₁)"
+      ]
+    ],
+    "quiz": [
+      "At constant external pressure 50 kPa the gas shrinks by 2 L. What is the work on it?",
+      "恒定外压 50 kPa，气体体积缩小 2 L。外界对它做功多少？",
+      "+100 J",
+      "−100 J",
+      "The volume change is −2 L. The minus sign in the work formula reverses this sign. The gas receives energy.",
+      "体积变化是 −2 L，功公式前的负号使结果变正，气体得到能量。"
+    ],
+    "extra": [
+      "0.2",
+      "0.6"
+    ]
+  },
+  "1.5": {
+    "title": [
+      "How do we decide the signs before calculating?",
+      "计算前怎样确定能量的正负号？"
+    ],
+    "steps": [
+      [
+        "Draw the system boundary in your mind. In a closed stationary system, neglecting changes in gravitational energy, each joule entering adds to U. Heat in and work on the system are positive.",
+        "先确定系统边界。对静止的封闭系统，忽略重力势能变化，每进入一焦耳就给内能加一焦耳。吸热和外界对系统做功取正。",
+        "ΔU = Q + W_on = Q − W_by"
+      ],
+      [
+        "Read “absorbs 80 J and does 30 J of work”. The second verb describes energy leaving. Rewrite the two transfers from the system’s point of view before adding.",
+        "读题“吸收 80 J 热量并对外做功 30 J”。第二个动词描述能量流出。相加前都换成系统的视角。",
+        "Q = +80 J, W_on = −30 J ˑ ΔU = +50 J"
+      ],
+      [
+        "Now return to the initial state by another path. U has to lose those 50 J. Removing 20 J as heat leaves 30 J to leave as work. This tests the sign choice without a new formula.",
+        "现在沿另一条路径回到初态。内能必须减少那 50 J。若放热 20 J，还应有 30 J 以功的形式离开。这样不用新公式就能检验符号。",
+        "−50 = −20 + W_on   ⇒   W_on = −30 J"
+      ]
+    ],
+    "quiz": [
+      "Over a complete cycle with net heat input 40 J, what is the net work by the gas?",
+      "一个循环净吸热 40 J，气体净对外做功多少？",
+      "40 J",
+      "0 J",
+      "Only the state change ΔU must vanish. Setting 0 = Q − W_by leaves W_by = Q.",
+      "必须为零的是状态量的变化 ΔU。代入 0 = Q − W_by，得到 W_by = Q。"
+    ],
+    "extra": [
+      "1.4"
+    ]
+  },
+  "1.6": {
+    "title": [
+      "Why introduce enthalpy at all?",
+      "为什么要引入焓？"
+    ],
+    "steps": [
+      [
+        "For a fixed amount with only pressure–volume work in mechanical balance, heating supplies internal energy and expansion work. At fixed volume the second term vanishes.",
+        "物质的量固定、保持力学平衡且只有体积功时，吸热用于增加内能和对外膨胀做功。定容时第二项为零。",
+        "δQ = dU + p dV ˑ Cᵥ = (∂U/∂T)ᵥ"
+      ],
+      [
+        "At fixed pressure we want one state function whose change includes both terms. Test the product pV. Its differential gives exactly the missing term plus one extra term.",
+        "定压时，希望找一个状态函数，把两项变化合在一起。试着对乘积 pV 求微分，正好得到缺的那项，还多出一项。",
+        "d(pV) = p dV + V dp ˑ d(U + pV) = δQ + V dp"
+      ],
+      [
+        "The extra term vanishes when dp = 0. Name U + pV enthalpy H. A change of pressure would leave V dp in place. For a temperature-dependent heat capacity, add the heat over small temperature steps.",
+        "定压时 dp = 0，多出的一项消失。把 U + pV 命名为焓 H。若压强改变，V dp 就要保留。热容随温度变化时，对每小段温升的热量求和。",
+        "Cₚ = (∂H/∂T)ₚ ˑ Qₚ = ΔH = ∫ Cₚ(T) dT"
+      ]
+    ],
+    "quiz": [
+      "Is Q = ΔH guaranteed for a constant-volume heating process?",
+      "定容加热一定有 Q = ΔH 吗？",
+      "No^不一定",
+      "Yes^一定",
+      "A fixed volume sets dV to zero. Pressure may still rise, so ΔH includes VΔp while Q equals ΔU under these work assumptions.",
+      "定容让 dV 为零，压强仍可能升高。此时 ΔH 包含 VΔp，在上述做功条件下 Q 等于 ΔU。"
+    ],
+    "extra": [
+      "0.5",
+      "1.5"
+    ]
+  },
+  "1.7": {
+    "title": [
+      "Where does the extra nR come from?",
+      "定压热容为何多出 nR？"
+    ],
+    "steps": [
+      [
+        "Compare two small heating processes with the same starting state and the same dT. The ideal gas has U depending only on T at fixed amount. Both processes therefore give the same dU.",
+        "让两个微小加热过程从同一状态出发，温升都为 dT。一定量理想气体的 U 只依赖 T，因此两次内能增量相同。",
+        "dU = Cᵥ dT"
+      ],
+      [
+        "At constant pressure differentiate pV = nRT. Expansion requires extra energy p dV. The constant-volume sample uses none for expansion.",
+        "定压下对 pV = nRT 求微分。膨胀需要额外的能量 p dV，而定容样品没有这项开销。",
+        "p dV = nR dT ˑ Cₚ dT = Cᵥ dT + nR dT"
+      ],
+      [
+        "Divide by dT to compare the heat required per kelvin. Dividing once more by n gives the molar form. The heat capacities can depend on temperature and still have this difference.",
+        "除以 dT 就是在比较升高每开尔文需要的热量。再除以 n 得摩尔形式。即使热容随温度变化，这个差仍成立。",
+        "Cₚ − Cᵥ = nR ˑ Cₚ,ₘ − Cᵥ,ₘ = R"
+      ]
+    ],
+    "quiz": [
+      "For two moles, what is the difference of the total heat capacities?",
+      "两摩尔理想气体的总热容之差是多少？",
+      "2R",
+      "R",
+      "Read the units. Total heat capacity in J/K includes both moles. A molar heat capacity in J/(mol·K) refers to one mole.",
+      "看单位。总热容单位 J/K，包含两摩尔。摩尔热容单位 J/(mol·K)，按一摩尔计算。"
+    ],
+    "extra": [
+      "1.6"
+    ]
+  },
+  "1.8": {
+    "title": [
+      "Why does the exponent γ appear?",
+      "绝热线的指数 γ 是怎么来的？"
+    ],
+    "steps": [
+      [
+        "Fix the amount of ideal gas. Adiabatic means no heat crosses the boundary. Reversibility lets us use the gas pressure in the work term. Expansion must then draw energy from U.",
+        "固定理想气体的量。绝热说明没有热量穿过边界，可逆说明功的表达式里能用气体自身的压强。膨胀做功的能量就来自内能。",
+        "δQ = 0   ⇒   Cᵥ dT = −p dV"
+      ],
+      [
+        "We want T on one side and V on the other. Eliminate p using p = nRT/V and divide by CᵥT. Use the heat capacity difference to simplify the coefficient.",
+        "目标是把 T 和 V 分到等号两侧。用 p = nRT/V 消去 p，两边除以 CᵥT，再用热容差化简系数。",
+        "dT/T = −(nR/Cᵥ) dV/V ˑ nR/Cᵥ = (Cₚ − Cᵥ)/Cᵥ = γ − 1"
+      ],
+      [
+        "With constant γ integrate between states 1 and 2. A reciprocal integrates to a logarithm. Bring the two logarithms to one side and exponentiate.",
+        "γ 恒定时从状态 1 积到状态 2。倒数的积分是对数。把两项对数移到同一边，再取指数。",
+        "ln(T₂/T₁) = −(γ − 1) ln(V₂/V₁) ˑ T₂/T₁ = (V₁/V₂)^(γ − 1)"
+      ],
+      [
+        "To get a formula in pressure, replace T by pV/(nR). The extra V adds one to the exponent. For γ > 1, expansion cools the gas, as the energy balance predicts.",
+        "若希望用压强表示，把 T 换成 pV/(nR)。多出的 V 使指数加一。γ 大于 1 时，膨胀使气体降温，符合能量守恒的预判。",
+        "T V^(γ − 1) = const   ⇒   p V^(γ) = const"
+      ]
+    ],
+    "quiz": [
+      "An insulated gas expands into vacuum. May we use pV^γ = const?",
+      "绝热气体向真空自由膨胀，可以用 pV^γ 为常量吗？",
+      "No^不可以",
+      "Yes^可以",
+      "At the first line the actual work is −p_ext dV with p_ext = 0. Replacing it by −p dV would invent a loss of energy.",
+      "第一行实际的功是 −p_ext dV，且 p_ext = 0。若换成 −p dV，就会凭空产生能量损失。"
+    ],
+    "extra": [
+      "0.7",
+      "1.7"
+    ]
+  },
+  "1.9": {
+    "title": [
+      "Where does the rejected heat go in the formula?",
+      "放出的热量在效率公式里如何处理？"
+    ],
+    "steps": [
+      [
+        "A cycle ends in the original state. The working substance stores no net energy over the cycle. Use Qh and Qc for the positive magnitudes of the incoming and outgoing heats.",
+        "循环回到初态，工作物质在一个循环内没有净储能。用 Qh、Qc 分别表示吸热和放热的正值大小。",
+        "ΔU = 0   ⇒   0 = Qh − Qc − W_out"
+      ],
+      [
+        "Solve for the net work. The input bought this work and also supplied the rejected heat. Efficiency compares only the work obtained to all heat drawn from the hot reservoir.",
+        "解出净功。输入热量既提供了对外做功的能量，也包含最后排出的热量。效率用得到的功除以从高温热源吸收的全部热量。",
+        "η = W_out/Qh = 1 − Qc/Qh"
+      ],
+      [
+        "If η and work are given instead, solve for the input first. A 30% efficient engine delivering 90 J needs 300 J. The difference must appear at the cold reservoir.",
+        "若题目反过来给效率和功，先求输入。效率 30% 的热机输出 90 J 需要吸热 300 J，差额必须排向冷源。",
+        "Qh = 90/0.30 = 300 J ˑ Qc = 300 − 90 = 210 J"
+      ]
+    ],
+    "quiz": [
+      "An engine absorbs 500 J and rejects 350 J per cycle. What is η?",
+      "热机每循环吸热 500 J、放热 350 J，效率是多少？",
+      "30%",
+      "70%",
+      "350/500 measures the fraction rejected. The useful fraction is the remainder, 150/500.",
+      "350/500 是排出的比例。有用部分是余下的 150/500。"
+    ],
+    "extra": [
+      "1.5"
+    ]
+  },
+  "1.10": {
+    "title": [
+      "Why can energy conservation accept an impossible cycle?",
+      "为什么能量守恒还不能证明循环可行？"
+    ],
+    "steps": [
+      [
+        "Suppose an engine takes 100 J from a single reservoir, delivers 100 J of work and repeats. Its energy balance closes. We still need a condition on the direction of the process.",
+        "假设一台循环热机从单一热源取热 100 J，输出功 100 J。能量收支平衡，还需要判断过程方向。",
+        "ΔU_cycle = 100 − 100 = 0"
+      ],
+      [
+        "The Kelvin–Planck statement of the second law rules out just such a cycle when this is its only effect. To see the connection with heat flow, spend the work driving a refrigerator that moves q from cold to hot.",
+        "第二定律的开尔文–普朗克表述禁止以此为唯一效果的循环。为看出它和传热方向的联系，用这 100 J 功驱动制冷机，把热量 q 从低温移到高温。",
+        "Q_hot = q + 100 J"
+      ],
+      [
+        "Combine the machines using the same hot reservoir. The work cancels internally. The hot side gains q and the cold side loses q. The sole effect would be heat transfer uphill without external work, forbidden by the Clausius statement.",
+        "两台机器共用同一高温热源，功在内部抵消。高温端净得 q，低温端失去 q。唯一效果变成了无外功让热从低温流向高温，这违反克劳修斯表述。",
+        "ΔE_hot = (q + 100) − 100 = q"
+      ]
+    ],
+    "quiz": [
+      "Can an ideal gas convert all absorbed heat into work in one reversible isothermal expansion?",
+      "理想气体在一次可逆等温膨胀中能把吸热全部转成功吗？",
+      "Yes^能",
+      "No^不能",
+      "Its volume changes. It has not completed a cycle. Since ΔU = 0 here, Q = W_by is consistent with both laws.",
+      "气体体积变了，还没有完成循环。此时 ΔU = 0，Q = W_by 与两条定律都相容。"
+    ],
+    "extra": [
+      "1.9"
+    ]
+  },
+  "1.11": {
+    "title": [
+      "How do the volumes disappear from Carnot efficiency?",
+      "卡诺效率里的体积是怎么消掉的？"
+    ],
+    "steps": [
+      [
+        "Use a reversible cycle with an ideal gas of constant heat capacities. On the hot isotherm 1 → 2, U stays constant. The heat absorbed equals the area under p = nRTₕ/V. On 3 → 4 use the positive magnitude of heat rejected.",
+        "用热容恒定的理想气体走可逆循环。高温等温段 1 → 2 的内能不变，吸热等于 p = nRTₕ/V 下的面积。低温段 3 → 4 取放热的正值。",
+        "Qh = nRTh ln(V₂/V₁) ˑ Qc = nRTc ln(V₃/V₄)"
+      ],
+      [
+        "Connect the isotherms by two reversible adiabats. Both span the same temperatures. Write the temperature ratio on each and cancel the identical exponent.",
+        "用两段可逆绝热线连接等温线。它们跨过同一对温度。分别写出温度比，消掉相同指数。",
+        "Th/Tc = (V₃/V₂)^(γ−1) = (V₄/V₁)^(γ−1)"
+      ],
+      [
+        "Cross-multiply the volume ratios. The two logarithms are equal, so dividing the heats leaves only the absolute temperature ratio.",
+        "将体积比交叉相乘，得到两个对数的真数相等。热量相除后只留下绝对温度比。",
+        "V₂/V₁ = V₃/V₄ ˑ η_rev = 1 − Qc/Qh = 1 − Tc/Th"
+      ],
+      [
+        "Why a maximum? Run a reversible engine backwards using the work from a proposed more efficient engine. For the same work the proposed engine draws less heat from the hot side than the reverse machine returns. The pair would move heat from cold to hot without external work.",
+        "为什么是上限？用假想的高效率热机输出的功，驱动可逆机倒转。同样的功下，假想热机从高温端取的热少于逆机送回的热。组合起来就会无外功地从低温向高温传热。"
+      ]
+    ],
+    "quiz": [
+      "At 600 K and 300 K an engine claims 55% efficiency. Is it possible?",
+      "热源为 600 K 和 300 K，热机声称效率 55%，可能吗？",
+      "No^不可能",
+      "Yes^可能",
+      "The reversible limit is 1 − 300/600 = 0.50. A consistent energy balance cannot raise that limit.",
+      "可逆上限是 1 − 300/600 = 0.50。满足能量守恒也不能突破这个上限。"
+    ],
+    "extra": [
+      "1.4",
+      "1.8"
+    ]
+  },
+  "1.13": {
+    "title": [
+      "Why divide reversible heat by temperature?",
+      "为什么可逆热量要除以温度？"
+    ],
+    "steps": [
+      [
+        "In the reversible Carnot cycle we found Qh/Th = Qc/Tc for the heat magnitudes. Count heat entering as positive. The two isothermal contributions then cancel, and the adiabatic legs carry no heat.",
+        "在可逆卡诺循环中，两段热量的大小满足 Qh/Th = Qc/Tc。按吸热为正记号，两段等温贡献正好抵消，绝热段没有热量交换。",
+        "Qh/Th − Qc/Tc = 0"
+      ],
+      [
+        "A reversible cycle can be approximated by many narrow Carnot cycles. Shared paths are traversed in opposite directions and cancel. In the limit the sum around the outer cycle vanishes. The circle on ∮ means a closed path.",
+        "把可逆循环分成许多很窄的卡诺小循环。公共边被沿相反方向各走一次，相互抵消。取极限，外围一圈的和为零。∮ 上的小圈表示闭合路径。",
+        "∮ δQ_rev/T = 0"
+      ],
+      [
+        "Go from A to B by one reversible path and back by another. The zero loop integral forces both forward integrals to agree. A quantity whose change depends only on the endpoints can be assigned to the state. We call it entropy.",
+        "从 A 沿一条可逆路径到 B，再沿另一条返回。闭合积分为零意味着两条正向积分相等。变化只由端点决定，就可以给每个状态赋一个量，称为熵。",
+        "S_B − S_A = ∫ₐᵇ δQ_rev/T"
+      ],
+      [
+        "For reversible heating at constant volume put δQ_rev = Cᵥ dT. If Cᵥ is constant, integrate 1/T. Dividing the total heat by the final temperature would give every step the same weight.",
+        "可逆定容加热时，代入 δQ_rev = Cᵥ dT。若 Cᵥ 恒定，对 1/T 积分。若把总热量直接除以末温，就错误地让每一小段使用同一权重。",
+        "ΔS = Cᵥ ln(T₂/T₁)"
+      ]
+    ],
+    "quiz": [
+      "With Cᵥ = 10 J/K, heating from 300 K to 600 K gives which entropy change?",
+      "Cᵥ 为 10 J/K，从 300 K 加热到 600 K，熵变是多少？",
+      "10 ln 2 J/K",
+      "5 J/K",
+      "Temperature changes throughout. Integrate 10 dT/T. The value 5 would come from using only 600 K in the denominator.",
+      "温度一直在变，应积 10 dT/T。得到 5 是因为分母全程只用了 600 K。"
+    ],
+    "extra": [
+      "1.11",
+      "0.6"
+    ]
+  },
+  "1.14": {
+    "title": [
+      "How can conserved energy produce more entropy?",
+      "能量守恒时，总熵为什么还能增加？"
+    ],
+    "steps": [
+      [
+        "Let two large reservoirs exchange 120 J, with no work or other exchange. The hot one stays at 400 K and the cold one at 300 K. Their signed heat transfers cancel.",
+        "两个大热源之间传递 120 J，没有功和其他交换。热端维持 400 K，冷端维持 300 K。双方带符号的热量相加为零。",
+        "ΔU_total = −120 + 120 = 0 J"
+      ],
+      [
+        "Calculate each reservoir’s state change using a reversible transfer at its own temperature. The same joule changes the entropy more on the colder side because 1/T is larger.",
+        "对每个热源，设想在它自身温度下可逆传热来求状态变化。冷端的 1/T 较大，同样一焦耳引起的熵变就较大。",
+        "ΔS_h = −120/400 = −0.30 J/K ˑ ΔS_c = +120/300 = +0.40 J/K"
+      ],
+      [
+        "The pair is isolated. No entropy crosses its outer boundary. The increase is entropy generated inside by the temperature difference. Reversing the heat flow alone would give a negative result.",
+        "这一对热源整体孤立，没有熵经过外边界。增加量来自有限温差传热产生的熵。只把热流反过来，结果就会为负。",
+        "S_gen = Q(1/Tc − 1/Th) = 0.10 J/K"
+      ]
+    ],
+    "quiz": [
+      "Can the entropy of the hot reservoir decrease?",
+      "热源自身的熵可以减少吗？",
+      "Yes^可以",
+      "No^不可以",
+      "It loses heat, so its entropy falls. Apply the nonnegative-change test to the entire isolated pair.",
+      "它放热，所以自身熵减小。熵变非负的检验要用于整个孤立组合。"
+    ],
+    "extra": [
+      "1.13"
+    ]
+  },
+  "1.15": {
+    "title": [
+      "How do we calculate entropy when no heat enters?",
+      "没有吸热，怎么还能算出熵增加？"
+    ],
+    "steps": [
+      [
+        "Separate the real path from the two equilibrium endpoints. During free expansion into vacuum in an insulated container both heat and external pressure are zero. The ideal gas has U = U(T), so the endpoint temperatures agree.",
+        "分清真实路径与两个平衡端点。绝热容器中向真空自由膨胀，热量和外压都为零。理想气体有 U = U(T)，所以初末温度相同。",
+        "Q = 0, W_on = 0   ⇒   ΔU = 0   ⇒   T₂ = T₁"
+      ],
+      [
+        "Entropy depends only on the endpoints. Replace the actual path for the calculation by a reversible path. Rearrange the first law to get the heat on this path and divide by T.",
+        "熵只取决于端点。计算时改走一条连接同样端点的可逆路径。把第一定律移项，得到该路径的吸热，再除以 T。",
+        "T dS = dU + p dV ˑ dS = Cᵥ dT/T + nR dV/V"
+      ],
+      [
+        "For constant Cᵥ both terms integrate to logarithms. Here the temperature term is zero. Doubling the volume of one mole gives 8.314 ln 2 ≈ 5.76 J/K.",
+        "Cᵥ 恒定时，两项都积出对数。本题中温度项为零。一摩尔气体体积翻倍，熵增为 8.314 ln 2 ≈ 5.76 J/K。",
+        "ΔS = Cᵥ ln(T₂/T₁) + nR ln(V₂/V₁)"
+      ],
+      [
+        "This hypothetical expansion would absorb heat. On the actual path none enters. All of the observed increase is generated within the gas.",
+        "假想的可逆膨胀要吸热，实际过程中没有热量进入。真实的熵增全部来自气体内部的熵产生。",
+        "ΔS_actual = S_gen = nR ln(V₂/V₁)"
+      ]
+    ],
+    "quiz": [
+      "Same endpoints, reversible isothermal expansion. What happens to the gas entropy change?",
+      "换成相同端点的可逆等温膨胀，气体的熵变怎样？",
+      "Same^相同",
+      "Zero^变为零",
+      "The gas has the same ΔS. In the reversible case a reservoir loses exactly that entropy, so the total change vanishes.",
+      "气体的 ΔS 相同。可逆过程中热源恰好减少相同大小的熵，因此总熵变为零。"
+    ],
+    "extra": [
+      "1.13",
+      "1.4"
+    ]
+  },
+  "2.0": {
+    "title": [
+      "How do we build a potential for a given constraint?",
+      "怎样按题目条件构造热力学势？"
+    ],
+    "steps": [
+      [
+        "For a fixed amount with only volume work, use a reversible step between nearby equilibrium states. The first law and δQ_rev = T dS give the starting identity. Its coefficients tell us that S,V are the convenient inputs for U.",
+        "对物质的量固定、只有体积功的系统，取相邻平衡态间的可逆小过程。第一定律与 δQ_rev = T dS 给出出发式。看系数可知，用 S、V 描述 U 最方便。",
+        "dU = T dS − p dV"
+      ],
+      [
+        "If a problem holds p fixed, we want dp to appear so we can set it to zero. Add the product pV. Its p dV term cancels the unwanted one. This change of variables is a Legendre transform.",
+        "题目固定 p 时，我们希望式中出现可以置零的 dp。加上乘积 pV，它的 p dV 正好消去原来那项。这种更换变量的方法叫勒让德变换。",
+        "dH = dU + p dV + V dp = T dS + V dp"
+      ],
+      [
+        "To use T in place of S subtract TS. The minus sign is chosen to cancel positive T dS. Doing this to U preserves V. Doing it to H preserves p.",
+        "想用 T 代替 S，就减去 TS。取负号是为了消去正的 T dS。对 U 这样做保留 V，对 H 这样做保留 p。",
+        "dF = dU − T dS − S dT = −S dT − p dV ˑ dG = dH − T dS − S dT = −S dT + V dp"
+      ]
+    ],
+    "quiz": [
+      "Which potential directly takes T and p as inputs?",
+      "哪个势直接以 T 和 p 为自变量？",
+      "G",
+      "H",
+      "Inspect the differentials. H still contains dS. Subtracting TS swaps this term for −S dT and gives G.",
+      "看微分式。H 仍含 dS，减去 TS 就把它换成 −S dT，得到 G。"
+    ],
+    "extra": [
+      "0.5",
+      "1.13"
+    ]
+  },
+  "2.1": {
+    "title": [
+      "How do we read a derivative from a differential?",
+      "怎样从微分式直接读出偏导？"
+    ],
+    "steps": [
+      [
+        "Write the ordinary two-variable expansion of U(S,V). Here a subscript after parentheses says which variable is kept fixed while we move in the other direction.",
+        "写出二元函数 U(S,V) 的全微分。括号外的下标说明沿一个方向走时，另一个量保持不变。",
+        "dU = (∂U/∂S)ᵥ dS + (∂U/∂V)ₛ dV"
+      ],
+      [
+        "Compare with the fundamental relation. Choose a step at fixed volume so dV vanishes. Now choose a step at fixed entropy. Each comparison isolates one coefficient and preserves its sign.",
+        "与热力学基本关系比较。先取定容小过程使 dV 消失，再取等熵小过程。每次单独读出一个系数，连同它的正负号。",
+        "dU = T dS − p dV ˑ (∂U/∂S)ᵥ = T,   (∂U/∂V)ₛ = −p"
+      ],
+      [
+        "Holding T fixed is a different path. Then S can change with V, so dividing dU by dV leaves an extra term. This distinction will give the internal energy equation.",
+        "保持 T 不变是另一条路径。此时 S 可随 V 改变，所以两边除以 dV 后会多出一项。这个区别会导出内能方程。",
+        "(∂U/∂V)ₜ = T(∂S/∂V)ₜ − p"
+      ]
+    ],
+    "quiz": [
+      "What is (∂H/∂p)ₛ for dH = T dS + V dp?",
+      "已知 dH = T dS + V dp，(∂H/∂p)ₛ 是什么？",
+      "V",
+      "−V",
+      "Set dS = 0 and divide the remaining equality by dp. The pressure term in dH has a plus sign.",
+      "令 dS = 0，剩下的等式两侧除以 dp。dH 中压强项为正。"
+    ],
+    "extra": [
+      "0.4",
+      "2.0"
+    ]
+  },
+  "2.1a": {
+    "title": [
+      "How can we replace a hard entropy derivative?",
+      "怎样替换难求的熵偏导？"
+    ],
+    "steps": [
+      [
+        "First try f = x²y. Differentiate in x then y, and reverse the order. Both paths measure how the slope in one direction changes as you move in the other. For smooth functions the two mixed derivatives agree.",
+        "先试 f = x²y。先对 x 再对 y 求导，然后交换次序。两条路线都在衡量一个方向的斜率怎样随另一个方向改变。光滑函数的混合偏导相等。",
+        "x²y → 2xy → 2x ˑ x²y → x² → 2x"
+      ],
+      [
+        "To replace (∂S/∂V)ₜ, look for S as a coefficient in a potential with T,V as inputs. This singles out F. Write both first derivatives with their signs.",
+        "要替换 (∂S/∂V)ₜ，就找以 T、V 为自变量且把 S 放在系数里的势，由此选中 F。把两个一阶偏导连符号写下。",
+        "dF = −S dT − p dV ˑ (∂F/∂T)ᵥ = −S,   (∂F/∂V)ₜ = −p"
+      ],
+      [
+        "Differentiate the first coefficient with respect to V and the second with respect to T. Equate them before removing signs. For an ideal gas the pressure slope gives nR/V immediately.",
+        "第一项系数再对 V 求导，第二项系数再对 T 求导。先写相等，再处理负号。对理想气体，压强的斜率可以直接算出 nR/V。",
+        "−(∂S/∂V)ₜ = −(∂p/∂T)ᵥ ˑ (∂S/∂V)ₜ = (∂p/∂T)ᵥ"
+      ],
+      [
+        "For G the signs differ. Comparing the cross derivatives of −S and +V leaves a minus. This is the version to choose when the problem varies pressure at fixed temperature.",
+        "对 G，两个系数异号。对 −S 与 +V 交叉求导后会留下负号。题目在定温下改变压强，就选这条。",
+        "dG = −S dT + V dp ˑ (∂S/∂p)ₜ = −(∂V/∂T)ₚ"
+      ],
+      [
+        "Repeat with U and H to obtain the other two Maxwell relations. The same method generates all four in a smooth single phase.",
+        "再对 U、H 重复操作，得到另外两条麦克斯韦关系。在光滑的单相区，四条都能用同一个方法写出。",
+        "dU = T dS − p dV   ⇒   (∂T/∂V)ₛ = −(∂p/∂S)ᵥ ˑ dH = T dS + V dp   ⇒   (∂T/∂p)ₛ = (∂V/∂S)ₚ"
+      ]
+    ],
+    "quiz": [
+      "If V grows with T at fixed p, what is the sign of (∂S/∂p)ₜ?",
+      "若定压时 V 随 T 增大，(∂S/∂p)ₜ 是什么符号？",
+      "Negative^负",
+      "Positive^正",
+      "Use G because the free variables are T,p. Its coefficients have opposite signs. For an ideal gas the result is −nR/p.",
+      "自变量是 T、p，所以用 G。两个系数异号。理想气体的结果为 −nR/p。"
+    ],
+    "extra": [
+      "0.4",
+      "2.0"
+    ]
+  },
+  "2.2": {
+    "title": [
+      "Why does ideal-gas energy depend only on T?",
+      "理想气体的内能为什么只依赖温度？"
+    ],
+    "steps": [
+      [
+        "Hold temperature fixed in dU = T dS − p dV. An isothermal step need not be isentropic. Divide by dV and retain the entropy term.",
+        "在 dU = T dS − p dV 中保持温度不变。等温未必等熵。两边除以 dV 时保留熵的那一项。",
+        "(∂U/∂V)ₜ = T(∂S/∂V)ₜ − p"
+      ],
+      [
+        "Use F because the required variables are T,V. Its Maxwell relation replaces the unknown entropy slope by the pressure slope available from the equation of state.",
+        "所需变量是 T、V，所以用 F。对应的麦克斯韦关系把未知的熵斜率换成可从状态方程得到的压强斜率。",
+        "(∂U/∂V)ₜ = T(∂p/∂T)ᵥ − p"
+      ],
+      [
+        "For p = nRT/V the two terms cancel at every volume. At fixed amount, varying V while holding T fixed cannot change U. Only T remains.",
+        "代入 p = nRT/V，两项在任意体积都抵消。物质的量固定后，保持 T 改变 V 无法改变 U，只留下 T 这个变量。",
+        "T(nR/V) − nRT/V = 0"
+      ],
+      [
+        "Check a nonideal gas with one mole. The attraction term has no T dependence. It vanishes on differentiation but returns when we subtract p. Separating attracting particles costs energy.",
+        "再检验一摩尔非理想气体。吸引项不依赖 T，求导时消失，但减去 p 时重新出现。把互相吸引的粒子分开需要能量。",
+        "p = RT/(V − b) − a/V² ˑ T R/(V − b) − p = a/V²"
+      ]
+    ],
+    "quiz": [
+      "If p = T f(V), must the internal pressure vanish?",
+      "若 p = T f(V)，内压力一定为零吗？",
+      "Yes^是",
+      "No^否",
+      "At fixed V the derivative is f(V). Multiplying by T regenerates p exactly. This conclusion does not require f(V) = nR/V.",
+      "定容求导得到 f(V)，乘回 T 恰好复原 p。这个结论不要求 f(V) 一定等于 nR/V。"
+    ],
+    "extra": [
+      "2.1a"
+    ]
+  },
+  "2.2a": {
+    "title": [
+      "Why does the expansion coefficient get squared?",
+      "为什么体胀系数会出现平方？"
+    ],
+    "steps": [
+      [
+        "Use δQ_rev = T dS to express both heat capacities at one state. The difference between them comes from how S changes along two different paths.",
+        "用 δQ_rev = T dS 表示同一状态的两种热容。它们的差来自沿两条不同路径时 S 对温度的变化率不同。",
+        "Cₚ = T(∂S/∂T)ₚ,   Cᵥ = T(∂S/∂T)ᵥ"
+      ],
+      [
+        "Write S as S(T,V). On the constant-pressure path, heating also changes V. Divide the total differential by dT along this path and multiply by T.",
+        "把 S 写成 S(T,V)。沿定压路径，加热还会改变 V。沿此路径把全微分除以 dT，再乘 T。",
+        "dS = (∂S/∂T)ᵥ dT + (∂S/∂V)ₜ dV ˑ Cₚ = Cᵥ + T(∂S/∂V)ₜ(∂V/∂T)ₚ"
+      ],
+      [
+        "The second slope is Vα by definition. For the first use the Maxwell relation from F. Setting dV = 0 in dV/V = α dT − κₜ dp converts that slope into another factor of α.",
+        "第二个斜率按定义为 Vα。第一个用 F 的麦克斯韦关系，再对 dV/V = α dT − κₜ dp 令 dV 为零，便出现另一个 α。",
+        "(∂S/∂V)ₜ = (∂p/∂T)ᵥ = α/κₜ ˑ Cₚ − Cᵥ = TVα²/κₜ"
+      ],
+      [
+        "For an ideal gas substitute α = 1/T and κₜ = 1/p. This recovers the earlier result and checks the factor of V.",
+        "理想气体代入 α = 1/T、κₜ = 1/p，回到之前的结果，也检验了体积因子。",
+        "TV(1/T²)p = pV/T = nR"
+      ]
+    ],
+    "quiz": [
+      "For a stable phase with α negative and κₜ positive, can Cₚ be smaller than Cᵥ at positive T?",
+      "正温下稳定相的 α 为负、κₜ 为正，Cₚ 会小于 Cᵥ 吗？",
+      "No^不会",
+      "Yes^会",
+      "Two factors change sign together. Their product contains α², so the difference stays nonnegative.",
+      "两个因子同时反号，乘积含 α²，热容差仍非负。"
+    ],
+    "extra": [
+      "1.3a",
+      "2.1a"
+    ]
+  },
+  "2.3": {
+    "title": [
+      "Why is a throttle isenthalpic?",
+      "节流为什么保持焓不变？"
+    ],
+    "steps": [
+      [
+        "Consider one mole flowing steadily through a restriction. Neglect heat, shaft work and changes of kinetic and gravitational energy. Upstream pressure pushes it in. It must push downstream fluid out. Include both flow works.",
+        "考虑一摩尔流体稳定流过狭窄处。忽略热交换、轴功、动能和重力势能变化。上游压力把它推入，它要推开下游流体。把这两份流动功都算进去。",
+        "U₂ − U₁ = p₁V₁ − p₂V₂ ˑ U₂ + p₂V₂ = U₁ + p₁V₁"
+      ],
+      [
+        "We now know H is constant, but the question wants T versus p. Expand H in T,p. Its temperature slope is Cₚ. For the other slope use dH = T dS + V dp at fixed T.",
+        "现在知道 H 不变，题目却问温度随压强怎样变。按 T、p 展开 H。温度方向的斜率是 Cₚ，另一项用 dH = T dS + V dp 在固定 T 下求。",
+        "(∂H/∂p)ₜ = T(∂S/∂p)ₜ + V = V − T(∂V/∂T)ₚ"
+      ],
+      [
+        "Set dH to zero. Move the pressure term to the other side before dividing by Cₚ dp. Because pressure falls through the throttle, a positive coefficient predicts cooling.",
+        "令 dH 为零，把压强项移到另一边，再除以 Cₚ dp。节流时压强下降，所以正系数对应降温。",
+        "0 = Cₚ dT + [V − T(∂V/∂T)ₚ] dp ˑ μJT = V(Tα − 1)/Cₚ"
+      ]
+    ],
+    "quiz": [
+      "If μJT is −2 K/bar and the pressure falls by 3 bar, estimate ΔT.",
+      "若 μJT 为 −2 K/bar，压强下降 3 bar，估算 ΔT。",
+      "+6 K",
+      "−6 K",
+      "The pressure increment is −3 bar. Two negative factors give warming if the coefficient stays approximately constant.",
+      "压强增量为 −3 bar。若系数近似恒定，两个负号相乘得到升温。"
+    ],
+    "extra": [
+      "1.6",
+      "2.1a"
+    ]
+  },
+  "2.4": {
+    "title": [
+      "Why does integration leave an unknown function?",
+      "积分后为什么要加一个函数？"
+    ],
+    "steps": [
+      [
+        "Suppose the slope with respect to V at fixed T is a/V². We need a function whose derivative reproduces that slope. Since the derivative of 1/V is −1/V², the coefficient must be negative.",
+        "若固定 T 时对 V 的斜率是 a/V²，就要找求导后能还原该斜率的函数。1/V 的导数是 −1/V²，所以系数要带负号。",
+        "∫ aV⁻² dV = −a/V + f(T)"
+      ],
+      [
+        "Any term depending only on T disappears during this differentiation. Therefore −a/V + 3T and −a/V + T² fit the same volume data. We need temperature data to choose between them.",
+        "任何只依赖 T 的项在这次求导中都会消失。因此 −a/V + 3T 和 −a/V + T² 都满足相同的体积数据。要区分它们还需温度信息。",
+        "(∂U/∂T)ᵥ = f′(T) = Cᵥ(T)"
+      ],
+      [
+        "If Cᵥ = c is constant, integrate once more. A reference state fixes the final constant. For a difference that constant cancels. At fixed T expansion raises U if a > 0.",
+        "若 Cᵥ = c 为常数，再积分一次。最后的常量由参考态决定。只求变化时常量抵消。若 a > 0，定温膨胀使 U 增加。",
+        "U = cT − a/V + C ˑ ΔU = cΔT + a(1/V₁ − 1/V₂)"
+      ]
+    ],
+    "quiz": [
+      "If Cᵥ = bT, which term belongs in U?",
+      "若 Cᵥ = bT，U 里应出现哪一项？",
+      "bT²/2",
+      "bT",
+      "Cᵥ is a slope. Integrate bT with respect to T and differentiate your result to check it.",
+      "Cᵥ 是斜率。对 T 积分 bT，再求导检查是否能还原。"
+    ],
+    "extra": [
+      "0.6",
+      "2.2"
+    ]
+  },
+  "2.5": {
+    "title": [
+      "How can radiation pressure determine a power of T?",
+      "如何从辐射压强推出温度的四次方？"
+    ],
+    "steps": [
+      [
+        "For equilibrium radiation in a large empty cavity, the energy density u depends only on T. Adding volume at fixed T adds energy u per unit volume. Isotropic radiation has p = u/3, a result of averaging the squared direction cosine over three equivalent axes.",
+        "大空腔中的平衡辐射能量密度 u 只依赖 T。定温增加单位体积就增加能量 u。各向同性辐射有 p = u/3，因三个等价轴的方向余弦平方之和为一，每个平均占三分之一。",
+        "U = Vu(T)   ⇒   (∂U/∂V)ₜ = u"
+      ],
+      [
+        "Use the internal energy equation to connect this volume derivative to a temperature derivative. Substitute p = u/3 on both occurrences. Multiply through by three.",
+        "用内能方程把体积偏导和温度偏导联系起来。两处 p 都换成 u/3，再整体乘三。",
+        "u = (T/3) du/dT − u/3 ˑ 3u + u = T du/dT"
+      ],
+      [
+        "Separate the variables. Use a reference temperature T₀ so each logarithm contains a dimensionless ratio. Exponentiating turns the factor four into a power.",
+        "分离变量。引入参考温度 T₀，让每个对数内部都是无量纲比值。取指数后，系数四变成幂次。",
+        "du/u = 4 dT/T ˑ ln(u/u₀) = 4 ln(T/T₀)   ⇒   u = aT⁴"
+      ],
+      [
+        "As a check, take F = −aVT⁴/3. Read p and S from its slopes, then form F + TS. Recovering U checks all signs.",
+        "用 F = −aVT⁴/3 反向检验。由两个斜率读出 p、S，再算 F + TS。若还原 U，说明符号正确。",
+        "p = aT⁴/3,   S = 4aVT³/3 ˑ U = F + TS = aVT⁴"
+      ]
+    ],
+    "quiz": [
+      "At fixed V, what happens to the radiation heat capacity if T doubles?",
+      "定容下温度翻倍，辐射热容变为几倍？",
+      "8",
+      "16",
+      "U scales as T⁴. Its temperature derivative Cᵥ = 4aVT³ scales as T³.",
+      "U 正比于 T⁴。对温度求导得到 Cᵥ = 4aVT³，正比于 T³。"
+    ],
+    "extra": [
+      "2.2",
+      "0.7"
+    ]
+  },
+  "3.1": {
+    "title": [
+      "Why do we maximize S but minimize F or G?",
+      "什么时候熵取最大，什么时候自由能取最小？"
+    ],
+    "steps": [
+      [
+        "Start with a closed sample plus a large heat reservoir at fixed T. The combination is isolated. A gain of heat Q by the sample costs the reservoir Q/T in entropy. The second law applies to the pair.",
+        "让封闭样品与恒温大热源组成孤立整体。样品吸热 Q，热源熵就减少 Q/T。第二定律用在整个组合上。",
+        "ΔS_total = ΔS − Q/T ≥ 0"
+      ],
+      [
+        "At fixed volume with only volume work, Q = ΔU. Multiply the inequality by −T, reversing its direction. Compare states at the same reservoir temperature.",
+        "定容且只有体积功时，Q = ΔU。不等式乘以 −T 后方向反转。比较的是与热源同温的始末状态。",
+        "ΔU − TΔS ≤ 0   ⇒   ΔF ≤ 0"
+      ],
+      [
+        "At fixed external pressure with equilibrium endpoints, Q = ΔH under the same work assumptions. Replace U by H in the argument. Once equilibrium is reached, no allowed small variation can lower the potential further.",
+        "外压固定、端点达到平衡且仍只有体积功时，Q = ΔH。把推理中的 U 换成 H。达到稳定平衡后，允许的微小变化都不能再使相应的势降低。",
+        "ΔH − TΔS ≤ 0   ⇒   ΔG ≤ 0"
+      ],
+      [
+        "For an internal coordinate x, a zero first derivative identifies a candidate. Positive curvature of F at fixed T,V makes nearby variations increase F. For S in isolation the curvature test is reversed.",
+        "对于内部变量 x，一阶导数为零只找出候选点。定温定容时若 F 曲率为正，向两边稍微改变 x 都使 F 增加。孤立系统的 S 则反过来判断。",
+        "F = F₀ + ax², a > 0   ⇒   F′(0) = 0, F″(0) = 2a > 0"
+      ]
+    ],
+    "quiz": [
+      "At fixed T,p, which quantity must fall in a spontaneous irreversible change with only volume work?",
+      "定温定压且只有体积功，自发不可逆变化中哪个量一定降低？",
+      "G",
+      "U",
+      "The reservoir constrains T and p. Its entropy change involves the heat ΔH. Combining this with the sample entropy gives ΔG \u003c 0.",
+      "环境控制 T 和 p，热源熵变取决于热量 ΔH。与样品熵变合并得到 ΔG \u003c 0。"
+    ],
+    "extra": [
+      "1.14",
+      "2.0"
+    ]
+  },
+  "3.2": {
+    "title": [
+      "Why is chemical potential equal to molar Gibbs energy?",
+      "化学势为什么等于摩尔吉布斯函数？"
+    ],
+    "steps": [
+      [
+        "Let material enter a pure uniform phase. The extra energy term is μ dn. Here n counts moles. Expand G = U + pV − TS and cancel the terms in dS and dV.",
+        "允许物质进入纯物质的均匀单相。能量中多出 μ dn，这里 n 按摩尔计。展开 G = U + pV − TS，消去含 dS、dV 的项。",
+        "dU = T dS − p dV + μ dn ˑ dG = −S dT + V dp + μ dn"
+      ],
+      [
+        "At fixed T,p only dn survives. This identifies μ as the slope. To show the slope equals an average, we need one more fact about system size.",
+        "固定 T、p，只剩 dn 项，得到 μ 是斜率。要证明斜率等于平均值，还需要用到系统大小的一项性质。",
+        "μ = (∂G/∂n)ₜ,ₚ"
+      ],
+      [
+        "Neglect surface contributions. Joining equal copies at the same T,p doubles G and n. Thus G is proportional to n. Write g for the Gibbs energy of one mole. Differentiate with g constant at fixed T,p.",
+        "忽略表面贡献。同温同压下合并两份相同样品，G 与 n 同时加倍。故 G 正比于 n。记一摩尔的吉布斯函数为 g，固定 T、p 时它不变，直接求导。",
+        "G = n g(T,p)   ⇒   μ = g = G/n"
+      ],
+      [
+        "Differentiate G = nμ with both factors variable. Compare with the first line. The two μ dn terms cancel. Divide by n to obtain the equation needed for phase equilibrium. In a mixture each species has its own partial derivative.",
+        "让两个因子都变化，对 G = nμ 求微分。与首式比较，消去两边的 μ dn，再除以 n 得到相平衡所需的式子。混合物中各组分要分别求偏导。",
+        "μ dn + n dμ = −S dT + V dp + μ dn ˑ dμ = −s dT + v dp,   s = S/n, v = V/n"
+      ]
+    ],
+    "quiz": [
+      "Double the amount of a pure bulk phase at fixed T,p. What happens to μ?",
+      "纯物质均匀体相在定温定压下物质的量翻倍，μ 怎么变？",
+      "Unchanged^不变",
+      "Doubles^翻倍",
+      "G and n both double. The ratio G/n is unchanged, so μ is intensive.",
+      "G 和 n 都翻倍，G/n 不变，因此 μ 是强度量。"
+    ],
+    "extra": [
+      "2.0",
+      "0.5"
+    ]
+  },
+  "3.2a": {
+    "title": [
+      "How do we exchange n for μ?",
+      "怎么把自变量 n 换成 μ？"
+    ],
+    "steps": [
+      [
+        "Start from F for a system that can exchange matter. At fixed T and V, a small change of amount changes F by μ dn. A reservoir sets μ while n can adjust.",
+        "从可交换物质的系统的 F 出发。定温定容时，物质的量变化使 F 改变 μ dn。储库固定 μ，n 可以自行调整。",
+        "dF = −S dT − p dV + μ dn"
+      ],
+      [
+        "Subtract μn so the product rule produces a term cancelling μ dn. Collect what is left. The coefficient of dμ now gives the negative amount.",
+        "减去 μn，利用乘积微分产生抵消 μ dn 的项。整理余项，dμ 的系数就给出物质的量的负值。",
+        "dJ = dF − μ dn − n dμ ˑ dJ = −S dT − p dV − n dμ"
+      ],
+      [
+        "For a uniform pure bulk phase, G = μn and G = F + pV. Eliminate F to get the value of J. The statistical version uses particle number N and a chemical potential per particle.",
+        "均匀纯物质体相满足 G = μn，同时 G = F + pV。消去 F 得到 J。统计物理中对应地用粒子数 N 和每个粒子的化学势。",
+        "J = F − μn = −pV"
+      ]
+    ],
+    "quiz": [
+      "Which derivative gives n at fixed T,V?",
+      "固定 T、V，怎样用偏导得到 n？",
+      "−(∂J/∂μ)ₜ,ᵥ",
+      "(∂J/∂μ)ₜ,ᵥ",
+      "Keep the sign of the dμ coefficient. It is −n, so extracting n requires another minus sign.",
+      "保留 dμ 系数的符号。它是 −n，所以要再取一次负号才得到 n。"
+    ],
+    "extra": [
+      "3.2",
+      "2.0"
+    ]
+  },
+  "3.3": {
+    "title": [
+      "Which way does matter move between phases?",
+      "两相间物质向哪边转移？"
+    ],
+    "steps": [
+      [
+        "Consider two phases of one substance at the same T and p. Their total amount is fixed. Label a small transfer from phase 1 to phase 2 by a positive dn.",
+        "考虑同温同压的一种物质的两个相。总物质的量固定。取从相 1 向相 2 转移的微量 dn 为正。",
+        "dn₁ = −dn,   dn₂ = +dn"
+      ],
+      [
+        "At fixed T,p use dG = μ dn separately in each phase. Adding tells us whether this trial direction lowers the total Gibbs energy.",
+        "定温定压时，对每一相分别写 dG = μ dn。相加即可判断试选的方向是否使总吉布斯函数降低。",
+        "dG_total = −μ₁ dn + μ₂ dn = (μ₂ − μ₁) dn"
+      ],
+      [
+        "If μ₂ is smaller, the proposed transfer is favorable. At coexistence both signs of dn are possible. Neither may lower G, so the coefficient must vanish. Temperature and pressure equality come from thermal and mechanical balance at a flat interface.",
+        "若 μ₂ 较小，所设方向有利。两相共存时 dn 正负都能取，两种方向都不能降低 G，因此系数只能为零。平界面两侧的温度、压强相等分别来自热平衡与力学平衡。",
+        "μ₁ = μ₂"
+      ]
+    ],
+    "quiz": [
+      "If μ₁ = 90 and μ₂ = 110 J/mol, which direction lowers G?",
+      "若 μ₁ = 90、μ₂ = 110 J/mol，哪个方向使 G 降低？",
+      "2 → 1",
+      "1 → 2",
+      "Our trial 1 → 2 costs 20 J per mole. Reverse it to reduce the total G by 20 J per mole transferred.",
+      "试选的 1 → 2 每摩尔会增加 20 J。反过来转移，每摩尔使总 G 减少 20 J。"
+    ],
+    "extra": [
+      "3.1",
+      "3.2"
+    ]
+  },
+  "3.4": {
+    "title": [
+      "Why is the slope of a phase boundary tied to latent heat?",
+      "相界线的斜率为什么和潜热有关？"
+    ],
+    "steps": [
+      [
+        "At one coexistence point the chemical potentials are equal. Move to a neighboring point that also lies on the boundary. Equality must still hold. Subtract the original equality to find that their changes agree.",
+        "在一个共存点，两相化学势相等。移到共存线上的相邻点，等式仍成立。减去原来的等式，就知道两相化学势的改变量也相等。",
+        "μ₁ = μ₂   ⇒   dμ₁ = dμ₂"
+      ],
+      [
+        "Insert the molar differentials. The phases share the changes dT and dp. Move both terms in dp to the same side and take every difference as phase 2 minus phase 1.",
+        "代入摩尔量的微分式。两相经历同样的 dT 和 dp。把含 dp 的项移到同一侧，所有差都按相 2 减相 1 来取。",
+        "−s₁ dT + v₁ dp = −s₂ dT + v₂ dp ˑ (v₂ − v₁) dp = (s₂ − s₁) dT"
+      ],
+      [
+        "At the transition, reversible heat per mole is L = TΔs. Substitute this to eliminate entropy. The units reduce to pressure per kelvin. A negative volume change can reverse the slope.",
+        "相变时每摩尔可逆吸热为 L = TΔs，代入消去熵差。单位约成每开尔文的压强变化。体积差为负可以让斜率反号。",
+        "dp/dT = Δs/Δv = L/(TΔv) ˑ J/(K·m³) = Pa/K"
+      ],
+      [
+        "For vaporization far from the critical point, neglect liquid volume and approximate the vapor by an ideal gas. With nearly constant L, separate variables and integrate. The minus comes from integrating T⁻².",
+        "对远离临界点的汽化，忽略液体体积，把蒸气近似为理想气体。若 L 近似不变，分离变量后积分。负号来自 T⁻² 的积分。",
+        "Δv ≈ RT/p   ⇒   dp/p = (L/R) dT/T² ˑ ln(p₂/p₁) = (L/R)(1/T₁ − 1/T₂)"
+      ]
+    ],
+    "quiz": [
+      "Ice melts with L > 0 and liquid water occupies less volume. What is the melting-line slope?",
+      "冰熔化时 L > 0，液态水体积更小，熔化线的 dp/dT 是什么符号？",
+      "Negative^负",
+      "Positive^正",
+      "For the direction ice → water the volume change is negative while L is positive. Both differences must refer to the same direction.",
+      "按冰到水的方向，体积差为负而潜热为正。两个差量必须沿同一方向来取。"
+    ],
+    "extra": [
+      "3.2",
+      "3.3"
+    ]
+  },
+  "3.5": {
+    "title": [
+      "How do two derivative conditions determine a critical point?",
+      "两个导数条件如何确定临界点？"
+    ],
+    "steps": [
+      [
+        "For one mole, T is held fixed along an isotherm. At the critical temperature the two stationary points of the van der Waals curve merge. The slope vanishes and has a repeated zero, so its derivative vanishes too.",
+        "对一摩尔物质，沿等温线求导时保持 T 不变。临界温度下范德瓦耳斯曲线的两个驻点合并。斜率为零且这个零点是重根，因此斜率的导数也为零。",
+        "p = RT/(v − b) − a/v² ˑ (∂p/∂v)ₜ = 0,   (∂²p/∂v²)ₜ = 0"
+      ],
+      [
+        "Differentiate each inverse power twice, keeping the minus sign from the attraction term. Move the positive and negative terms to opposite sides.",
+        "对每个负幂逐次求导，注意吸引项原有的负号。把正项和负项移到等号两侧。",
+        "RT/(v − b)² = 2a/v³ ˑ 2RT/(v − b)³ = 6a/v⁴"
+      ],
+      [
+        "Divide the second equation by twice the first. This removes both T and a. Multiply across and solve for v, then substitute back in the first derivative and the equation of state in that order.",
+        "第二式除以第一式的两倍，同时消掉 T 与 a。交叉相乘解出 v，再依次代回一阶导数条件和状态方程。",
+        "1/(v − b) = 3/(2v)   ⇒   2v = 3v − 3b ˑ v_c = 3b,   RT_c = 8a/(27b) ˑ p_c = RT_c/(2b) − a/(9b²) = a/(27b²)"
+      ]
+    ],
+    "quiz": [
+      "What is the dimensionless product p_c v_c/(RT_c) in this model?",
+      "这个模型的无量纲组合 p_c v_c/(RT_c) 是多少？",
+      "3/8",
+      "8/3",
+      "Insert the three results before cancelling a and b. The numerator gives 3a/(27b) and the denominator gives 8a/(27b).",
+      "先代入三项结果再约去 a、b。分子是 3a/(27b)，分母是 8a/(27b)。"
+    ],
+    "extra": [
+      "0.4"
+    ]
+  },
+  "3.7": {
+    "title": [
+      "What replaces Clapeyron when both differences vanish?",
+      "两个差量同时为零时，克拉珀龙方程怎么办？"
+    ],
+    "steps": [
+      [
+        "At a classical second-order transition s and v are continuous. Clapeyron gives 0/0, which does not determine the slope. Instead, follow how the equal s values and equal v values change along the line. Use Δ for phase 2 minus phase 1.",
+        "经典二级相变的 s、v 连续。克拉珀龙式给出 0/0，无法决定斜率。改为考察沿相变线两侧相等的 s、v 怎样变化。Δ 统一表示相 2 减相 1。",
+        "s₁ = s₂, v₁ = v₂   ⇒   ds₁ = ds₂, dv₁ = dv₂"
+      ],
+      [
+        "Write ds in T,p. Its temperature slope is molar Cₚ divided by T. Its pressure slope follows from the Maxwell relation for G. The common molar volume v can be taken outside the difference.",
+        "按 T、p 展开 ds。温度斜率是摩尔定压热容除以 T，压强斜率由 G 的麦克斯韦关系得到。两侧摩尔体积 v 相等，可以提到差号外。",
+        "ds = (Cₚ,ₘ/T) dT − vα dp ˑ 0 = (ΔCₚ,ₘ/T) dT − vΔα dp"
+      ],
+      [
+        "Solve for dp/dT. Repeat with the volume differential. This produces the two Ehrenfest equations for finite jumps and nonzero denominators.",
+        "解出 dp/dT。再对体积微分做同样的操作。对有限跃变、分母非零的情形，这就得到两条埃伦费斯特方程。",
+        "dp/dT = ΔCₚ,ₘ/(TvΔα) ˑ dv = vα dT − vκₜ dp ˑ 0 = vΔα dT − vΔκₜ dp   ⇒   dp/dT = Δα/Δκₜ"
+      ],
+      [
+        "The two slopes describe the same boundary. Equating them is a consistency check. A divergent heat capacity requires separate limiting analysis.",
+        "两个斜率描述的是同一条相界线。令它们相等可以检验数据自洽性。若热容发散，则需要另做极限分析。",
+        "ΔCₚ,ₘ Δκₜ = Tv(Δα)²"
+      ]
+    ],
+    "quiz": [
+      "If Δs is finite and nonzero at positive T, which classification applies?",
+      "在正温下 Δs 有限且非零，属于哪一级相变？",
+      "First order^一级",
+      "Second order^二级",
+      "The temperature derivative of molar G is −s. Its jump already occurs at first order and produces latent heat.",
+      "摩尔 G 对温度的一阶导数是 −s，一阶就已跃变，并产生潜热。"
+    ],
+    "extra": [
+      "3.4",
+      "2.1a",
+      "1.3a"
+    ]
+  },
+  "3.10": {
+    "title": [
+      "How can a reference at zero give absolute entropy?",
+      "怎样从零温参考点算出绝对熵？"
+    ],
+    "steps": [
+      [
+        "A unique ground state leaves one microscopic arrangement at zero temperature. With entropy k ln Ω this gives zero. The third law sets that reference for a perfect crystal in equilibrium.",
+        "基态唯一时，零温只有一种微观安排。按熵的统计表达式 k ln Ω，其值为零。第三定律给平衡态完美晶体确定了这个参考点。",
+        "Ω = 1   ⇒   S(0) = k ln 1 = 0"
+      ],
+      [
+        "Use a reversible path at constant pressure. Each small heat input is Cₚ dT. Divide by the local temperature before integrating. If Cₚ behaves as aT³, the integrand is regular at zero.",
+        "沿可逆定压路径，每段吸热是 Cₚ dT。先除以该处的温度再积分。若 Cₚ 在低温下近似 aT³，被积函数在零点附近是良好的。",
+        "S(T) − S(0) = ∫₀ᵀ Cₚ(t)/t dt ˑ ∫₀ᵀ at² dt = aT³/3"
+      ],
+      [
+        "Here t is the running temperature. If the path crosses a first-order transition, split the integral and add the entropy jump. Keep latent heat and capacity on the same amount basis.",
+        "这里 t 是积分过程中变化的温度。若经过一级相变，要把积分分段并加上熵跃变。潜热和热容要按同一物质的量计。",
+        "ΔS_transition = L/T_transition"
+      ]
+    ],
+    "quiz": [
+      "Can a positive constant heat capacity extend all the way to zero for this crystal?",
+      "这种晶体的热容能一直保持正常数直到零温吗？",
+      "No^不能",
+      "Yes^能",
+      "A positive constant divided by T has a logarithmically divergent integral at zero. It would not give finite entropy there.",
+      "正常数除以 T 在零点的积分对数发散，无法给出有限的零温熵。"
+    ],
+    "extra": [
+      "1.13",
+      "0.6"
+    ]
+  },
+  "6.1": {
+    "title": [
+      "Why count momentum as well as position?",
+      "为什么知道位置还要知道动量？"
+    ],
+    "steps": [
+      [
+        "Place two possible particles at the same coordinate x. One moves to the right and one to the left. Even with no force, their future positions differ. Position alone cannot specify a mechanical state.",
+        "设粒子在同一坐标 x 有两种可能，一种向右，一种向左。即使不受力，稍后的位置也不同。只给位置无法确定力学状态。",
+        "x(t + Δt) = x(t) + (p/m)Δt"
+      ],
+      [
+        "For motion along one line, a point (x,p) now suffices. Three dimensions require three coordinates and three corresponding momenta. The position–momentum space for one particle is called μ space here.",
+        "沿直线运动时，点 (x,p) 就足够了。三维运动需要三个坐标和三个对应的动量。课程把单粒子的位置与动量空间叫作 μ 空间。",
+        "r = 3   ⇒   (x, y, z, pₓ, pᵧ, p_z)"
+      ],
+      [
+        "To approximate the number of quantum states, divide phase volume by h for each independent coordinate–momentum pair. Planck’s constant h has units of momentum times length. A spin factor gₛ counts additional internal choices.",
+        "估算量子态数时，每对独立的坐标和动量要给相体积除一个 h。普朗克常数 h 的单位正好是动量乘长度。自旋因子 gₛ 另计内部选择数。",
+        "dG ≈ gₛ d³q d³p / h³ ˑ d³q = dx dy dz,  d³p = dpₓ dpᵧ dp_z"
+      ]
+    ],
+    "quiz": [
+      "For one particle confined to a plane, what power of h divides phase volume?",
+      "单个粒子限于平面运动，相体积除以 h 的几次方？",
+      "h²",
+      "h⁴",
+      "The space is four-dimensional, but contains just two conjugate pairs, (x,pₓ) and (y,pᵧ). Each pair contributes one h.",
+      "相空间有四维，却只有 (x,pₓ) 和 (y,pᵧ) 两对共轭变量。每对贡献一个 h。"
+    ],
+    "extra": []
+  },
+  "6.2": {
+    "title": [
+      "Why is the three-dimensional density of states proportional to √ε?",
+      "三维态密度为什么正比于能量的平方根？"
+    ],
+    "steps": [
+      [
+        "Count all free-particle states up to momentum magnitude p first. The positions fill volume V. The momenta fill a sphere of radius p. Multiply the two volumes, include the internal multiplicity gₛ, then divide by h³.",
+        "先数动量大小不超过 p 的全部自由粒子态。位置部分占体积 V，动量部分占半径 p 的球。两个体积相乘，计入内部简并度 gₛ，再除以 h³。",
+        "G(p) = (gₛ V/h³)(4πp³/3)"
+      ],
+      [
+        "Energy and momentum magnitude are linked by ε = p²/(2m). Replace p by the positive root. G now counts every state below ε. The symbol A collects factors independent of ε.",
+        "能量与动量大小满足 ε = p²/(2m)。将 p 换为正根。现在 G 数的是 ε 以下的全部态。用 A 收集与 ε 无关的因子。",
+        "G(ε) = A ε^(3/2) ˑ A = 4πgₛ V(2m)^(3/2)/(3h³)"
+      ],
+      [
+        "A narrow shell contains the difference between two cumulative counts. Divide by its energy width and take the small-width limit, treating closely spaced levels as continuous. Differentiation lowers the power by one.",
+        "薄壳内的态数为两次累计数之差。把密集能级看成连续，除以能量宽度再取窄区间极限。求导让幂次减一。",
+        "D(ε) = dG/dε = (3A/2)√ε ˑ G(ε + Δε) − G(ε) ≈ D(ε)Δε"
+      ]
+    ],
+    "quiz": [
+      "When ε quadruples, how does the number in a narrow interval of fixed width change?",
+      "能量变为四倍，固定窄能宽内的态数变为几倍？",
+      "2",
+      "8",
+      "A fixed width selects D, proportional to √ε. The factor eight describes the cumulative count G below the new energy.",
+      "能宽固定时看 D，它正比于 √ε。八倍对应的是新能量以下的累计态数 G。"
+    ],
+    "extra": [
+      "6.1",
+      "0.3"
+    ]
+  },
+  "6.3": {
+    "title": [
+      "Can N and E uniquely determine the occupations?",
+      "知道 N 和 E 就能确定各能级的人数吗？"
+    ],
+    "steps": [
+      [
+        "Use three nondegenerate levels of energies 0, ε and 2ε. Write a₀, a₁, a₂ for their particle counts. Count each particle once for N. For E, give each count its energy as a weight.",
+        "取能量为 0、ε、2ε 的三个非简并能级，用 a₀、a₁、a₂ 记粒子数。求 N 时每个粒子算一次。求 E 时，把每组人数乘以相应能量。",
+        "N = a₀ + a₁ + a₂ ˑ E/ε = a₁ + 2a₂"
+      ],
+      [
+        "Take two distinguishable particles with total energy 2ε. If a₂ is zero, both must be in the middle. If a₂ is one, the other must be at zero. Both lists satisfy the same constraints.",
+        "取两个可区分粒子，总能量为 2ε。若 a₂ 为零，两个都在中间。若 a₂ 为一，另一个只能在零能级。两张占据表满足同样的约束。",
+        "(a₀,a₁,a₂) ∈ {(0,2,0), (1,0,1)}"
+      ],
+      [
+        "For labeled particles A and B, the first list has one assignment, while the second admits two. This is why the next step is to count how many microscopic arrangements yield each list.",
+        "把粒子标成 A、B，第一张表只有一种分法，第二张有两种。因此下一步需要数出每张占据表背后的微观安排数。",
+        "(E_A,E_B) ∈ {(ε,ε), (0,2ε), (2ε,0)}"
+      ]
+    ],
+    "quiz": [
+      "If the three assignments are equally likely, how likely is the list (1,0,1)?",
+      "若三种分法等可能，占据表 (1,0,1) 的概率是多少？",
+      "2/3",
+      "1/2",
+      "Two assignments out of three yield this list. Equal probabilities for detailed assignments do not imply equal probabilities for lists.",
+      "三种分法中有两种对应这张表。微观分法等可能，汇总后的占据表未必等可能。"
+    ],
+    "extra": [
+      "0.8"
+    ]
+  },
+  "6.4": {
+    "title": [
+      "Why take a logarithm of the state count?",
+      "为什么用态数的对数表示熵？"
+    ],
+    "steps": [
+      [
+        "Take independent systems A and B with their energies separately specified. Each allowed state of A can be paired with every allowed state of B. Three choices and four choices give twelve pairs.",
+        "取能量各自给定的独立系统 A 和 B。每个 A 的允许态都能搭配每个 B 的允许态。三种与四种选择组合成十二对。",
+        "Ω_AB = Ω_A Ω_B = 3 × 4"
+      ],
+      [
+        "Entropy is additive for independent macroscopic systems. We need a continuous increasing function that changes multiplication into addition. A logarithm has exactly this property. The constant k fixes the entropy scale in J/K.",
+        "独立宏观系统的熵可加。需要一个连续递增的函数把乘法变成加法，对数恰好满足这个要求。常数 k 把熵定到 J/K 的尺度。",
+        "k ln(Ω_A Ω_B) = k ln Ω_A + k ln Ω_B"
+      ],
+      [
+        "With equally probable accessible states, a group with W states has probability W/Ω. Since ln is increasing, the most probable group also maximizes k ln W. This links counting to the entropy criterion.",
+        "可达态等可能时，含 W 个态的一组概率为 W/Ω。由于 ln 单调递增，最可能的组也让 k ln W 最大。这就把计数与熵判据联系起来。",
+        "ΔS = k ln(Ω₂/Ω₁)"
+      ]
+    ],
+    "quiz": [
+      "If the number of accessible states doubles, how much entropy is added?",
+      "可达态数翻倍，熵增加多少？",
+      "k ln 2",
+      "2k",
+      "Subtract the original k ln Ω from k ln(2Ω). The original state count cancels from the difference.",
+      "用 k ln(2Ω) 减去原来的 k ln Ω，原态数在差中约掉。"
+    ],
+    "extra": [
+      "0.7",
+      "6.3"
+    ]
+  },
+  "6.5": {
+    "title": [
+      "What exactly does each factorial count?",
+      "多重度公式里的阶乘各在数什么？"
+    ],
+    "steps": [
+      [
+        "Distribute four labeled particles over two levels with counts 3 and 1. Selecting which particle takes the upper level fixes the rest. Permuting the three lower labels within their group leaves the same assignment to levels.",
+        "将四个有标签的粒子按 3 和 1 分到两个能级。选出上面那一个，下面三个就确定了。下方三者在组内交换顺序并不改变所属能级。",
+        "4!/(3!1!) = 4"
+      ],
+      [
+        "Give the lower level two distinct states and the upper level one. Each of the three lower particles has two independent choices. Multiply these choices by the number of assignments to levels.",
+        "令下能级有两个不同的态，上能级只有一个态。下方三个粒子各有两种独立选择。把态的选择数和刚才的能级分法相乘。",
+        "W = 4 × 2³ × 1¹ = 32"
+      ],
+      [
+        "For many levels divide N! by every within-group factorial, then multiply by gᵢ for each particle in group i. Taking logarithms changes the product into a sum, making the next maximization manageable.",
+        "推广到多能级，用 N! 除掉各组内部的阶乘，每组每个粒子再乘一个 gᵢ。取对数把连乘化为求和，下一节就能逐项求最大值。",
+        "W = N! ∏ᵢ gᵢ^(aᵢ)/aᵢ! ˑ ln W = ln N! + Σᵢ [aᵢ ln gᵢ − ln(aᵢ!)]"
+      ]
+    ],
+    "quiz": [
+      "If g₀ rises from 2 to 4 while a₀ stays at 3, by what factor does W grow?",
+      "a₀ 保持为 3，g₀ 从 2 增至 4，W 增大为原来的多少倍？",
+      "8",
+      "2",
+      "Each of three independent choices doubles. The assignment of particles to levels stays unchanged, so the ratio is (4/2)³.",
+      "三次独立选择各自翻倍。分到各能级的人选不变，所以比值为 (4/2)³。"
+    ],
+    "extra": [
+      "0.9",
+      "6.3"
+    ]
+  },
+  "6.6": {
+    "title": [
+      "How does counting lead to an exponential?",
+      "从排列数怎么推出指数分布？"
+    ],
+    "steps": [
+      [
+        "Seek the most numerous occupation list for distinguishable, nearly independent particles. For large group populations use ln(a!) ≈ a ln a − a. Treat each count as continuous for this optimization. N is fixed.",
+        "对近独立的可区分粒子，寻找对应微观态最多的占据表。各组人数足够大时，取 ln(a!) ≈ a ln a − a，求极值时把人数近似当作连续变量。N 固定。",
+        "ln W ≈ ln N! + Σᵢ [aᵢ ln gᵢ − aᵢ ln aᵢ + aᵢ]"
+      ],
+      [
+        "Increasing one count freely would violate the totals. Introduce two constants α and β to enforce the fixed particle count and energy. On allowable lists the two added terms vanish. This is the Lagrange multiplier method.",
+        "随意增加一组人数会破坏总量约束。引入 α、β 两个常数处理粒子数和能量固定的要求。对合格的占据表，新增两项的值都为零。这就是拉格朗日乘子法。",
+        "Φ = ln W − α(Σ aᵢ − N) − β(Σ aᵢ εᵢ − E)"
+      ],
+      [
+        "Take the derivative with respect to one aᵢ. The derivative of a ln a is ln a + 1. The extra 1 cancels the derivative of +a. At the maximum the slope of Φ is zero.",
+        "对单个 aᵢ 求偏导。a ln a 的导数是 ln a + 1，多出的 1 和 +a 的导数抵消。极大点处 Φ 的斜率为零。",
+        "0 = ln gᵢ − ln aᵢ − α − βεᵢ ˑ ln(aᵢ/gᵢ) = −α − βεᵢ"
+      ],
+      [
+        "Exponentiate both sides. A second derivative of −1/aᵢ confirms downward curvature. Summing all counts fixes the common prefactor. To identify β, compare neighboring maxima at fixed N,V. Multiply each slope α + βεᵢ by daᵢ and sum. The α term is α dN = 0. This leaves d ln W = β dE, so dS/dE = kβ = 1/T.",
+        "两边取指数。二阶导数为 −1/aᵢ，确认曲线向下弯。把所有人数相加确定公共系数。要辨认 β，比较定 N、V 下的相邻极大点。把每个斜率 α + βεᵢ 乘 daᵢ 再求和，其中 α dN = 0。剩下 d ln W = β dE，于是 dS/dE = kβ = 1/T。",
+        "aᵢ = gᵢ e^(−α−βεᵢ) ˑ e^(−α) = N / Σⱼ gⱼ e^(−βεⱼ),   β = 1/(kT)"
+      ]
+    ],
+    "quiz": [
+      "An upper level has triple the degeneracy and a gap kT ln 2. What is a_upper/a_lower?",
+      "上能级简并度为下能级三倍，能隙是 kT ln 2。上下能级占据数之比是多少？",
+      "3/2",
+      "1/2",
+      "Divide the two population formulas. The common e^(−α) cancels. The energy gives a factor 1/2 and the number of states gives 3.",
+      "两式相除，公共因子 e^(−α) 抵消。能量给出 1/2，态数还要乘 3。"
+    ],
+    "extra": [
+      "6.5",
+      "0.9",
+      "0.7"
+    ]
+  },
+  "6.7": {
+    "title": [
+      "Why do bosons and fermions give different counts?",
+      "玻色子与费米子的计数为何不同？"
+    ],
+    "steps": [
+      [
+        "Put a = 2 identical particles into g = 3 distinct single-particle states. Fermions can only occupy different states. Pick two of the three. A list gives the occupation of each state in order.",
+        "把 a = 2 个全同粒子放入 g = 3 个不同单粒子态。费米子只能分占不同态，从三个态中选两个。每张表依次记录各态人数。",
+        "110, 101, 011   ⇒   W_F = C(g,a) = 3"
+      ],
+      [
+        "Bosons also allow 200, 020 and 002. To count systematically, write a dots and g − 1 dividers. The number of dots in each compartment gives the occupation. Choosing dot positions fixes the whole list.",
+        "玻色子还允许 200、020、002。系统计数时，写 a 个点和 g − 1 个隔板。每段内点的个数就是该态人数。选好点的位置就确定了整张表。",
+        "W_B = C(g + a − 1,a) = C(4,2) = 6"
+      ],
+      [
+        "To get a distribution, maximize the log count under the same constraints as before. For large groups replace factorials by Stirling’s formula. Write f = a/g. The derivative of ln W with respect to a must equal x = α + βε.",
+        "求分布时，在前面相同约束下让对数计数最大。对大分组用斯特林公式近似阶乘。写 f = a/g。ln W 关于 a 的导数必须等于 x = α + βε。",
+        "BE    ln(g + a) − ln a ≈ x ˑ FD    ln(g − a) − ln a ≈ x"
+      ],
+      [
+        "Exponentiate. For bosons g/a + 1 = eˣ. For fermions g/a − 1 = eˣ. Isolate g/a first, then take the reciprocal. This explains which sign survives in the denominator.",
+        "取指数。玻色子得到 g/a + 1 = eˣ，费米子得到 g/a − 1 = eˣ。先孤立 g/a 再取倒数，就能判断分母应留哪个符号。",
+        "f_BE = 1/(eˣ − 1) ˑ f_FD = 1/(eˣ + 1)"
+      ]
+    ],
+    "quiz": [
+      "How many ways can three identical bosons occupy two distinct states?",
+      "三个全同玻色子占据两个不同的态，有多少种分法？",
+      "4",
+      "8",
+      "The possibilities are (3,0), (2,1), (1,2), (0,3). A count of 2³ would label each particle separately.",
+      "可能的分法为 (3,0)、(2,1)、(1,2)、(0,3)。算成 2³ 就给每个粒子分别贴了标签。"
+    ],
+    "extra": [
+      "0.9",
+      "6.6"
+    ]
+  },
+  "6.8": {
+    "title": [
+      "When can we drop the ±1?",
+      "什么时候可以忽略分母里的 ±1？"
+    ],
+    "steps": [
+      [
+        "Write y = e^(−x). Divide numerator and denominator by eˣ. This shows the size of the correction relative to the classical answer y.",
+        "令 y = e^(−x)，分子分母同除以 eˣ。这样就能直接看到相对经典结果 y 的修正有多大。",
+        "f_BE = y/(1 − y),   f_FD = y/(1 + y)"
+      ],
+      [
+        "When y is small, multiplying (1 − y) by (1 + y) leaves 1 − y², close to one. This gives the first correction. Bose occupation increases and Fermi occupation decreases.",
+        "当 y 很小时，(1 − y) 与 (1 + y) 的乘积为 1 − y²，接近一。由此得到第一项修正。玻色占据数升高，费米占据数降低。",
+        "f_BE ≈ y + y²,   f_FD ≈ y − y²"
+      ],
+      [
+        "With eˣ = 100 compare 1/99 and 1/101 to 1/100. With eˣ = 2 compare 1 and 1/3 to 1/2. Test the states that contribute appreciably before using the classical formula.",
+        "eˣ = 100 时，把 1/99、1/101 与 1/100 比较。eˣ = 2 时，把 1、1/3 与 1/2 比较。使用经典式前要检查贡献显著的那些态。",
+        "eˣ ≫ 1   ⇔   e^(−x) ≪ 1"
+      ]
+    ],
+    "quiz": [
+      "At ε = μ, what is the Fermi occupation?",
+      "当 ε = μ 时，费米平均占据数是多少？",
+      "1/2",
+      "1",
+      "Then x = 0 and eˣ = 1. Keeping the +1 makes the denominator two. This state is outside the dilute approximation.",
+      "此时 x = 0、eˣ = 1。保留 +1 后分母为二。这个态不满足稀薄近似。"
+    ],
+    "extra": [
+      "6.7",
+      "0.7"
+    ]
+  },
+  "7.1": {
+    "title": [
+      "Why take the logarithmic derivative of Z₁?",
+      "为什么要对 Z₁ 先取对数再求导？"
+    ],
+    "steps": [
+      [
+        "Let wᵢ be the total weight of a level, including all its gᵢ states. Divide by the sum of weights to obtain a probability. Multiplying all weights by the same number leaves every probability unchanged.",
+        "记 wᵢ 为一个能级的总权重，包含它的 gᵢ 个态。除以全部权重之和就得到概率。所有权重同乘一个数，各个概率都不变。",
+        "wᵢ = gᵢ exp(−βεᵢ) ˑ Z₁ = Σᵢ wᵢ,   Pᵢ = wᵢ/Z₁"
+      ],
+      [
+        "The mean energy needs an extra εᵢ in each term. At fixed volume the levels are independent of β. Differentiating each exponential brings down exactly −εᵢ by the chain rule.",
+        "求平均能量时，每一项还缺一个 εᵢ。固定体积时，能级本身与 β 无关。对指数用链式法则，恰好会带下 −εᵢ。",
+        "∂Z₁/∂β = −Σᵢ εᵢwᵢ"
+      ],
+      [
+        "Insert this into the weighted average. The division by Z₁ is exactly the factor produced by a logarithmic derivative. This explains both the logarithm and the minus sign.",
+        "将它代入加权平均。除以 Z₁ 正好是对数求导产生的因子，这就解释了对数和负号的来源。",
+        "⟨ε⟩ = Σᵢ εᵢ wᵢ/Z₁ = −(1/Z₁)∂Z₁/∂β ˑ = −∂ ln Z₁/∂β"
+      ],
+      [
+        "Test two nondegenerate levels 0 and Δ. When kT is small compared with the gap, the upper level is suppressed. At very high T the two states are equally likely.",
+        "用两个非简并能级 0、Δ 检验。kT 远小于能隙时，上能级很难被占据。很高温时，两态趋于等可能。",
+        "Z₁ = 1 + e^(−βΔ) ˑ ⟨ε⟩ = Δ/(e^(βΔ) + 1) → Δ/2   (T → ∞)"
+      ]
+    ],
+    "quiz": [
+      "If every level rises by the same constant c, what happens to the probabilities?",
+      "所有能级都上移相同常数 c，概率怎么变？",
+      "Unchanged^不变",
+      "All decrease^全都减小",
+      "The factor exp(−βc) multiplies both numerator and denominator. Only the mean energy shifts by c.",
+      "分子和分母都乘上 exp(−βc)，约掉后概率不变，平均能量平移 c。"
+    ],
+    "extra": [
+      "6.6",
+      "0.8",
+      "0.7"
+    ]
+  },
+  "7.2": {
+    "title": [
+      "Can we derive the gas law by counting states?",
+      "能从数态推出理想气体方程吗？"
+    ],
+    "steps": [
+      [
+        "Assume a dilute gas of N independent particles in a box, with no position-dependent potential inside. Since the energy depends only on momentum, the position integral simply counts volume. Each phase cell contributes its Boltzmann weight.",
+        "取箱内 N 个近独立粒子的稀薄气体，箱内没有随位置变化的势能。能量只依赖动量，位置积分就只给出体积。每个相格贡献一个玻尔兹曼权重。",
+        "Z₁ = (V/h³) ∫ exp[−β(pₓ² + pᵧ² + p_z²)/(2m)] d³p"
+      ],
+      [
+        "The exponential of a sum splits into a product. Each momentum component has the same Gaussian integral. To see its value, square the one-dimensional integral and use polar coordinates in the resulting plane. A ring has area 2πr dr.",
+        "和的指数能拆成乘积，三个动量分量对应相同的高斯积分。要看出它的值，把一维积分平方，在得到的平面改用极坐标。半径为 r 的薄环面积为 2πr dr。",
+        "I = ∫₋∞^∞ e^(−ax²) dx,   a = β/(2m) ˑ I² = ∫₀^∞ 2πr e^(−ar²) dr = π/a"
+      ],
+      [
+        "Use u = ar², so du = 2ar dr and the remaining integral of exp(−u) is one. Take the positive square root and multiply three copies. The result defines the thermal wavelength λ.",
+        "令 u = ar²，则 du = 2ar dr，剩下 exp(−u) 的积分为一。取正平方根，再把三份相乘。由结果定义热波长 λ。",
+        "Z₁ = (V/h³)(2πmkT)^(3/2) = V/λ³ ˑ λ = h/√(2πmkT)"
+      ],
+      [
+        "Independent weights multiply. For identical particles in the dilute limit divide by N! to remove repeated labelings. With F = −kT ln Z and p = −(∂F/∂V)ₜ,ₙ, only the volume dependence matters. Section 9.5 proves the free-energy identity.",
+        "独立粒子的权重相乘。稀薄极限下全同粒子要除以 N! 去掉重复标号。用 F = −kT ln Z 和 p = −(∂F/∂V)ₜ,ₙ，只需关注体积依赖。第 9.5 节会证明这个自由能关系。",
+        "ln Z = N ln(V/λ³) − ln N! ˑ p = kT × N/V   ⇒   pV = NkT"
+      ]
+    ],
+    "quiz": [
+      "Does a factor depending only on T in Z₁ alter the pressure at fixed T,N?",
+      "Z₁ 多乘一个只依赖 T 的因子，会改变定 T、N 求出的压强吗？",
+      "No^不会",
+      "Yes^会",
+      "The logarithm turns the factor into an added term. Its derivative with respect to V vanishes at fixed T. Its temperature derivative may still affect energy.",
+      "取对数后因子变加项。定温时对 V 的导数为零。它的温度导数仍可能影响能量。"
+    ],
+    "extra": [
+      "6.1",
+      "7.1",
+      "2.1"
+    ]
+  },
+  "7.3": {
+    "title": [
+      "Why is the most likely speed greater than zero?",
+      "为什么最概然速率大于零？"
+    ],
+    "steps": [
+      [
+        "For one velocity component the energy contribution is mvₓ²/2. Put a = m/(2kT). Dividing its Boltzmann weight by the Gaussian integral makes the total probability one.",
+        "一个速度分量贡献能量 mvₓ²/2。记 a = m/(2kT)。用玻尔兹曼权重除以高斯积分，把总概率归一到一。",
+        "fₓ(vₓ) = √(a/π) exp(−avₓ²)"
+      ],
+      [
+        "Multiply the three independent component densities. A velocity vector near zero has high density. A speed counts vectors pointing in every direction, so collect a shell between radii v and v + dv in velocity space.",
+        "三个独立分量的密度相乘。零附近的速度矢量概率密度很高。求速率要计入所有方向，因此在速度空间中收集半径 v 到 v + dv 的球壳。",
+        "f_vec = (a/π)^(3/2) exp(−av²) ˑ P(v) dv = 4πv² (a/π)^(3/2) exp(−av²) dv"
+      ],
+      [
+        "The shell area vanishes at zero. For v > 0 maximize ln P, which has the same peak as P. The increasing 2 ln v competes with the decreasing −av². Set the slope to zero.",
+        "零速率处的球壳面积为零。对 v > 0 求 ln P 的最大值，峰位和 P 相同。递增的 2 ln v 与递减的 −av² 竞争。令斜率为零。",
+        "ln P = const + 2 ln v − av² ˑ 2/v − 2av = 0   ⇒   v_mp = √(2kT/m)"
+      ],
+      [
+        "For mean speed insert one more v into the integral. The substitution u = av² gives ∫ v³ exp(−av²) dv = 1/(2a²) over positive speeds. For root-mean-square speed add the three component variances kT/m before taking the square root.",
+        "平均速率积分要多乘一个 v。代换 u = av² 后，正速率范围的 ∫ v³ exp(−av²) dv 等于 1/(2a²)。求方均根速率则先把三个分量各自的方差 kT/m 相加，再开平方。",
+        "⟨v⟩ = √[8kT/(πm)] ˑ v_rms = √(3kT/m)   >   ⟨v⟩   >   v_mp"
+      ]
+    ],
+    "quiz": [
+      "The mean velocity vector is zero. Must the mean speed also vanish?",
+      "平均速度矢量为零，平均速率也必须为零吗？",
+      "No^不必",
+      "Yes^必须",
+      "Opposite vectors cancel in the vector average. Their magnitudes are both positive, so both contribute to the speed average.",
+      "相反方向的速度在矢量平均中抵消，大小却都为正，因此都会贡献给平均速率。"
+    ],
+    "extra": [
+      "7.2",
+      "0.3"
+    ]
+  },
+  "7.4": {
+    "title": [
+      "Why does one quadratic term contribute kT/2?",
+      "每个二次项为什么贡献 kT/2？"
+    ],
+    "steps": [
+      [
+        "Isolate one independent classical energy term ax², with a positive constant a. Suppose x can explore the whole real line. Its weight contributes a Gaussian factor to the partition function.",
+        "取经典能量中独立的一项 ax²，a 是正常数。设 x 可取整个实数轴。它的权重给配分函数贡献一个高斯因子。",
+        "Zₓ = ∫₋∞^∞ exp(−βax²) dx = √[π/(βa)]"
+      ],
+      [
+        "Take the log before differentiating. The coefficient a changes a constant in the log. Only −½ ln β contributes to the derivative, which explains why the mean is independent of a.",
+        "先取对数再求导。系数 a 只改变对数中的常数项。只有 −½ ln β 对求导有贡献，这就解释了平均能量为何与 a 无关。",
+        "ln Zₓ = ½ ln(π/a) − ½ ln β ˑ ⟨ax²⟩ = −∂ ln Zₓ/∂β = 1/(2β) = kT/2"
+      ],
+      [
+        "A free particle in three dimensions has three kinetic terms. A one-dimensional harmonic oscillator has both a momentum term and a displacement term, with spring constant K. Count the terms in the energy expression.",
+        "三维自由粒子有三个动能项。一维谐振子既有动量项，也有位移项，K 为弹性系数。要数的是能量式中的独立二次项。",
+        "E = p²/(2m) + Kx²/2   ⇒   ⟨E⟩ = kT"
+      ]
+    ],
+    "quiz": [
+      "A classical oscillator moves independently along three axes. What is its mean energy?",
+      "经典振子沿三个方向独立振动，平均能量是多少？",
+      "3kT",
+      "3kT/2",
+      "Each axis has a kinetic term and a potential term. Six active quadratic terms each supply kT/2.",
+      "每轴都有一个动能项和一个势能项。六个有效二次项各贡献 kT/2。"
+    ],
+    "extra": [
+      "7.1",
+      "7.2"
+    ]
+  },
+  "7.5": {
+    "title": [
+      "Why does the heat capacity rise in stages?",
+      "热容为什么随温度分阶段升高？"
+    ],
+    "steps": [
+      [
+        "Two nondegenerate levels separated by Δ have a population ratio exp(−Δ/kT). If Δ = 10kT this ratio is only about 0.000045. Heating slightly scarcely changes this mode’s energy.",
+        "相隔 Δ 的两个非简并能级的占据比为 exp(−Δ/kT)。当 Δ = 10kT，比值只有约 0.000045。稍微加热几乎不改变这一模式的能量。",
+        "Δ ≫ kT   ⇒   e^(−Δ/kT) ≪ 1"
+      ],
+      [
+        "For a linear diatomic molecule, three translational quadratic terms usually contribute first. Two rotations perpendicular to the bond become active when their spacings are small relative to kT. One bond vibration adds both kinetic and potential energy.",
+        "线性双原子分子通常先有三个平动二次项。垂直于键轴的两个转动在能级间距远小于 kT 时有效。一个键振动再增加动能、势能各一项。",
+        "3 → 3 + 2 → 3 + 2 + 2"
+      ],
+      [
+        "On each classical plateau, with f active terms, multiply the energy per molecule by the number in one mole and differentiate with respect to T. Near activation use the quantum weights because the effective count is changing.",
+        "在每段经典平台上，若有 f 个有效项，用单分子能量乘一摩尔的分子数，再对 T 求导。接近激活区时，有效项数在变化，需回到量子权重。",
+        "Uₘ = fRT/2   ⇒   Cᵥ,ₘ = fR/2 ˑ 3R/2 → 5R/2 → 7R/2"
+      ]
+    ],
+    "quiz": [
+      "How much does one fully active vibration add to the molar heat capacity at fixed V?",
+      "一个完全激活的振动给定容摩尔热容增加多少？",
+      "R",
+      "R/2",
+      "Both the momentum square and displacement square store thermal energy. Each contributes R/2 per mole per kelvin.",
+      "动量平方与位移平方都储存热能。每项对摩尔热容贡献 R/2。"
+    ],
+    "extra": [
+      "7.4",
+      "6.6"
+    ]
+  },
+  "7.6": {
+    "title": [
+      "Why does dividing by N! remove the Gibbs paradox?",
+      "为什么除以 N! 能消除吉布斯佯谬？"
+    ],
+    "steps": [
+      [
+        "Start with labeled independent particles. Their partition functions multiply. Use F = −kT ln Z and F = U − TS. Solving for entropy gives a log count plus the energy contribution.",
+        "先把独立粒子逐个标号，配分函数相乘。联立 F = −kT ln Z 与 F = U − TS，解出熵，得到对数计数项与能量项。",
+        "Z_C = Z₁ᴺ ˑ S_C = k ln Z_C + U/T = Nk ln Z₁ + U/T"
+      ],
+      [
+        "At fixed T, Z₁ is proportional to V. Double N and V together to represent two identical samples. Their total U doubles. The log of 2V introduces an extra term, although mixing identical gases at equal T,p changes no observable composition.",
+        "同温时 Z₁ 正比于 V。将 N 和 V 同时加倍表示合并两份完全相同的气体，U 也加倍。2V 的对数引入额外一项，但同温同压的相同气体混合并没有可观测的成分改变。",
+        "S_C(2N,2V) − 2S_C(N,V) = 2Nk ln 2"
+      ],
+      [
+        "In the dilute limit a typical configuration occupies distinct states. Relabeling the N identical particles produces N! descriptions of the same physical configuration. Divide Z by N!. This factor is independent of β and leaves U unchanged.",
+        "在稀薄极限下，典型配置中粒子各占不同的态。给 N 个全同粒子重新标号，就产生同一物理配置的 N! 种写法。把 Z 除以 N!。这个因子不依赖 β，因此不改变 U。",
+        "Z = Z₁ᴺ/N!   ⇒   S = S_C − k ln N!"
+      ],
+      [
+        "Apply Stirling’s formula. The factor V now appears through V/N. Doubling N,V preserves this ratio, so the leading entropy doubles. For the last line use a monatomic gas with no internal degeneracy. Two different species remain distinguishable and can have a real entropy of mixing.",
+        "代入斯特林公式。体积 V 现在通过 V/N 出现。同时把 N、V 加倍，比值不变，熵的主导项就恰好加倍。最后一行取无内部简并的单原子气体。不同种粒子仍能区分，混合可以真的产生熵增。",
+        "S ≈ Nk[ln(Z₁/N) + 1] + U/T ˑ S ≈ Nk[ln(V/(Nλ³)) + 5/2]"
+      ]
+    ],
+    "quiz": [
+      "In the last line, where did the extra 3/2 come from for a monatomic gas?",
+      "最后一式中，单原子气体多出的 3/2 从哪里来？",
+      "U/T",
+      "ln N!",
+      "Three translational quadratic terms give U = 3NkT/2. The +1 in the preceding line already came from Stirling’s formula.",
+      "三个平动二次项给出 U = 3NkT/2。上一行的 +1 才来自斯特林公式。"
+    ],
+    "extra": [
+      "7.1",
+      "0.9",
+      "7.2"
+    ]
+  },
+  "7.7": {
+    "title": [
+      "How does the vibrational spectrum give heat capacity?",
+      "怎样从振动能级求出热容？"
+    ],
+    "steps": [
+      [
+        "One oscillator has levels (j + ½)hν for j = 0,1,… . Put x = βhν. Each successive weight is the preceding weight times e^(−x). Summing the geometric series amounts to subtracting its shifted copy.",
+        "单个振子的能级为 (j + ½)hν，j 取 0、1、……。令 x = βhν。相邻权重之比为 e^(−x)。将原级数减去错开一项的副本即可求和。",
+        "q = e^(−x) ˑ (1 − q)(1 + q + q² + …) = 1 ˑ Z_osc = e^(−x/2)/(1 − e^(−x))"
+      ],
+      [
+        "Take the log. Since dx/dβ = hν, differentiating with respect to β is the same as differentiating with respect to x and multiplying by hν. The first term is the constant ground energy.",
+        "取对数。由于 dx/dβ = hν，对 β 求导等于先对 x 求导再乘 hν。第一项为不变的基态能量。",
+        "ln Z_osc = −x/2 − ln(1 − e^(−x)) ˑ ⟨E⟩ = −hν d ln Z_osc/dx = hν/2 + hν/(eˣ − 1)"
+      ],
+      [
+        "There are 3N oscillators. Differentiate the energy with respect to T. The constant disappears. The reciprocal and x(T) each contribute one minus sign. Use hν/T = kx to simplify.",
+        "一共 3N 个振子。能量对 T 求导时常数消失。倒数求导和 x(T) 求导各产生一个负号。最后用 hν/T = kx 整理。",
+        "dx/dT = −x/T ˑ Cᵥ = 3N hν [−eˣ/(eˣ − 1)²](−x/T) ˑ = 3Nk x²eˣ/(eˣ − 1)²"
+      ],
+      [
+        "At high T, eˣ − 1 approaches x, so the result agrees with classical equipartition. At low T the denominator grows like e^(2x) and heat capacity falls rapidly.",
+        "高温时 eˣ − 1 近似 x，结果与经典均分一致。低温时分母按 e^(2x) 增长，热容迅速降低。",
+        "x ≪ 1   ⇒   Cᵥ ≈ 3Nk ˑ x ≫ 1   ⇒   Cᵥ ≈ 3Nk x² e^(−x)"
+      ]
+    ],
+    "quiz": [
+      "Does adding the zero-point energy change Cᵥ at fixed ν?",
+      "频率固定时，加入零点能会改变 Cᵥ 吗？",
+      "No^不会",
+      "Yes^会",
+      "Adding 3Nhν/2 shifts U by a temperature-independent constant. Its derivative vanishes.",
+      "加上 3Nhν/2 只是把 U 平移一个与温度无关的常量，求导为零。"
+    ],
+    "extra": [
+      "7.1",
+      "0.3"
+    ]
+  },
+  "8.1": {
+    "title": [
+      "How do single-state averages give total energy?",
+      "平均占据数怎样变成总能量？"
+    ],
+    "steps": [
+      [
+        "Distinguish three quantities. A level i contains gᵢ distinct states. The mean number of particles in one such state is fᵢ. Adding gᵢ identical means gives the mean population of the level.",
+        "先分清三个量。能级 i 包含 gᵢ 个不同的态。每个态平均有 fᵢ 个粒子。将 gᵢ 个相同均值相加，才得到整个能级的平均粒子数。",
+        "⟨aᵢ⟩ = gᵢ fᵢ"
+      ],
+      [
+        "Suppose two states have zero energy and occupation 0.75 each. Four states have energy 3 and occupation 0.25 each. First find the number on each level. Weight each population by its own energy to get U.",
+        "设零能级有两个态，每态平均占据 0.75。能量为 3 的能级有四个态，每态平均占据 0.25。先算各层人数，再分别乘各层能量得到 U。",
+        "⟨N⟩ = 2 × 0.75 + 4 × 0.25 = 2.5 ˑ U = 0 × 1.5 + 3 × 1 = 3"
+      ],
+      [
+        "For many closely spaced levels use a narrow energy interval instead of one level. D(ε)dε counts the states in it. Multiply by f for a particle count, then by ε for energy. Keep isolated macroscopically populated states separate.",
+        "能级很密时，用一条窄能带代替一个能级。D(ε)dε 是其中的态数。乘 f 得粒子数，再乘 ε 才得能量。宏观占据的孤立态要单独保留。",
+        "N_ex = ∫ D(ε) f(ε) dε ˑ U_ex = ∫ ε D(ε) f(ε) dε"
+      ]
+    ],
+    "quiz": [
+      "In the example, what is the ratio U/⟨N⟩?",
+      "上述例子的 U/⟨N⟩ 是多少？",
+      "1.2",
+      "3",
+      "The zero-energy particles contribute to the denominator. Divide 3 by the full population 2.5.",
+      "零能级的粒子也贡献分母。要用 3 除以全部平均粒子数 2.5。"
+    ],
+    "extra": [
+      "6.2",
+      "6.7"
+    ]
+  },
+  "8.2": {
+    "title": [
+      "How can quantum statistics change the pressure of an ideal gas?",
+      "没有相互作用，量子统计怎么还能改变压强？"
+    ],
+    "steps": [
+      [
+        "Let ρ = N/V be number density and g the internal multiplicity. One thermal volume λ³ holds ρλ³ particles on average. Dividing by g compares the population with the number of available internal choices. This estimates whether multiple occupation matters.",
+        "设 ρ = N/V 为粒子数密度，g 为内部简并度。一个热波长所占的体积 λ³ 中平均有 ρλ³ 个粒子。除以 g，就能与可用内部态数比较，据此估计重复占据是否重要。",
+        "λ = h/√(2πmkT),   d = ρλ³/g"
+      ],
+      [
+        "To find the first correction write z = exp(βμ), called fugacity, and y = z exp(−βε). In the dilute limit expand to two terms, taking σ = +1 for bosons and −1 for fermions. The second exponential has twice the β, shrinking the three-dimensional Gaussian integral by 2^(−3/2).",
+        "要算首次修正，写逸度 z = exp(βμ)，令 y = z exp(−βε)。稀薄时展开到第二项，玻色取 σ = +1，费米取 σ = −1。第二项指数里的 β 翻倍，使三维高斯积分变为 2^(−3/2) 倍。",
+        "f ≈ y + σy² ˑ d ≈ z + σz²/2^(3/2)"
+      ],
+      [
+        "To obtain pressure, take dμ = v dp at fixed T from 3.2. Here μ is per particle, so the volume per particle is v = 1/ρ and dp = ρ dμ. Since dμ = kT dz/z, integrate the density term by term starting at z = 0. The integral of z gives the extra factor of one half.",
+        "求压强时，用 3.2 节定温下的 dμ = v dp。此处 μ 按粒子计，每粒子体积 v = 1/ρ，所以 dp = ρ dμ。因为 dμ = kT dz/z，可从 z = 0 开始逐项积分密度。对 z 积分多给一个二分之一。",
+        "pλ³/(gkT) ≈ z + σz²/2^(5/2)"
+      ],
+      [
+        "Compare at the same density. Solve the density equation once by substituting z ≈ d into its small squared term. Put this result into the pressure expansion. The sign reverses after eliminating z.",
+        "要在相同密度下比较。把 z ≈ d 代入密度式的小二次项，反解一次。再代入压强展开式。消去 z 后，修正的符号翻转。",
+        "z ≈ d − σd²/2^(3/2) ˑ p/(ρkT) ≈ 1 − σd/2^(5/2)"
+      ]
+    ],
+    "quiz": [
+      "At equal T and density in this dilute limit, which ideal gas has the larger pressure?",
+      "在相同温度、密度的稀薄极限下，哪种理想气体压强更高？",
+      "Fermi^费米气体",
+      "Bose^玻色气体",
+      "For fermions σ = −1, so the pressure correction is positive. Pauli exclusion shifts occupation toward higher momentum states.",
+      "费米子取 σ = −1，压强修正为正。泡利不相容使占据向更高动量态移动。"
+    ],
+    "extra": [
+      "6.8",
+      "7.2"
+    ]
+  },
+  "8.3": {
+    "title": [
+      "How can the excited states run out of capacity?",
+      "激发态为什么会容纳不下全部粒子？"
+    ],
+    "steps": [
+      [
+        "Take a uniform three-dimensional ideal Bose gas and set the ground energy to zero. Positive mean occupation requires μ below the ground energy in a finite system. Raising μ increases every excited occupation. The upper limit is reached as μ approaches zero from below.",
+        "取三维均匀理想玻色气体，把基态能量定为零。有限系统的平均占据数要为正，μ 必须低于基态能量。增大 μ 会提高所有激发态的占据数。当 μ 从负侧趋近零时得到上限。",
+        "N = N₀ + N_ex ˑ N_ex,max = ∫₀^∞ A√ε /(e^(ε/kT) − 1) dε"
+      ],
+      [
+        "Why is this integral finite? Near ε = 0 the denominator behaves like ε/(kT). The integrand grows as 1/√ε, whose integral remains finite. At large ε the exponential suppresses the tail.",
+        "为什么积分有限？靠近零能量时，分母近似 ε/(kT)。被积函数按 1/√ε 增大，但积分仍然有限。高能端被指数压低。",
+        "∫₀ᵇ dε/√ε = 2√b"
+      ],
+      [
+        "To separate temperature, substitute x = ε/(kT). The square root supplies half a power of kT and dε supplies one more. The remaining integral is a pure number. At fixed volume collect all constants into B.",
+        "为分离温度，令 x = ε/(kT)。根号贡献 kT 的二分之一次方，dε 再贡献一次方。余下积分是纯数。定容时把常数合为 B。",
+        "√ε dε = (kT)^(3/2) √x dx ˑ N_ex,max = B T^(3/2)"
+      ],
+      [
+        "Define Tc where the excited capacity just equals N. Divide the two capacity equations to cancel B. Below Tc the rest must occupy the ground state. Above Tc one must solve for a negative μ instead of extrapolating to a negative fraction.",
+        "定义激发态容量恰好等于 N 时的温度为 Tc。将两个容量式相除消去 B。低于 Tc 时剩余粒子进入基态。高于 Tc 应重新求负的 μ，不能把公式外推到负比例。",
+        "N = B Tc^(3/2) ˑ N₀/N = 1 − (T/Tc)^(3/2)   (T ≤ Tc)"
+      ],
+      [
+        "Evaluating the dimensionless integral gives N_ex,max = 2.612 gV/λ³, where g counts internal states. Thus the critical temperature rises as density to the power 2/3.",
+        "无量纲积分求值后得到 N_ex,max = 2.612 gV/λ³，其中 g 为内部态数。因此临界温度按密度的三分之二次方升高。",
+        "Tc = [h²/(2πmk)] [ρ/(2.612g)]^(2/3)"
+      ]
+    ],
+    "quiz": [
+      "At T = Tc/4, what fraction is in excited states?",
+      "T = Tc/4 时，处于激发态的比例是多少？",
+      "1/8",
+      "7/8",
+      "Compute (1/4)^(3/2) first. The complement 7/8 answers the different question about the condensate.",
+      "先算 (1/4)^(3/2)。补数 7/8 回答的是凝聚到基态的比例。"
+    ],
+    "extra": [
+      "6.2",
+      "8.1",
+      "7.2"
+    ]
+  },
+  "8.4": {
+    "title": [
+      "Why does radiation energy scale as T to the fourth power?",
+      "为什么黑体辐射能量正比于温度的四次方？"
+    ],
+    "steps": [
+      [
+        "Thermal radiation can create or absorb photons. The total photon number is unconstrained, so no particle multiplier is required and μ = 0. A photon of frequency ν carries energy hν and momentum magnitude hν/c, with c the speed of light.",
+        "热辐射中光子可以产生或被吸收。总光子数没有约束，无需粒子数乘子，故 μ = 0。频率为 ν 的光子能量是 hν，动量大小为 hν/c，c 为光速。",
+        "f(ν) = 1/[exp(hν/kT) − 1]"
+      ],
+      [
+        "Count a momentum shell and include two polarizations. Replace p by hν/c and dp by (h/c)dν. The powers of h cancel in the mode count.",
+        "数动量球壳中的态，计入两种偏振。将 p 换成 hν/c，dp 换成 (h/c)dν。态数中的 h 恰好约去。",
+        "dG = 2V(4πp² dp)/h³ = (8πVν²/c³) dν"
+      ],
+      [
+        "Multiply the mode count by f and by hν, then divide by volume. This gives Planck’s energy density per unit frequency. One extra power of ν comes from energy per photon.",
+        "将模式数乘以 f 和 hν，再除以体积，得到普朗克单位频率能量密度。多出的一个 ν 来自每个光子的能量。",
+        "u_ν = (8πhν³/c³)/[exp(hν/kT) − 1]"
+      ],
+      [
+        "Integrate all frequencies. Put x = hν/(kT). Three powers of T come from ν³ and one from dν. The dimensionless integral equals π⁴/15. Compare with the independent thermodynamic derivation in 2.5.",
+        "对全频率积分。令 x = hν/(kT)，ν³ 提供 T 的三次方，dν 再给一次方。无量纲积分等于 π⁴/15。可以与 2.5 节独立的热力学推导互相检验。",
+        "u = [8π(kT)⁴/(h³c³)] ∫₀^∞ x³/(eˣ − 1) dx ˑ u = aT⁴,   p = u/3,   s = (u + p)/T = 4aT³/3"
+      ]
+    ],
+    "quiz": [
+      "If we integrate photon number instead of energy, how does N/V scale?",
+      "若积分求光子数而非能量，N/V 随温度怎样变化？",
+      "T³",
+      "T⁴",
+      "Remove the hν factor. Then ν² dν gives three powers of T under the same substitution.",
+      "去掉 hν 因子。相同代换下，ν² dν 只给出 T 的三次方。"
+    ],
+    "extra": [
+      "6.2",
+      "8.1",
+      "2.5"
+    ]
+  },
+  "8.5": {
+    "title": [
+      "Why is the ground-state energy of an electron gas nonzero?",
+      "为什么零温电子气仍有能量？"
+    ],
+    "steps": [
+      [
+        "Each full single-particle state can hold just one electron. At zero temperature minimize energy by filling momentum states from the center outward. Each momentum allows two spin states. The radius of the filled sphere is the Fermi momentum pF.",
+        "一个完整单粒子态只能容纳一个电子。零温时为使能量最低，从动量空间中心向外依次填满。每个动量允许两个自旋态。填满的球半径就是费米动量 pF。",
+        "N = 2(V/h³)(4πpF³/3)"
+      ],
+      [
+        "Divide by V and solve for the radius. Use ℏ = h/(2π) to collect the constants. The energy at the surface is the Fermi energy, equal to the chemical potential at zero temperature.",
+        "除以 V，解出球半径。令 ℏ = h/(2π) 整理常数。球面上对应的能量是费米能，等于零温化学势。",
+        "ρ = N/V = pF³/(3π²ℏ³) ˑ pF = ℏ(3π²ρ)^(1/3) ˑ εF = pF²/(2m) = μ(0)"
+      ],
+      [
+        "For the average, count occupied states with D(ε) = A√ε. In the numerator each occupied state carries its own energy ε. In the denominator each counts once. Integrate both up to εF.",
+        "求平均值时，用 D(ε) = A√ε 数占据态。分子中每个态乘自身能量 ε，分母中每个态只计一次。两者都从零积到 εF。",
+        "N = (2A/3) εF^(3/2) ˑ U₀ = (2A/5) εF^(5/2) ˑ U₀/N = (3/5) εF"
+      ],
+      [
+        "At fixed N the total energy scales as V^(−2/3). Differentiate with respect to V at zero entropy and reverse the sign to find the degeneracy pressure. This pressure persists without thermal excitation.",
+        "固定 N，总能量正比于 V^(−2/3)。在零熵下对 V 求导取负，得到简并压强。即使没有热激发，这项压强仍存在。",
+        "p₀ = −(∂U₀/∂V)ₙ = 2U₀/(3V) = 2ρεF/5"
+      ]
+    ],
+    "quiz": [
+      "If the density is multiplied by eight, by what factor does εF change?",
+      "密度变为八倍，费米能变为几倍？",
+      "4",
+      "2",
+      "The filled sphere radius doubles. Energy is proportional to the square of the radius, giving four times the energy.",
+      "填满的球半径翻倍。能量与半径平方成正比，所以变为四倍。"
+    ],
+    "extra": [
+      "6.2",
+      "8.1"
+    ]
+  },
+  "8.5a": {
+    "title": [
+      "Why is the electronic heat capacity so small?",
+      "为什么金属电子的热容很小？"
+    ],
+    "steps": [
+      [
+        "Define the Fermi temperature TF by kTF = εF. For a metal with TF ≈ 82,000 K, even a 300 K sample is cold on this scale. The relevant comparison is the ratio of thermal energy to Fermi energy.",
+        "用 kTF = εF 定义费米温度 TF。若金属的 TF 约为 82000 K，即使 300 K 在这个尺度上也很低。要比较的是热能与费米能之比。",
+        "kT/εF = T/TF ≈ 0.0037"
+      ],
+      [
+        "Deeply occupied states have no nearby vacancies. Only a shell of width of order kT around εF can easily rearrange. Its number of states is the density of states times that width. Divide by the full number of electrons to estimate the active fraction.",
+        "低能区已经填满，附近缺少空位。只有 εF 附近宽度约为 kT 的一层容易重新占据。用态密度乘该层宽度估计态数，再除以电子总数估算活跃比例。",
+        "N_active ∼ D(εF) kT ˑ D(εF) = 3N/(2εF)   ⇒   N_active/N ∼ T/TF"
+      ],
+      [
+        "Each excited electron gains energy of order kT. Multiply by the active count to get the energy increase, then differentiate. This estimate predicts the power of T. It cannot fix the numerical coefficient.",
+        "每个受激电子获得的能量量级为 kT。乘以活跃电子数得到能量增量，再求导。这个估算能判断 T 的幂次，不能确定精确系数。",
+        "U − U₀ ∼ N(kT)²/εF   ⇒   Cₑ ∝ T"
+      ],
+      [
+        "For a three-dimensional ideal electron gas the low-temperature Sommerfeld expansion supplies the coefficient shown below. Differentiating the squared temperature doubles it. To separate a lattice contribution AT³, plot Cᵥ/T against T². The intercept is γ.",
+        "对三维理想电子气，低温索末菲展开给出下列系数。对温度平方求导，系数翻倍。若要分离晶格贡献 AT³，作 Cᵥ/T 随 T² 的图，截距就是 γ。",
+        "U − U₀ ≈ (π²/4) Nk²T²/εF ˑ Cₑ ≈ (π²/2) Nk(T/TF) = γT ˑ Cᵥ/T = γ + AT²"
+      ]
+    ],
+    "quiz": [
+      "Which contribution eventually dominates as T approaches zero in a normal metal?",
+      "普通非超导金属趋近零温时，哪一项最终占主导？",
+      "γT",
+      "AT³",
+      "The ratio of the lattice term to the electronic term is AT²/γ. It tends to zero even though both heat capacities vanish.",
+      "晶格项与电子项之比是 AT²/γ。虽然两者都趋于零，但这个比值也趋于零。"
+    ],
+    "extra": [
+      "8.5",
+      "0.3"
+    ]
+  },
+  "9.1": {
+    "title": [
+      "How can the shape change while phase volume stays fixed?",
+      "相空间形状能变，体积为什么守恒？"
+    ],
+    "steps": [
+      [
+        "For N particles a point in Γ space specifies the state of the whole system. Follow a small set of such points for a short time dt. In one coordinate–momentum plane call the rates q̇ = dq/dt and ṗ = dp/dt.",
+        "对 N 个粒子，Γ 空间一个点代表整个系统的状态。取一小群点跟随它们运动 dt。在一对坐标和动量构成的平面，记变化率为 q̇ = dq/dt、ṗ = dp/dt。",
+        "q′ = q + q̇ dt,   p′ = p + ṗ dt"
+      ],
+      [
+        "Area changes by the determinant of the local linear transformation. A two-by-two determinant is the product of the diagonal entries minus the other product. Both off-diagonal entries contain dt, so their product is second order.",
+        "面积变化倍数由局部线性变换的行列式给出。二阶行列式等于主对角线两数之积减去另一对角线两数之积。两个非对角元都带 dt，因此它们的乘积是二阶小量。",
+        "A′/A ≈ (1 + ∂q̇/∂q dt)(1 + ∂ṗ/∂p dt) ˑ ≈ 1 + (∂q̇/∂q + ∂ṗ/∂p) dt"
+      ],
+      [
+        "Hamilton’s equations express these two rates as slopes of the same smooth energy function H. Taking one more derivative gives the same mixed derivative with opposite signs. Each conjugate pair cancels separately.",
+        "哈密顿方程把两种变化率写成同一光滑能量函数 H 的偏导。再求一次导数，得到符号相反的同一个混合偏导。每对共轭变量都分别抵消。",
+        "q̇ = ∂H/∂p,   ṗ = −∂H/∂q ˑ ∂q̇/∂q + ∂ṗ/∂p = 0"
+      ],
+      [
+        "The instantaneous fractional volume change is zero at every time. Probability carried by the moving set is conserved too. Therefore its local density stays constant along a trajectory. This is Liouville’s theorem.",
+        "任意时刻相体积的瞬时相对变化率都为零。这一群点携带的概率也守恒。因此沿轨迹跟踪的局部概率密度不变，这就是刘维尔定理。",
+        "dρ/dt = 0"
+      ]
+    ],
+    "quiz": [
+      "Must density at a fixed point in phase space be independent of time?",
+      "相空间中某个固定位置的密度也一定不随时间变化吗？",
+      "No^不一定",
+      "Yes^一定",
+      "Different moving groups can pass the same fixed point. The theorem follows a particular group, so the total derivative and the fixed-position partial derivative differ.",
+      "不同的点群可依次经过同一固定位置。定理跟随同一群点，因此沿轨迹的全导数与固定位置的偏导数不同。"
+    ],
+    "extra": [
+      "6.1",
+      "2.1a"
+    ]
+  },
+  "9.2": {
+    "title": [
+      "How does a fixed total energy give a probability distribution?",
+      "总能量固定时，为什么还能有概率分布？"
+    ],
+    "steps": [
+      [
+        "Specify N, V and a narrow energy shell for an isolated system. Many microscopic arrangements fit those data. Equal a priori probability assigns a common probability c to each allowed state and zero outside the shell.",
+        "对孤立系统给定 N、V 和一条窄能壳。许多微观配置都符合这些条件。等概率原理给每个允许态相同的概率 c，壳外为零。",
+        "Ωc = 1   ⇒   c = 1/Ω"
+      ],
+      [
+        "Now only observe a small part A. For one specified state i of A, the rest B has energy E_total − Eᵢ. Every allowed arrangement of B gives a different state of the pair. Assume weak coupling so the energies add.",
+        "现在只观察一小部分 A。指定 A 的一个态 i 后，其余部分 B 只能有能量 E_total − Eᵢ。B 的每种允许安排都给整体提供一个不同状态。这里假设耦合弱，能量可以相加。",
+        "P_A(i) = Ω_B(E_total − Eᵢ) / Ω_total"
+      ],
+      [
+        "If grouping all A states of a given energy, multiply by their count Ω_A. A split of energy can be more likely than another even when the full microscopic states are equally likely. This counting leads to the canonical ensemble.",
+        "若把 A 中某个能量的态合为一组，还要乘组内态数 Ω_A。即使整体微观态等可能，不同的能量分配也可有不同概率。这一步引向正则系综。",
+        "P(E_A) ∝ Ω_A(E_A) Ω_B(E_total − E_A)"
+      ]
+    ],
+    "quiz": [
+      "Two groups have 2 × 6 and 3 × 5 joint states. Which energy split is more likely?",
+      "两种能量分配分别有 2 × 6 与 3 × 5 个联合态，哪种更可能？",
+      "3 × 5",
+      "2 × 6",
+      "Count pairs by multiplication. The probabilities are 15/27 and 12/27 if these are the only two groups.",
+      "联合态数按乘法计算。若只有这两组，它们对应的概率分别是 15/27 与 12/27。"
+    ],
+    "extra": [
+      "6.4",
+      "0.8"
+    ]
+  },
+  "9.3": {
+    "title": [
+      "Why is the entropy slope an inverse temperature?",
+      "为什么熵的斜率是温度的倒数？"
+    ],
+    "steps": [
+      [
+        "To read the slopes of S, first isolate dS in the fundamental relation. Here μ is per particle, and the energy E of an isolated system is its internal energy.",
+        "要读出 S 的各个斜率，先从基本关系中单独解出 dS。这里 μ 按单个粒子计，孤立系统能量 E 就是内能。",
+        "dE = T dS − p dV + μ dN ˑ dS = dE/T + (p/T) dV − (μ/T) dN"
+      ],
+      [
+        "Fix V and N. A small energy gain dE then increases entropy by dE/T. If two systems exchange energy, the colder one has a steeper slope. Energy flowing toward it raises total entropy.",
+        "固定 V、N，能量增加 dE 时熵增加 dE/T。两系统交换能量时，较冷一方的熵斜率更大。能量流向它会让总熵增加。",
+        "(∂S/∂E)ᵥ,ₙ = 1/T ˑ dS_total = (1/T_A − 1/T_B) dE_A"
+      ],
+      [
+        "For a large monatomic ideal gas the accessible momentum region has 3N dimensions and radius proportional to √E. Its volume scales as E^(3N/2). A thin shell changes the exponent by one, negligible here at leading order. The positions supply Vᴺ.",
+        "大单原子理想气体的动量空间有 3N 维，可达球半径正比于 √E，体积正比于 E^(3N/2)。薄能壳会让指数差一，在此只取大 N 主导项。位置部分给出 Vᴺ。",
+        "S ≈ const + Nk ln(V/V₀) + (3Nk/2) ln(E/E₀)"
+      ],
+      [
+        "Differentiate one variable at a time. The reference scales V₀ and E₀ disappear. The two slopes give the energy and equation of state independently.",
+        "每次只对一个变量求导。参考尺度 V₀、E₀ 随求导消失。两个斜率分别给出能量与状态方程。",
+        "1/T ≈ 3Nk/(2E)   ⇒   E ≈ 3NkT/2 ˑ p/T = Nk/V   ⇒   pV = NkT"
+      ]
+    ],
+    "quiz": [
+      "At fixed V,N, doubling the entropy slope does what to T?",
+      "定 V、N 时熵对能量的斜率翻倍，T 怎样变？",
+      "Halves^减半",
+      "Doubles^翻倍",
+      "The slope is 1/T. Inverting twice the slope gives half the temperature.",
+      "斜率是 1/T。斜率翻倍后取倒数，温度减半。"
+    ],
+    "extra": [
+      "2.1",
+      "6.4"
+    ]
+  },
+  "9.4": {
+    "title": [
+      "Why is the canonical weight exponential?",
+      "正则分布为什么是指数形式？"
+    ],
+    "steps": [
+      [
+        "A small system at fixed N,V can exchange energy with a much larger reservoir. Treat the pair as isolated. If the system occupies a specific state i, the reservoir must carry the remaining energy. More reservoir states mean a more likely i.",
+        "定 N、V 的小系统能与大热源交换能量。把两者合在一起看成孤立系。若小系统处于指定的态 i，热源只能拥有余下能量。可配合的热源态越多，i 就越可能。",
+        "Pᵢ ∝ Ω_R(E_total − Eᵢ) ˑ ln Ω_R = S_R/k"
+      ],
+      [
+        "The large reservoir changes temperature very little. Approximate its entropy by its tangent line. The energy change is −Eᵢ and the slope at fixed volume and particle number is 1/T.",
+        "大热源温度几乎不变，用切线近似它的熵。热源能量变化为 −Eᵢ，固定体积和粒子数时的斜率为 1/T。",
+        "S_R(E_total − Eᵢ) ≈ S_R(E_total) − Eᵢ/T"
+      ],
+      [
+        "Divide by k and exponentiate to get the state count back. The first factor is common to every i and disappears on normalization. This gives the probability of one complete microstate.",
+        "除以 k 再取指数还原态数。第一项产生的因子对所有 i 相同，归一化时抵消。这样得到一个完整微观态的概率。",
+        "Ω_R ∝ e^(−Eᵢ/kT) ˑ Z = Σᵢ e^(−βEᵢ),   Pᵢ = e^(−βEᵢ)/Z"
+      ],
+      [
+        "At fixed N,V the energies are fixed while β changes the weights. Differentiate term by term. Dividing by Z changes the weights to probabilities, just as for Z₁ in 7.1.",
+        "固定 N、V 时能级不变，改变 β 会改变权重。逐项求导，再除以 Z 把权重换成概率，与 7.1 节的 Z₁ 做法一样。",
+        "∂Z/∂β = −Σᵢ Eᵢ e^(−βEᵢ) ˑ −∂ ln Z/∂β = Σᵢ Eᵢ Pᵢ = U"
+      ]
+    ],
+    "quiz": [
+      "Two single states differ by ΔE = kT ln 3. What is P_high/P_low?",
+      "两个单独的态能量相差 kT ln 3，高能态与低能态概率之比是多少？",
+      "1/3",
+      "3",
+      "Take the ratio to cancel Z. The reservoir loses energy when the system goes up, so the exponent is −ln 3.",
+      "相除消去 Z。小系统能量上升时热源失去能量，因此指数为 −ln 3。"
+    ],
+    "extra": [
+      "9.2",
+      "9.3",
+      "0.7"
+    ]
+  },
+  "9.5": {
+    "title": [
+      "How does the whiteboard turn d ln Z into entropy?",
+      "白板怎样把 d ln Z 凑成熵的微分？"
+    ],
+    "steps": [
+      [
+        "Follow the 7 December board. Hold N fixed. Write y for any adjustable external parameter. Y is the coefficient of dy in the work done on the system. For volume work take y = V and Y = −p. The goal is to reproduce the right side of the entropy equation from ln Z.",
+        "沿 12 月 7 日白板的思路，固定 N。用 y 表示可调的外参量，Y 是外界做功中 dy 前的系数。体积功对应 y = V、Y = −p。目标是从 ln Z 凑出熵微分的右侧。",
+        "dU = T dS + Y dy ˑ dS/k = β dU − βY dy,   β = 1/(kT)"
+      ],
+      [
+        "Find the two slopes of ln Z. At fixed y, differentiating the weight with respect to β brings down −Eᵢ. At fixed β, changing y moves the energy levels. The chain rule brings down −β ∂Eᵢ/∂y. Their average defines Y.",
+        "先求 ln Z 的两个斜率。固定 y 对 β 求导，权重前带出 −Eᵢ。固定 β 改变 y，能级本身会动。链式法则带出 −β ∂Eᵢ/∂y。各态的能级斜率取平均就是 Y。",
+        "(∂ ln Z/∂β)ᵧ = −U ˑ (∂ ln Z/∂y)ᵦ = −β Σᵢ Pᵢ(∂Eᵢ/∂y) = −βY"
+      ],
+      [
+        "Assemble the total differential. Compare with the goal. Both lines already contain −βY dy. The only obstacle is that we have −U dβ where we want +β dU.",
+        "写出全微分，再与目标式逐项对照。两边都已有 −βY dy。唯一差别是手中有 −U dβ，而想要的是 +β dU。",
+        "d ln Z = −U dβ − βY dy ˑ dS/k = β dU − βY dy"
+      ],
+      [
+        "What can cancel −U dβ and leave β dU in one move? Expand the product βU. Adding its differential to d ln Z cancels the two terms in dβ. This is the reason for introducing that product.",
+        "怎样一次消去 −U dβ 又留下 β dU？展开乘积 βU。将乘积的微分加到 d ln Z 上，两项 dβ 正好抵消。这就是引入该乘积的原因。",
+        "d(βU) = U dβ + β dU ˑ d ln Z + d(βU) = −U dβ − βY dy + U dβ + β dU ˑ = β dU − βY dy = dS/k"
+      ],
+      [
+        "Equal differentials determine the functions up to a constant. Fix the constant by the usual statistical normalization, for which one certain state has zero entropy. Multiply by k and use kβ = 1/T. The U terms cancel in F.",
+        "微分相等说明两个函数相差常数。取统计熵的常用基准，唯一确定态的熵为零，从而确定常数。乘回 k，代入 kβ = 1/T。在 F 中两项 U 也抵消。",
+        "S = k(ln Z + βU) = k ln Z + U/T ˑ F = U − TS = −kT ln Z"
+      ],
+      [
+        "Check independently from probabilities. Since ln Z has no state label it comes out of the sum. For two equal-probability states the result must be k ln 2, even if both energies are shifted by a constant.",
+        "再用概率独立核验。ln Z 不带态标号，可以提到求和号外。若两态等概率，即使能量整体平移，熵也应为 k ln 2。",
+        "−k Σᵢ Pᵢ ln Pᵢ = kβ Σᵢ Pᵢ Eᵢ + k ln Z Σᵢ Pᵢ ˑ = kβU + k ln Z"
+      ]
+    ],
+    "quiz": [
+      "To turn −U dβ into +β dU, what must be added to d ln Z?",
+      "为了把 −U dβ 换成 +β dU，应给 d ln Z 加上什么？",
+      "d(βU)",
+      "β dU",
+      "Adding only β dU leaves −U dβ behind. The complete product differential contributes exactly the missing +U dβ as well.",
+      "若只加 β dU，原来的 −U dβ 还在。完整乘积微分还会提供恰好缺少的 +U dβ。"
+    ],
+    "extra": [
+      "0.5",
+      "0.7",
+      "9.4"
+    ]
+  },
+  "9.5a": {
+    "title": [
+      "Why does the second derivative measure a fluctuation?",
+      "为什么二阶导数会给出涨落？"
+    ],
+    "steps": [
+      [
+        "Hold N and V fixed. Use a prime for a derivative with respect to β. Each differentiation of exp(−βEᵢ) multiplies the term by −Eᵢ. The second differentiation therefore gives the raw second moment after normalization.",
+        "固定 N、V，用撇号表示对 β 求导。每对 exp(−βEᵢ) 求一次导，就乘一次 −Eᵢ。因此求两次导再归一化得到原始二阶矩。",
+        "Z′/Z = −⟨E⟩,   Z″/Z = ⟨E²⟩"
+      ],
+      [
+        "Now differentiate ln Z twice. The first derivative is a quotient. The derivative of its denominator is exactly what subtracts the square of the mean. This converts the second moment into the variance.",
+        "再对 ln Z 连求两次导。一阶导数是一个商，对分母求导产生的项恰好减去均值的平方。这样二阶矩就变成了方差。",
+        "(ln Z)″ = (Z″ Z − Z′²)/Z² ˑ = Z″/Z − (Z′/Z)² = ⟨E²⟩ − U²"
+      ],
+      [
+        "Since (ln Z)′ = −U, the same quantity is −∂U/∂β. To introduce heat capacity, change the differentiation variable to T. The derivative of T = 1/(kβ) is negative and cancels the leading minus sign.",
+        "由于 (ln Z)′ = −U，同一个量也等于 −∂U/∂β。为引入热容，把求导变量换成 T。由 T = 1/(kβ) 求导出现负号，恰好抵消前面的负号。",
+        "dT/dβ = −1/(kβ²) = −kT² ˑ Var(E) = −(∂U/∂T)ᵥ,ₙ dT/dβ = kT²Cᵥ"
+      ],
+      [
+        "The units are J². The standard deviation is its square root, in J. For ordinary extensive U and Cᵥ at fixed density, the relative width typically falls as 1/√N away from critical points.",
+        "方差单位为 J²，开平方得到单位为 J 的标准差。密度固定、远离临界点且 U、Cᵥ 都是普通广延量时，相对宽度通常按 1/√N 下降。",
+        "σ_E = √(kT²Cᵥ) ˑ σ_E/|U| ∝ 1/√N"
+      ]
+    ],
+    "quiz": [
+      "Which expression gives ⟨E²⟩ before subtracting U²?",
+      "尚未减去 U² 时，哪个表达式给出 ⟨E²⟩？",
+      "Z″/Z",
+      "(ln Z)″",
+      "The logarithm supplies the subtraction through the quotient rule. Z″/Z retains the full second moment.",
+      "对数通过商法则带来减项。Z″/Z 仍保留完整的二阶矩。"
+    ],
+    "extra": [
+      "0.8",
+      "9.4",
+      "0.3"
+    ]
+  },
+  "9.6": {
+    "title": [
+      "What physics is encoded in the second virial coefficient?",
+      "第二维里系数反映了什么物理作用？"
+    ],
+    "steps": [
+      [
+        "Use number density ρ = N/V. Divide pressure by the ideal value ρkT so that the result tends to one as density falls. Write the leading correction as B₂ρ. At low density a given particle is most likely to interact with just one neighbor.",
+        "用数密度 ρ = N/V。将压强除以理想值 ρkT，让密度趋零时比值趋于一。第一项修正写成 B₂ρ。低密度时，一个粒子最可能只和一个邻居发生相互作用。",
+        "p/(ρkT) = 1 + B₂(T)ρ + B₃(T)ρ² + …"
+      ],
+      [
+        "For a classical pair potential φ(r), compare the pair’s Boltzmann weight with the free value one. A shell at separation r contributes volume 4πr²dr. Counting each unordered pair once introduces one half. The pair term of the low-density expansion is shown below.",
+        "对经典两体势能 φ(r)，比较粒子对的玻尔兹曼权重和自由时的权重一。间距 r 附近的球壳贡献体积 4πr²dr。每对只数一次，引入二分之一。低密度展开的二体项如下。",
+        "B₂ = ½ ∫₀^∞ [1 − exp(−φ(r)/kT)] 4πr² dr"
+      ],
+      [
+        "Here is why the pressure formula contains a minus sign and one half. Write f(r) for the excess weight exp(−φ/kT) − 1 and I for its integral over relative position. For one pair, averaging over a large volume gives I/V. There are N(N−1)/2 unordered pairs. The leading connected pair contribution to ln Z is their sum. Independent repetitions factor out of the logarithm.",
+        "压强公式中的负号和二分之一从何而来？把多出的权重 exp(−φ/kT) − 1 记作 f(r)，它对相对位置的积分记作 I。在大体积中对一对粒子取平均得到 I/V。无序粒子对有 N(N−1)/2 个。对 ln Z 作低密度展开时，首项相连的二体贡献就是它们的和，独立重复组合在取对数时相消。",
+        "I = ∫ f(r) d³r ˑ ln Z ≈ ln Z_ideal + N(N − 1)I/(2V)"
+      ],
+      [
+        "At fixed temperature I is independent of V in the bulk limit. Differentiate 1/V to find a negative sign. Replace N(N−1) by N² for a large sample and compare coefficients.",
+        "在大体积极限下，定温时 I 与 V 无关。对 1/V 求导产生负号。对大样品把 N(N−1) 近似为 N²，再比较系数。",
+        "p = kT(∂ ln Z/∂V)ₜ,ₙ ≈ kT[ρ − ρ²I/2] ˑ B₂ = −I/2"
+      ],
+      [
+        "Test a hard sphere of diameter d. No centers can be closer than d. The weight there is zero. With no attraction outside, the bracket is zero beyond d. Repulsion therefore raises pressure. Attraction makes the weight larger than one and reduces B₂.",
+        "用直径 d 的硬球检验。球心距离不能小于 d，这一区域的权重为零。若外部没有吸引，d 以外方括号为零。因此排斥提高压强。吸引使权重大于一，会减小 B₂。",
+        "B₂,hard = 2π ∫₀ᵈ r² dr = 2πd³/3"
+      ],
+      [
+        "Recover the same competition in the van der Waals model. Use a and b per particle here. Expand the denominator to first order in bρ, then read the coefficient of ρ. For molar density use R and molar parameters throughout.",
+        "再从范德瓦耳斯模型看两项竞争。这里 a、b 按粒子计。按 bρ 将分母的倒数展开到一阶，再读出 ρ 的系数。若用摩尔密度，须统一换成 R 和摩尔参数。",
+        "p = ρkT/(1 − bρ) − aρ² ˑ p/(ρkT) ≈ 1 + [b − a/(kT)]ρ ˑ B₂ = b − a/(kT)"
+      ]
+    ],
+    "quiz": [
+      "At B₂ = 0 does the gas obey the ideal law at every density?",
+      "B₂ = 0 就意味着气体在所有密度下都满足理想定律吗？",
+      "No^不意味着",
+      "Yes^意味着",
+      "Only the first correction has vanished. Terms involving B₃ and higher coefficients may matter at larger density.",
+      "消失的只是第一项修正。在更高密度下，含 B₃ 的项及更高项仍可能重要。"
+    ],
+    "extra": [
+      "7.2",
+      "3.5"
+    ]
+  },
+  "9.10": {
+    "title": [
+      "Why does the weight involve E − μN?",
+      "巨正则权重里为什么出现 E − μN？"
+    ],
+    "steps": [
+      [
+        "The reservoir can now exchange particles as well as energy. If the system gains E and N, the reservoir loses both. Use the reservoir entropy slopes at fixed volume. Notice the two minus signs in the particle contribution.",
+        "储库现在既能交换能量也能交换粒子。若系统获得 E 与 N，储库就分别减少这些量。用储库定容时的熵斜率，注意粒子项出现两个负号。",
+        "ΔS_R ≈ (1/T)(−E) + (−μ/T)(−N) ˑ = −(E − μN)/T"
+      ],
+      [
+        "As in the canonical case, the number of reservoir states is proportional to exp(ΔS_R/k). A complete label now contains both N and the state s in that N-particle sector. Sum over both labels to normalize.",
+        "与正则情形一样，储库态数正比于 exp(ΔS_R/k)。现在完整标号既含 N，又含这个粒子数下的状态 s。要对两者求和才能归一化。",
+        "Ξ = Σ_N Σₛ exp[−β(E_Ns − μN)] ˑ P_Ns = exp[−β(E_Ns − μN)] / Ξ"
+      ],
+      [
+        "Write α = −βμ as on the board. Treat α,β and V as independent variables. Differentiating a term in α brings down −N. Differentiating in β at fixed α brings down −E. Divide by Ξ in both cases.",
+        "按板书写 α = −βμ，把 α、β、V 作为独立变量。对 α 求导带出 −N。固定 α 对 β 求导带出 −E。两种情况都除以 Ξ。",
+        "⟨N⟩ = −(∂ ln Ξ/∂α)ᵦ,ᵥ ˑ U = −(∂ ln Ξ/∂β)ₐ,ᵥ"
+      ],
+      [
+        "If the question holds μ fixed instead, keep the bracket E − μN intact during differentiation. The result is shifted. Writing the fixed variable prevents a common error.",
+        "若题目改成固定 μ，求导时要保留整个括号 E − μN，结果就多出一项。写明固定哪个变量能避免这个常见错误。",
+        "−(∂ ln Ξ/∂β)μ,V = U − μ⟨N⟩"
+      ]
+    ],
+    "quiz": [
+      "With β fixed, what happens to the relative weight for adding one particle of energy ε when μ increases?",
+      "β 固定，μ 增大时，增加一个能量为 ε 的粒子的相对权重怎么变？",
+      "Increases^增大",
+      "Decreases^减小",
+      "The new-to-old weight ratio is exp[β(μ − ε)]. Raising μ increases the exponent.",
+      "新旧权重之比为 exp[β(μ − ε)]。μ 上升使指数增大。"
+    ],
+    "extra": [
+      "9.3",
+      "9.4"
+    ]
+  },
+  "9.11": {
+    "title": [
+      "How do two product differentials recover the grand canonical entropy?",
+      "巨正则系综的熵为什么要凑两个乘积微分？"
+    ],
+    "steps": [
+      [
+        "Follow the 10 December board. N varies between microscopic states. Write M = ⟨N⟩ for its mean so we can distinguish a state label from the variable in the thermodynamic equation. The coefficient Y of dy equals −p when y = V.",
+        "跟着 12 月 10 日白板推。不同微观态的 N 可以不同。暂记平均数 M = ⟨N⟩，便于区分态标号和热力学方程里的变量。y = V 时，dy 的系数 Y 就是 −p。",
+        "dU = T dS + Y dy + μ dM ˑ dS/k = β dU − βY dy + α dM,   α = −βμ"
+      ],
+      [
+        "Start with the normalized weights from 9.10. The three derivatives of ln Ξ supply −U, −M and −βY. For the last derivative, each weight contributes −β times its energy slope in y. Assemble all three terms.",
+        "从 9.10 节归一化的权重出发。ln Ξ 的三个偏导分别给出 −U、−M、−βY。最后一项来自每个权重对 y 求导带出 −β 倍能级斜率。把三项合起来。",
+        "d ln Ξ = −U dβ − M dα − βY dy"
+      ],
+      [
+        "The work term already matches. To get β dU, add d(βU). To get α dM, add d(αM). Write out both products before cancelling anything. In particular α varies independently of β in this calculation.",
+        "功的那项已经吻合。想得到 β dU，就加 d(βU)。想得到 α dM，就加 d(αM)。先完整写出两个乘积再消项，尤其注意这里 α 和 β 作为独立变量变化。",
+        "d(βU) = U dβ + β dU ˑ d(αM) = M dα + α dM"
+      ],
+      [
+        "Add the three lines. The U dβ terms cancel each other, and so do the M dα terms. Read the result against the target equation in the first step.",
+        "将三式相加。两项 U dβ 互相抵消，两项 M dα 也互相抵消。把剩下的项与第一步的目标式逐项对照。",
+        "d(ln Ξ + βU + αM) ˑ = β dU − βY dy + α dM = dS/k"
+      ],
+      [
+        "With the usual entropy reference, integrate and replace α,β. The plus sign on αM becomes a minus on μM because α = −βμ. Now replace M by the full mean symbol.",
+        "按通常的熵基准积分，再代回 α、β。αM 前是加号，换成 μM 后变减号，因为 α = −βμ。最后把 M 换回完整的均值记号。",
+        "S/k = ln Ξ + βU + αM ˑ S = k ln Ξ + (U − μ⟨N⟩)/T"
+      ],
+      [
+        "Check with the grand potential. In J the terms involving U and μ must cancel. For a homogeneous bulk system J = −pV, so this derivation also gives pressure directly from the state sum.",
+        "用巨热力学势核验。J 中的 U 项和 μ 项都必须抵消。对均匀体相有 J = −pV，因此这条推导也能从态求和直接给出压强。",
+        "J = U − TS − μ⟨N⟩ = −kT ln Ξ ˑ pV = kT ln Ξ"
+      ],
+      [
+        "One more check is to retain only one N in the sum. Its particle weight factors out. The two terms containing μ cancel and the canonical entropy is recovered.",
+        "再做一次检查，只保留一个固定的 N。与粒子数有关的权重能提到求和号外。两个含 μ 的项抵消，回到正则熵。",
+        "Ξ_fixed = e^(βμN) Z_N ˑ S = k ln Z_N + U/T"
+      ]
+    ],
+    "quiz": [
+      "Which sign belongs to μ⟨N⟩/T in S?",
+      "S 中 μ⟨N⟩/T 前应取什么符号？",
+      "−",
+      "+",
+      "The particle contribution starts as +kα⟨N⟩. Inserting α = −μ/(kT) leaves −μ⟨N⟩/T. If the sign were positive, J would retain a particle term.",
+      "粒子项起初是 +kα⟨N⟩。代入 α = −μ/(kT) 后得到 −μ⟨N⟩/T。若误写为正，J 中就会留下粒子项。"
+    ],
+    "extra": [
+      "0.5",
+      "9.5",
+      "9.10"
+    ]
+  },
+  "9.11a": {
+    "title": [
+      "How is number fluctuation related to compressibility?",
+      "粒子数涨落怎么联系到压缩系数？"
+    ],
+    "steps": [
+      [
+        "Let primes denote α derivatives at fixed β,V. Each derivative of the grand weight supplies −N. Dividing by Ξ gives the first two raw moments with alternating signs.",
+        "用撇号表示固定 β、V 时对 α 求导。巨正则权重每求一次导就乘一次 −N。除以 Ξ 后得到带交替符号的一阶矩和二阶矩。",
+        "Ξ′/Ξ = −⟨N⟩,   Ξ″/Ξ = ⟨N²⟩"
+      ],
+      [
+        "Differentiate the quotient Ξ′/Ξ. The subtraction cancels the square of the mean. At fixed T, α = −μ/(kT), so dμ/dα = −kT. This cancels the minus sign from the first derivative.",
+        "对商 Ξ′/Ξ 求导。减项扣除均值的平方。固定 T 时有 α = −μ/(kT)，所以 dμ/dα = −kT，正好消去一阶导数的负号。",
+        "Var(N) = (ln Ξ)″ = −∂⟨N⟩/∂α ˑ = kT(∂⟨N⟩/∂μ)ₜ,ᵥ"
+      ],
+      [
+        "For a uniform one-component phase put ρ = ⟨N⟩/V. At fixed T we have dp = ρ dμ. Compression at fixed particle count gives dρ/ρ = −dV/V = κₜ dp. Combine these equilibrium response relations.",
+        "对单组分均匀相，记 ρ = ⟨N⟩/V。定温下 dp = ρ dμ。定粒子数压缩时 dρ/ρ = −dV/V = κₜ dp。把两个平衡响应关系连起来。",
+        "(∂ρ/∂μ)ₜ = (ρκₜ)ρ ˑ Var(N) = kTVρ²κₜ"
+      ],
+      [
+        "Divide by the square of the mean. In an ideal classical gas κₜ = 1/p = 1/(ρkT). The variance equals the mean. Large compressibility near a critical point can enhance fluctuations.",
+        "除以均值的平方。经典理想气体有 κₜ = 1/p = 1/(ρkT)，方差等于均值。临界点附近压缩系数很大，涨落可能增强。",
+        "Var(N)/⟨N⟩² = kTκₜ/V ˑ σ_N/⟨N⟩ = 1/√⟨N⟩   (ideal gas)"
+      ]
+    ],
+    "quiz": [
+      "For an ideal gas with mean count 10,000, what is the relative standard deviation?",
+      "理想气体平均粒子数为 10000，相对标准差是多少？",
+      "1%",
+      "0.01%",
+      "The variance is 10,000 and its square root is 100. Divide 100 by 10,000. The smaller answer uses the squared relative width.",
+      "方差为 10000，开平方得 100。用 100 除以 10000。较小的选项算成了相对宽度的平方。"
+    ],
+    "extra": [
+      "9.5a",
+      "9.10",
+      "1.3a"
+    ]
+  },
+  "9.12": {
+    "title": [
+      "How do both quantum distributions come from one sum?",
+      "两种量子分布怎样从同一个求和式推出？"
+    ],
+    "steps": [
+      [
+        "For independent single-particle states the total energy and particle number are sums of contributions. The exponential turns these sums into a product. In a grand ensemble we can sum the occupation of each state separately. Denote one state’s weight ratio by x.",
+        "独立单粒子态的总能量和总粒子数都是逐态相加。指数把和变成积。巨正则系综允许对各态占据数独立求和。用 x 记某一个态的相邻权重比。",
+        "x = exp[−β(ε − μ)] ˑ Ξ₁ = Σⱼ xʲ,   P(j) = xʲ/Ξ₁"
+      ],
+      [
+        "The mean occupation requires j in the numerator. Differentiating xʲ gives jx^(j−1), so multiply by x to restore the missing power. Divide by the state sum to normalize.",
+        "求平均占据数，分子中需要 j。对 xʲ 求导得到 jx^(j−1)，乘回 x 补上少的一次幂，再除以单态求和做归一化。",
+        "⟨j⟩ = Σⱼ jxʲ/Ξ₁ = x Ξ₁′/Ξ₁ = x d ln Ξ₁/dx"
+      ],
+      [
+        "For a Fermi state the allowed occupations are zero or one. Differentiate ln(1 + x). Divide numerator and denominator by x to recover the usual formula.",
+        "费米态只允许零个或一个粒子。对 ln(1 + x) 求导。最后分子分母同除以 x，恢复常用公式。",
+        "Ξ_F = 1 + x ˑ f_F = x/(1 + x) = 1/[exp(β(ε − μ)) + 1]"
+      ],
+      [
+        "For a Bose state allow all nonnegative integers. Subtract x times the series from itself. When x \u003c 1 the remaining tail tends to zero, leaving one. Differentiate −ln(1 − x).",
+        "玻色态允许所有非负整数。用原级数减去自身的 x 倍。若 x \u003c 1，末端余项趋零，只剩一。再对 −ln(1 − x) 求导。",
+        "Ξ_B = 1 + x + x² + … = 1/(1 − x) ˑ f_B = x/(1 − x) = 1/[exp(β(ε − μ)) − 1]"
+      ],
+      [
+        "At x = 1/2 the means are 1/3 and 1. When x is very small both are near x. This is the same classical limit derived by counting occupations in Chapter 6.",
+        "x = 1/2 时，两种均值分别是 1/3 和 1。x 很小时，两者都接近 x。这与第六章从占据数计数得到的经典极限一致。"
+      ]
+    ],
+    "quiz": [
+      "If a single state has a mean occupation of 4, can it be a complete Fermi state?",
+      "某单态平均占据数为 4，能是一个完整的费米态吗？",
+      "No^不能",
+      "Yes^能",
+      "A Fermi state has mean at most one. A Bose state with x = 0.8 gives 0.8/(1 − 0.8) = 4. A whole degenerate level could include several different Fermi states.",
+      "单个费米态的均值不超过一。玻色态取 x = 0.8 时有 0.8/(1 − 0.8) = 4。整个简并能级则可能包含多个不同费米态。"
+    ],
+    "extra": [
+      "9.10",
+      "6.7",
+      "0.7"
+    ]
+  }
+};
+
+    // Keep the mathematical lines shared. The narration on either side of a line
+    // is always an English/Chinese pair, just like the main course.
+    function reasonMath(source){
+      if(!source)return '';
+      const rows=source.split(' ˑ ').map(line=>{
+        const math=safeText(line)
+          .replace(/\^\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'<sup>$1</sup>')
+          .replace(/\b([QT])([hc])\b/g,'$1<sub>$2</sub>').replaceAll('^∞','<sup>∞</sup>')
+          .replace(/_([0-9a-zA-Z]+(?:,max)?)/g,'<sub>$1</sub>')
+          .replaceAll('T𝚌','T<sub>c</sub>').replaceAll('Tₕ','T<sub>h</sub>')
+          .replace(/(ε|p|T)F\b/g,'$1<sub>F</sub>')
+          .replaceAll(')ₐ,ᵥ',')<sub>α,V</sub>').replaceAll(')ᵦ,ᵥ',')<sub>β,V</sub>')
+          .replaceAll(')μ,V',')<sub>μ,V</sub>').replaceAll(')ᵦ',')<sub>β</sub>')
+          .replaceAll(')ₜ,ₙ',')<sub>T,N</sub>').replaceAll(')ᵥ,ₙ',')<sub>V,N</sub>');
+        return '<div>'+math+'</div>';
+      });
+      return '<div class="reasonMath" dir="ltr">'+rows.join('')+'</div>';
+    }
+    const tipLabel=(en,zh)=>'<span lang="en">'+safeText(en)+'</span> <span class="zhMatch" lang="zh-CN">'+safeText(zh)+'</span>';
+    function reasonRow(row,index){
+      return '<li class="reasonRow" data-section="line" tabindex="-1"><span class="reasonNumber" aria-hidden="true">'+
+        String(index+1).padStart(2,'0')+'</span><p>'+pair(row,'reasoning')+'</p>'+reasonMath(row[2])+'</li>';
+    }
+    function recallLesson(id){
+      const u=course[courseIds.get(id)];
+      return '<div class="recallBody"><p>'+pair(u.concept,'recallConcept')+'</p>'+
+        '<div class="reasonMath">'+pair(u.equation,'recallEquation')+'</div>'+
+        '<p>'+pair(u.rule,'recallRule')+'</p>'+
+        '<details class="insideRecall"><summary>'+tipLabel('Why does this work?','看看它的推导')+
+        '</summary><ol class="reasonList">'+explanations[id].steps.map(reasonRow).join('')+'</ol></details></div>';
+    }
+    function conceptTrial(id){
+      const q=explanations[id].quiz;
+      // Stable order when switching layouts. Vary the position across lessons.
+      const order=((courseIds.get(id)*37+11)%71)<35?[0,1]:[1,0];
+      return '<section class="trial" data-section="predict">'+
+        '<div class="lessonTag">'+tipLabel('Change one condition','换个条件想一想')+'</div>'+
+        '<p class="trialQuestion">'+pair(q,'reasonQuestion')+'</p>'+
+        '<div class="trialOptions">'+order.map((v,i)=>
+          '<button type="button" data-test-reason="'+v+'" aria-pressed="false"><b>'+['A','B'][i]+'</b>'+
+          pair(q[v+2].split('^'),'reasonChoice')+'</button>').join('')+'</div>'+
+        '<div class="trialReply" aria-live="polite"></div>'+
+        '<button type="button" data-reason-action="retry" hidden>'+tipLabel('Try again','再想一次')+'</button></section>';
+    }
+    function explainLesson(u){
+      const d=explanations[u.id],total=d.steps.length;
+      const refs=d.extra.map(id=>{
+        const prev=course[courseIds.get(id)];
+        return '<details class="recall" data-recall="'+id+'"><summary><b>'+id+'</b>'+
+          tipLabel(prev.title[0],prev.title[1])+'</summary></details>';
+      });
+      return '<section class="depth reasoning" data-why="'+u.id+'">'+
+        '<div class="reasonBar"><div class="lessonTag">'+tipLabel('Derivation','逐步推导')+'</div>'+
+        '<button type="button" data-reason-action="guide" aria-pressed="false">'+tipLabel('One step at a time','分步跟学')+'</button></div>'+
+        '<h2>'+pair(d.title,'reasonTitle')+'</h2>'+
+        (refs.length?'<div class="recallBox"><div class="recallLabel">'+tipLabel('Need a reminder?','原地复习前置知识')+'</div>'+refs.join('')+'</div>':'')+
+        '<ol class="reasonList primaryReason">'+d.steps.map(reasonRow).join('')+'</ol>'+
+        '<div class="guideBar" hidden><button type="button" data-reason-action="continue"></button>'+
+        '<button type="button" data-reason-action="all">'+tipLabel('Read all','展开全文')+'</button></div>'+
+        conceptTrial(u.id)+'</section>';
+    }
+    function showExtent(section,count,follow){
+      const rows=section.querySelectorAll('.primaryReason > li'),n=rows.length;
+      const guide=count<n,top=section.querySelector('[data-reason-action="guide"]');
+      rows.forEach((r,i)=>{r.hidden=i>=count});
+      section.dataset.visible=String(count);
+      section.querySelector('.guideBar').hidden=!guide;
+      section.querySelector('.trial').hidden=guide;
+      top.setAttribute('aria-pressed',String(guide));
+      top.innerHTML=guide?tipLabel('Show all','一次展开'):tipLabel('One step at a time','分步跟学');
+      if(guide)section.querySelector('[data-reason-action="continue"]').innerHTML=
+        tipLabel('Next step','下一步')+' <b>'+(count+1)+' / '+n+' →</b>';
+      if(follow){
+        const target=rows[count-1];
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start',behavior:'instant'});
+      }
+      refreshLocation();
+    }
+    function reasonAction(button){
+      const section=button.closest('.reasoning');
+      if(!section)return;
+      const action=button.dataset.reasonAction;
+      if(action==='guide'||action==='continue'||action==='all'){
+        const n=explanations[section.dataset.why].steps.length;
+        const count=Number(section.dataset.visible||n);
+        const next=action==='continue'?Math.min(count+1,n):action==='guide'&&count===n?1:n;
+        showExtent(section,next,action==='continue');
+        return;
+      }
+      if(action!=='retry'&&button.dataset.testReason===undefined)return;
+      const q=explanations[section.dataset.why].quiz;
+      const trial=section.querySelector('.trial'),reply=trial.querySelector('.trialReply');
+      const correct=button.dataset.testReason==='0',reset=action==='retry';
+      const choices=trial.querySelectorAll('[data-test-reason]');
+      choices.forEach(b=>{
+        b.setAttribute('aria-pressed',String(b===button));
+        b.classList.toggle('missed',b===button&&!correct);
+      });
+      trial.querySelector('[data-reason-action="retry"]').hidden=reset;
+      reply.innerHTML=reset?'':'<b>'+(correct?tipLabel('Correct','推对了'):tipLabel('Check this step','再看这一步'))+'</b>'+
+        '<p>'+pair(q.slice(4),'reasonFeedback')+'</p>';
+      if(reset)choices[0].focus({preventScroll:true});
+      if(!reset&&reply.getBoundingClientRect().bottom>window.innerHeight-82)
+        trial.scrollIntoView({block:'start',behavior:'instant'});
+      refreshLocation();
+    }
+    courseRoot.addEventListener('toggle',ev=>{
+      const panel=ev.target;
+      if(panel.matches?.('details.recall')&&panel.open&&!panel.querySelector('.recallBody'))
+        panel.insertAdjacentHTML('beforeend',recallLesson(panel.dataset.recall));
+      if(panel.closest?.('.reasoning'))refreshLocation();
+    },true);
+    courseRoot.addEventListener('click',ev=>{
+      const button=ev.target.closest('button[data-reason-action],button[data-test-reason]');
+      if(button)reasonAction(button);
+    });
+
     const digitalCourse=false;
     const paperCases = [];
     function lessonDrawing(u){
@@ -5109,7 +8088,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     const casesOf=u=>digitalCourse?(paperByLesson[u.id]||[]):[];
     function landmarks(u){
       const parts=[['start','基本概念','Concept']];
-      if(digitalCourse)parts.push(['deep','进阶原理','Theory']);
+      parts.push(['deep','逐步推导','Derivation']);
       if(digitalCourse&&['7.5','7.6'].includes(u.id))parts.push(['timer','555 电路','555']);
       else if(digitalCourse?demos.includes(u.id)||u.id==='6.8':curves[u.id])parts.push(['fig',digitalCourse?'互动电路':'交互图解','Model']);
       parts.push(['method','解题步骤','Method']);
@@ -5179,11 +8158,11 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
           html=landmarks(currentUnit()).map(([key,n,en])=>`<button data-part="${key}"><b>↘</b><span>${n} <small>${en}</small></span></button>`).join('');
         }else if(group==='all'){
           const ordered=term?[...course].sort((a,b)=>{
-            const score=u=>u.id===search.value.trim()?0:compact(u.title.join(' ')).includes(term)?1:casesOf(u).some(c=>compact(c.code)===term)?2:3;
+            const score=u=>u.id===search.value.trim()?0:compact(u.title.join(' ')).includes(term)?1:compact(explanations[u.id].title.join(' ')).includes(term)?2:3;
             return score(a)-score(b);
           }):course;
           for(const u of ordered){
-            const text=compact([u.id,...u.title,chapterName(u),...u.concept,...u.rule,...u.intro,...u.steps.flat(),...(digitalCourse?depth[u.id]:u.equation),...casesOf(u).flatMap(v=>[v.code,...v.prompt])].join(' '));
+            const text=compact([u.id,...u.title,chapterName(u),...u.concept,...u.rule,...u.intro,...u.steps.flat(),...u.equation,...explanations[u.id].title,...explanations[u.id].steps.flat(),...explanations[u.id].quiz,...casesOf(u).flatMap(v=>[v.code,...v.prompt])].join(' '));
             if(!text.includes(term))continue;
             const direct=casesOf(u).find(v=>term&&compact(v.code)===term);
             if(direct){
@@ -5253,10 +8232,12 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
           ${heading(u)}
           <p class="key textBody">${pair(u.concept,'concept')}</p>
           <p class="textBody">${pair(u.intro,'intro')}</p>
+          ${explainLesson(u)}
           <div class="equation">${pair(u.equation,'equation')}</div>
           <p class="principle">${pair(u.rule,'rule')}</p>
           ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${pair(c.title,'graphTitle')}</strong><button class="textLink resetGraph">Reset</button></div><div class="chart"></div>
-            <input type="range" aria-label="${c.xName}" min="${c.min}" max="${c.max}" value="${c.x0}" step="${['0.9','6.5','7.4','7.5','0.8','9.2','6.4','9.5a','9.11a'].includes(u.id)?1:(c.max-c.min>=30?1:0.01)}"/>
+            ${c.other?`<div class="curveKey"><b>${discreteUnits.has(u.id)?"○":"━━"}</b>${safeText(c.yName)}<i>${discreteUnits.has(u.id)?"□":"┄┄"}</i>${safeText(c.otherName)}</div>`:""}
+            <input type="range" aria-label="${c.xName}" min="${c.min}" max="${c.max}" value="${c.x0}" step="${discreteUnits.has(u.id)||c.max-c.min>=30?1:0.01}"/>
             <div class="plotVal" aria-live="polite"></div></div><output>${pair(c.caption,'graph')}</output></div>`:''}
 
           <section class="onPaper"><h2>How to solve <small class="zhMatch inlineZh" lang="zh-CN">解题步骤</small></h2>${writeSteps(u.id)}</section>

@@ -1005,24 +1005,375 @@
     .readPage .textBody .zhMatch{padding-left:9px}}
 </style>
 
+<style>
+/* The same reading shell serves book, single lesson and exam links. */
+body{
+ --base:#f7f9fd;--raised:#fff;--panel:#eff3fa;--soft:#edf6f6;
+ --ink:#172237;--quiet:#46566b;--faint:#728398;--lineInk:#8394a8;--edge:#dbe1eb;
+ --accent:#08776e;--violet:#5859b5;--amber:#9d4c05;--keytext:white;
+ --bar:71px;--gap:clamp(26px,3.5vw,60px);--offset:calc(var(--bar) + 78px);
+}
+body.thermodynamics{--accent:#9f4912;--amber:#9d4c05;--soft:#fff1e9}
+html[data-theme=dark] body{
+ --base:#10141c;--raised:#191f2a;--panel:#1d2531;--soft:#152d30;
+ --ink:#e6ebf3;--quiet:#acbace;--faint:#8192ac;--lineInk:#64758d;--edge:#2b3545;
+ --accent:#6ee1cb;--amber:#ffc084;--violet:#b5a5ff;--keytext:#0e2021
+}
+html[data-theme=dark] body.thermodynamics{--accent:#ffbb84;--amber:#fbc491;--soft:#332921}
+html body{
+ --primary:var(--accent);--primary-foreground:var(--keytext);--primary-soft:var(--soft);
+ --foreground:var(--ink);--text:var(--ink);--muted-foreground:var(--quiet);--text-secondary:var(--quiet);
+ --background:var(--base);--bg:var(--base);--card:var(--raised);--surface:var(--raised);--surface-alt:var(--panel);
+ --border:var(--edge);--border-strong:var(--lineInk);--mint:var(--soft);--pop:var(--amber);--warm:var(--amber);
+ font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+ background:var(--base);color:var(--ink);margin:0;-webkit-font-smoothing:antialiased
+}
+body :is(button,select,input,summary){touch-action:manipulation}
+button{transition:background-color .15s,color .15s}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.42}
+html body .frame{max-width:1520px;width:100%;margin:auto;padding-inline:clamp(20px,3.4vw,62px)}
+html body #mast{position:sticky;top:0;z-index:15;background:var(--base);border-bottom:1px solid var(--edge)}
+#mast .frame{min-height:calc(var(--bar) - 1px);flex-wrap:nowrap;padding-top:0;gap:24px}
+#mast .brand{color:var(--ink);font-size:18px;letter-spacing:.06em;gap:12px;white-space:nowrap;display:flex;align-items:center;text-align:left}
+#mast .brand svg{background:var(--soft);color:var(--accent);border-radius:10px;padding:4px;flex-shrink:0}
+.brandName{display:flex;flex-direction:column;line-height:1.35}
+.brandName small,.outlineTitle,.typeLabel,.sideTitle,.instrumentTop,.paperTag,.lessonId{font:600 11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.1em}
+.brandName small{font-size:10px;letter-spacing:.13em;color:var(--quiet);margin-top:2px}
+#mast nav{gap:26px;align-items:stretch;align-self:stretch;margin:0}
+#mast nav button{display:flex;align-items:center;justify-content:center;letter-spacing:.02em;font-size:14px;font-weight:550;padding:0 2px;white-space:nowrap;border-bottom:2px solid transparent;color:var(--quiet)}
+#mast nav button:hover,#mast nav [aria-current=true]{color:var(--accent)}
+#mast nav [aria-current=true]{border-color:var(--accent)}
+#mast .tools{gap:4px}
+html body #mast .tools button{font-size:13px;white-space:nowrap;background:transparent;border:0;color:var(--quiet);gap:6px;padding:9px;border-radius:8px;font-weight:500}
+html body #mast .tools button:last-child,html body #mast .tools button:hover{background:var(--panel);color:var(--ink)}
+#workspace.frame{padding-block:0 65px;padding-inline:clamp(20px,3.4vw,62px)}
+#tutorialView{display:grid;grid-template-columns:235px minmax(0,1fr) 162px;gap:var(--gap);align-items:start}
+#rail,#outline{position:sticky;top:var(--bar);padding:32px 0 26px;max-height:calc(100dvh - var(--bar));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+#rail{display:block;min-height:calc(100dvh - var(--bar));border-right:1px solid var(--edge);padding:26px 19px 25px 0}
+#rail .row{padding:0 5px;color:var(--quiet);font-size:14px}
+#rail .row strong{font-weight:550}
+#rail .row span{font:12px ui-monospace,monospace}
+.finderButton,.examIndex{display:flex;align-items:center;width:100%;gap:10px;font-size:14px;color:var(--quiet);padding:9px 11px;border-radius:8px}
+.finderButton{border:1px solid var(--edge);background:var(--raised)}
+.finderButton kbd,.examIndex small{margin-left:auto}
+.finderButton kbd{padding:0 5px;border:1px solid var(--edge);background:var(--base);font-size:12px;border-radius:4px}
+.examIndex{color:var(--amber);padding:12px 10px;margin-top:4px;font-weight:560}
+.examIndex:hover,.finderButton:hover,#outline button:hover,.microNav button:hover,.pager button:hover,#phoneNav button:hover{background:var(--panel);color:var(--accent)}
+#rail .outlineTitle{margin:21px 5px 6px}
+.outlineTitle,.sideTitle{color:var(--faint);font-size:11px;letter-spacing:.14em}
+#courseBar{display:block;margin:12px 5px 19px;width:calc(100% - 10px);height:4px;background:var(--panel);border-radius:8px}
+#courseBar::-webkit-progress-bar{background:var(--panel)}
+#courseBar::-webkit-progress-value{background:var(--accent)}
+#rail .chapter,#rail .subunit{padding:10px 7px;gap:11px;font-size:14px;line-height:1.5;align-items:baseline;color:var(--quiet);border-radius:7px}
+#rail .chapter small{font-size:12px;color:var(--faint)}
+#rail .chapter i{font:14px system-ui;color:var(--faint)}
+#rail .chapter.on,#rail .chapter.on small,#rail .subunit.active,#rail .subunit:hover{color:var(--accent)}
+#rail .chapter.on,#rail .chapter:hover{background:none;color:var(--ink)}
+#rail .subunit{padding:8px 7px 8px 13px;font-size:13px;font-weight:480;gap:9px}
+#rail .subunit em{font:12px ui-monospace,monospace;flex:0 0 31px;opacity:.88}
+#rail .subunit:before{display:none}
+#rail .subunit.active{background:var(--soft);box-shadow:inset 2px 0 var(--accent)}
+#rail .subunit.done:after{content:'✓';margin-left:auto;font-size:11px;color:var(--accent)}
+#outline{padding-top:37px}
+.outlineLinks{display:flex;flex-direction:column;border-left:1px solid var(--edge);margin:15px 0 24px 1px}
+#outline button{font-size:13px;padding:8px 12px;line-height:1.65;color:var(--quiet);text-align:left}
+#outline .outlineLinks button{margin-left:-1px;border-left:2px solid transparent}
+#outline .outlineLinks .mark{color:var(--accent);border-color:var(--accent);font-weight:650}
+.sideTitle{border-top:1px solid var(--edge);padding-top:21px;margin-bottom:9px}
+#outline .itemLink{display:flex;justify-content:space-between;color:var(--amber);width:100%;font-family:ui-monospace,monospace;border-radius:6px}
+.pager{margin:18px 0 12px;padding-top:19px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:6px}
+#outline .pager button{flex:auto;padding:5px 3px;border-radius:6px;text-align:center;border:1px solid var(--edge)}
+#phoneNav{display:none}
+.reading{position:relative;min-width:0;width:100%;max-width:835px;margin:0 auto}
+#readStrip{top:var(--bar);background:var(--base);border-radius:0;border:none;box-shadow:none;border-bottom:1px solid var(--edge);height:60px;padding:10px 0;gap:11px;margin-bottom:0}
+#readStrip:after{bottom:-1px;left:0;width:calc(100% * var(--read,0));height:2px}
+#readStrip #partTitle{display:none}
+#readStrip button,#readStrip select#basicJump{font-size:13px;line-height:1.3;font-weight:530;padding:8px;border-radius:6px}
+#readStrip select#basicJump{background:transparent;color:var(--quiet);border:0;padding:7px 0;text-align:left}
+#readStrip option,#readStrip optgroup{background:var(--raised);color:var(--ink)}
+#readStrip .modes{background:var(--raised);border:1px solid var(--edge);border-radius:8px;gap:0;padding:2px;order:3}
+#readStrip .modes button{color:var(--quiet);padding:6px 10px}
+#readStrip .modes button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+#readStrip .where{color:var(--faint);font:12px ui-monospace,monospace;white-space:nowrap}
+#readStrip #helpToggle,#readStrip #readerTop{display:none}
+html body #workspace #tutorialContent{background:transparent;box-shadow:none;border:none;border-radius:0;padding:0;min-width:0}
+.readPage,.readPage :is(.headBlock,.depth,.onPaper,.check,.paperSet,.interactive,.figure,.paperItem,.textPair,.studyTable,[data-section]){scroll-margin-top:var(--offset)!important}
+.readPage+.readPage{padding-top:0;margin-top:70px;border:0}
+.headBlock{padding-top:37px}
+.readPage+.readPage .headBlock{border-top:1px solid var(--lineInk)}
+.headBlock .titles{display:flex;font-size:13px;color:var(--quiet);gap:11px;align-items:center;line-height:1.38}
+html body .headBlock .lessonId,.toCase,.readPage .typeLabel span:first-child,.paperTag span{color:var(--accent);background:none;padding:0;font:650 13px ui-monospace,monospace}
+.headBlock .lessonId:before{content:'SEC. ';opacity:.66}
+.headBlock .divider,.typeLabel i{flex:auto;height:1px;background:var(--edge)}
+.headBlock .toCase,.paperTag span{color:var(--amber)}
+.toCase{padding:6px;font-family:inherit}
+.titleRow{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:20px}
+.chapterMark{width:135px;flex-shrink:0;opacity:.85}
+.readPage .titleRow h1{font-size:clamp(30px,3.15vw,45px);font-weight:710;margin:0;line-height:1.14;letter-spacing:-.036em;max-width:21ch;text-wrap:balance}
+.readPage .titleRow .cnTerm.zhMatch{margin:9px 0 0;font-size:19px;font-weight:500;letter-spacing:.04em}
+.microNav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:19px 0 25px;padding-bottom:19px;border-bottom:1px solid var(--edge)}
+.microNav button,.jumpModel,.readPage .devices button,.endChapter button{color:var(--quiet);font-size:13px;font-weight:550;padding:7px 10px;line-height:1.35;border-radius:7px;background:var(--raised);border:1px solid var(--edge)}
+.microNav button span,.jumpModel{color:var(--accent)}
+.microNav [data-part=timer],.microNav [data-part=fig]{color:var(--accent);background:var(--soft);border:1px solid transparent}
+.readPage p,.readPage .textBody,.readPage .check label .textPair>[lang=en],.readPage .onPaper li{font-size:17px;line-height:1.74;letter-spacing:.001em;margin:17px 0 24px}
+.readPage .key.textBody{font-size:18px;line-height:1.68}
+.readPage .textBody .zhMatch, .readPage .zhMatch{border:none;padding-left:0;color:var(--quiet);font-size:15px;line-height:1.85;margin-top:7px}
+.readPage .textBody .zhMatch{border-left:2px solid var(--edge);padding-left:14px}
+.readPage .principle{padding:16px 19px;background:var(--soft);color:var(--ink);border:0;border-radius:2px 12px 12px 2px;box-shadow:inset 3px 0 var(--accent);margin:17px 0 30px}
+.typeLabel,.paperTag{display:flex;gap:10px;align-items:center;color:var(--accent);margin:0 0 14px}
+.readPage .typeLabel .zhMatch{margin:0;font-size:13px}
+.depth,.paperSet{margin:36px 0 24px}
+.readPage h3,.readPage h2{font-size:23px;line-height:1.37;font-weight:670;margin:28px 0 16px;letter-spacing:-.019em}
+.readPage h3 .zhMatch{font-size:16px;margin-top:3px;line-height:1.53;font-weight:510}
+.readPage .studyTable h3,.readPage .paperItem h3{font-size:19px;line-height:1.55;margin:10px 0}
+.readPage .studyTable .note{font-size:15px}
+.readPage .studyTable{background:transparent;padding:0;margin:24px 0}
+.readPage table{width:100%;border-collapse:collapse;border:1px solid var(--edge);line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums}
+.readPage table th,.readPage table td{padding:9px;border:1px solid var(--edge)}
+.readPage table th{background:var(--panel);color:var(--accent)}
+.readPage .mathLine,.readPage .equation, .equationBoard,.traceVal{background:var(--raised);padding:15px 18px;margin:12px 0;border-radius:9px;border:1px solid var(--edge);font:550 16px/1.8 ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--accent);white-space:pre-wrap;overflow-wrap:anywhere}
+.readPage .equationBoard{background:var(--panel);font-family:inherit}
+.equationBoard>div{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:baseline;padding:11px 0}
+.equationBoard>div+div{border-top:1px solid var(--edge)}
+.equationBoard small{color:var(--quiet);font-size:14px}
+.equationBoard b{font-weight:560}
+.readPage .wireList{list-style:none;margin:14px 0 22px;padding:0}
+.wireList li{display:grid;grid-template-columns:77px minmax(0,1fr);gap:10px;border-top:1px solid var(--edge);padding:15px 0}
+.wireList li b{color:var(--accent);font:600 13px/2 ui-monospace,monospace;white-space:nowrap}
+html body .readPage :is(.worked,.check,.figure){background:var(--raised);border:1px solid var(--edge);border-radius:13px;margin:23px 0;box-shadow:none}
+html body .readPage .worked{padding:20px 24px;border-left:3px solid var(--amber)}
+html body .readPage .worked b{color:var(--amber)}
+.readPage .worked p:last-child{margin-bottom:0}
+html body .readPage .check{padding:23px 25px;background:linear-gradient(110deg,var(--soft),var(--raised) 78%)}
+.readPage .check h2{margin:0}
+.readPage .check input{background:var(--base);color:var(--ink);border:1px solid var(--lineInk)}
+.readPage .check input,.readPage .check .row button{border-radius:8px;min-height:46px}
+.readPage .check .row button{color:var(--keytext);background:var(--accent);font-weight:650}
+.paperItem{padding:24px 0 17px;border-top:1px solid var(--edge)}
+.paperTag{justify-content:space-between;margin:0 0 10px}
+.paperTag small{color:var(--quiet)}
+.paperPic{position:relative;width:100%;background:var(--raised);display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);padding:20px 12px;border-radius:10px;margin:18px 0}
+.paperPic img{height:auto;object-fit:contain;max-height:450px;border-radius:3px}
+.paperPic span{position:absolute;right:10px;top:3px;color:var(--quiet)}
+[data-theme=dark] .paperPic img,[data-theme=dark] #sourceView img{filter:invert(.925) hue-rotate(180deg) brightness(.98)}
+.jumpModel,.jumpModel .zhMatch,.interactive .prime .zhMatch{display:inline-block;font-size:13px;line-height:1.4;margin:0}
+.jumpModel .zhMatch,.interactive .prime .zhMatch{margin-left:5px;color:inherit}
+#quizSection,#cheatSection{max-width:960px;padding-top:25px;margin-inline:auto}
+#quizSection .quizTop{margin-top:0}
+#quizSection .opt-btn{padding:15px;border-radius:10px}
+#quizSection #quizCard{max-width:100%;border-radius:14px;padding:clamp(14px,3vw,30px);box-shadow:none}
+#quizSection #qEn,#quizSection #qPrompt{line-height:1.56;font-size:20px;color:var(--ink);font-weight:630}
+#quizSection button{transition:background .15s}
+#quizSection :is(#quizSteps,#feedbackBox){border-radius:10px}
+#quizSection #quizSteps{padding:12px 15px}
+#quizMethod .howTo{color:var(--quiet);font-size:14px}
+#finder,#sourceView{width:min(630px,94vw);max-height:85dvh;border:1px solid var(--lineInk);border-radius:16px;padding:0;background:var(--base);color:var(--ink);box-shadow:0 24px 80px #03081066;margin:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#070c17bb;backdrop-filter:blur(4px)}
+#sourceView{width:min(980px,94vw)}
+#sourceView .row,.findHead{position:sticky;top:0;padding:18px 21px 14px;background:var(--base);border-bottom:1px solid var(--edge);z-index:2}
+#sourceView img{cursor:zoom-in;margin:24px auto;display:block;max-width:95%;max-height:70vh;object-fit:contain}
+#sourceView img.actual{max-width:none;max-height:none;cursor:zoom-out}
+#sourceView .row+div{overflow:auto;max-height:70vh}
+.quit{font-size:24px;line-height:1;width:32px;height:32px;border-radius:6px;background:var(--panel)}
+.findHead .choice{margin:12px 0}
+#finder input{padding:10px 13px;background:var(--raised);border:1px solid var(--edge);color:var(--ink);font:inherit;width:100%;border-radius:9px}
+#matches{padding:7px 11px 18px;max-height:50dvh;overflow:auto}
+#matches button{display:flex;align-items:baseline;gap:15px;width:100%;padding:13px 12px;text-align:left;font-size:15px;line-height:1.5;border-radius:8px}
+#matches button:hover{background:var(--panel)}
+#matches b{color:var(--accent);min-width:57px;font:600 14px ui-monospace,monospace}
+#matches small{display:block;font-size:13px;color:var(--quiet);margin-top:3px}
+#matches em{margin-left:auto;font:13px ui-monospace,monospace;color:var(--amber)}
+
+/* Integrated instruments and waveform readers */
+.readPage .interactive{border:1px solid var(--edge);border-radius:14px;background:var(--raised);margin:25px 0;overflow:hidden;padding:18px 22px;min-width:0}
+.instrumentTop,.phaseRow,.timerInputs,.timerRead,.choice{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.instrumentTop{margin-bottom:15px;flex-wrap:wrap;color:var(--quiet);font-size:12px}
+.choice{gap:6px;flex-wrap:wrap;justify-content:flex-start}
+.choice button,.phaseRow button,.interactive .prime{background:var(--base);color:var(--quiet);border:1px solid var(--edge);padding:7px 10px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:0;border-radius:7px}
+.choice button[aria-pressed=true],.choice button:hover,.phaseRow button:hover{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+.readPage .interactive svg{width:100%;height:auto;display:block;max-width:575px;margin:15px auto}
+.readPage .interactive .pinBox{background-image:radial-gradient(var(--edge) 1px,transparent 1px);background-size:16px 16px;padding:6px 0;border-radius:9px;background-color:var(--base)}
+.readPage .interactive .pins555{max-width:510px;display:block;margin:0 auto}
+.timerInputs,.timerRead{margin:17px 0;align-items:stretch;flex-wrap:wrap}
+.timerInputs label,.timerRead>div{display:flex;flex-direction:column;flex:1 1 0;gap:5px;min-width:0;font:600 14px/1.6 ui-monospace,monospace;color:var(--quiet)}
+.timerInputs input{width:100%;font:550 17px/1.25 ui-monospace,monospace;background:var(--base);color:var(--ink);border-radius:7px;border:1px solid var(--lineInk);padding:10px 12px;appearance:textfield}
+.timerRead{border-block:1px solid var(--edge);padding:13px 0}
+.timerRead small{font:500 13px/1.4 ui-monospace,monospace}
+.timerRead strong{color:var(--accent);font-size:20px;line-height:1.2}
+.phaseRow input{flex:1;min-width:0;accent-color:var(--accent)}
+.phaseRow input[type=range]{margin:0 6px;height:35px}
+.readPage .interactive .textPair{font-size:15px;line-height:1.55}
+.readPage .interactive .zhMatch{font-size:14px;margin-top:4px}
+.phaseText{padding:12px 0 4px;min-height:90px}
+.inverse{margin-top:13px;padding-top:16px;border-top:1px solid var(--edge)}
+.readPage .interactive .prime{background:var(--accent);color:var(--keytext);padding:9px 14px}
+.interactive .prime .zhMatch{margin:0 0 0 7px;font-size:13px}
+.timerAnswer .textPair{margin:14px 0;color:var(--amber)}
+.choice.wide{justify-content:space-between}
+.choice.wide button{flex:1;min-width:0}
+.jkBoard table.excite{font:13px ui-monospace,monospace;margin:18px 0;table-layout:auto}
+.jkBoard table.excite td,.jkBoard table.excite th{padding:7px 0;text-align:center}
+.jkBoard .selectedBit{background:var(--soft);color:var(--accent)}
+.mapCells{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:4px;margin:15px 0}
+.mapCells>span{position:relative;padding:10px 4px;font:15px ui-monospace,monospace;text-align:center;border-radius:4px;color:var(--quiet)}
+.mapCells [class^=cell]{padding:22px 0 9px;background:var(--base)}
+.mapCells [class^=cell] small{position:absolute;left:6px;top:4px;color:var(--quiet);font-size:11px}
+.mapCells span.cellX{color:var(--amber)}
+.mapCells span.cell1{background:var(--soft);color:var(--accent);outline:1px solid var(--accent)}
+#phoneNav svg{display:inline-block;vertical-align:text-bottom}
+@media(max-width:1210px){
+ #tutorialView{grid-template-columns:220px minmax(0,1fr);gap:4vw}
+ #outline{display:none}
+ #readStrip #readerTop{display:block}
+ #mast nav{gap:18px}#mast .frame{gap:10px}
+ #mast .brand{font-size:16px}
+ #mast .tools button{font-size:12px}
+ .reading{max-width:820px}
+}
+@media(max-width:960px){
+ body{--bar:0px;--offset:68px}
+ html body #mast{position:static}
+ html body .frame,#workspace.frame{padding-inline:clamp(16px,4vw,30px)}
+ #tutorialView{display:block}
+ #rail{display:none}
+ .reading{max-width:740px}
+ #workspace.frame{padding-bottom:112px}
+ #mast .frame{flex-wrap:wrap;padding-top:12px;gap:5px;min-height:0;max-width:810px}
+ #mast nav{width:100%;order:3;justify-content:space-between;gap:4px}
+ #mast nav button{padding:10px 0 12px;font-size:14px;flex:1}
+ #mast .tools{gap:5px}
+ html body #mast .tools button{padding:8px}
+ #readStrip{height:56px;top:0;gap:8px}
+ #readStrip #helpToggle{display:inline-flex;white-space:nowrap;border:0}
+ #readStrip #readerTop{display:none}
+ #readStrip .where{display:none}
+ #phoneNav{display:flex;position:fixed;z-index:11;bottom:0;left:0;right:0;justify-content:center;background:var(--raised);color:var(--quiet);box-shadow:0 -7px 26px #040c1a17;border-top:1px solid var(--edge);padding:5px 3vw calc(5px + env(safe-area-inset-bottom))}
+ #phoneNav button{flex:1 1 0;max-width:170px;font-size:14px;padding:11px 0;font-weight:550;white-space:nowrap;border-radius:7px}
+ #phoneNav button:first-child{color:var(--accent)}
+ #phoneNav button:nth-child(2){color:var(--amber)}
+ #phoneNav button:last-child{color:var(--accent);background:var(--soft)}
+ html{scroll-padding-bottom:90px}
+}
+@media(max-width:620px){
+ html body .frame,#workspace.frame{padding-inline:18px}
+ #mast .brand{gap:7px;font-size:16px}
+ #mast .brandName small{display:none}
+ #mast .brand svg{display:block;width:29px;height:29px}
+ #mast .tools{gap:2px}
+ html body #mast .tools button{padding:7px 6px;font-size:12px}
+ #mast .tools svg{display:none}
+ #mast .tools [data-dict="芯片"]{display:none}
+ body:has(#tutorialView:not(.hidden)) #mast .tools #lang,body:has(#tutorialView:not(.hidden)) #mast .tools #language{display:none}
+ #mast nav button{font-size:13px}
+ #readStrip{gap:5px;height:53px}
+ #readStrip .modes{order:0}
+ #readStrip .modes button,#readStrip #helpToggle{font-size:12px;padding:7px 6px}
+ #readStrip #helpToggle{padding-right:0;font-size:13px}
+ #readStrip #backToQuizBtn{font-size:12px;padding-inline:5px}
+ #readStrip #basicJump{display:none}
+ #readStrip #partTitle{display:block;text-align:left;padding:8px 0;min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--quiet)}
+ #readStrip #backToQuizBtn:not(.hidden)~.modes{display:none}
+ .headBlock{padding-top:24px}
+ .headBlock .titles{gap:7px;font-size:12px}
+ .titleRow{gap:10px;margin-top:13px}
+ .readPage .titleRow h1{font-size:30px;max-width:none;line-height:1.18}
+ .readPage .titleRow .cnTerm.zhMatch{font-size:17px;margin-top:8px;line-height:1.4}
+ .chapterMark{width:72px}
+ .microNav{margin:18px 0 20px;gap:6px;padding-bottom:15px}
+ .microNav button{font-size:12px;padding:7px}
+ .microNav button span{display:none}
+ .readPage .key.textBody,.readPage p,.readPage .textBody,.readPage .onPaper li{font-size:16px;line-height:1.66}
+ .readPage .textBody .zhMatch,.readPage .zhMatch{font-size:15px;line-height:1.72}
+ .readPage .textBody .zhMatch{padding-left:10px}
+ .readPage h2,.readPage h3{font-size:21px}
+ .readPage .studyTable h3,.readPage .paperItem h3{font-size:18px}
+ .readPage .studyTable th,.readPage .studyTable td{font-size:12px;padding:6px 4px;overflow-wrap:anywhere}
+ .readPage .studyTable table{width:100%;table-layout:auto}
+ .readPage .mathLine,.readPage .equation,.equationBoard,.traceVal{font-size:14px;padding:12px}
+ .equationBoard>div{grid-template-columns:80px 1fr;gap:6px}
+ .equationBoard small{font-size:13px}
+ .wireList li{grid-template-columns:57px minmax(0,1fr)}
+ .wireList li b{font-size:12px}
+ html body .readPage .worked,html body .readPage .check,.readPage .interactive{padding:15px}
+ .readPage .interactive{margin:18px 0;border-radius:11px}
+ .readPage .interactive .pinBox{margin:0 -9px}
+ .timerRead strong{font-size:16px}.timerInputs input{font-size:16px;padding:9px 5px}
+ .timerRead small,.timerInputs label{font-size:12px}
+ .timerInputs,.timerRead{gap:6px}
+ .choice button,.phaseRow button{padding:8px 9px;font-size:12px}
+ .jkBoard table.excite{font-size:12px}
+ .instrumentTop{gap:10px}
+ .phaseText{min-height:110px}
+ .paperPic{padding:17px 6px}
+ .findHead .choice{gap:5px}
+ #finder .findHead{padding:14px 12px}
+ #finder .choice button{font-size:12px;padding:8px 6px}
+ #matches button{padding:11px 5px;gap:7px}
+ #matches b{font-size:12px;min-width:46px}
+ #matches small{font-size:12px}
+ .readPage .check .row{gap:8px}
+ #quizSection #qEn,#quizSection #qPrompt{font-size:18px}
+}
+@media(max-width:370px){
+ html body .frame,#workspace.frame{padding-inline:13px}
+ .chapterMark{display:none}
+ #mast nav button,#phoneNav button{font-size:12px}
+ .readPage .titleRow h1{font-size:27px}
+ .microNav button{font-size:12px;padding:6px 4px}
+ .choice button{padding:6px 5px}
+ #finder .choice button{padding:6px 4px;font-size:11px}
+ .timerRead strong{font-size:14px}
+}
+@media print{#phoneNav,#outline,.microNav,.jumpModel,#mast,#readStrip,#rail{display:none!important}#tutorialView{display:block}.paperPic img{filter:none!important}}
+
+.findActions{display:flex;align-items:center;gap:16px;padding:10px 16px;border-top:1px solid var(--edge);color:var(--accent);font-size:14px}
+.findActions button{padding:5px 9px}
+.englishView .jumpModel .zhMatch,.englishView .typeLabel .zhMatch{display:none!important}
+#workspace .headBlock{border:0}
+.workedBoard .choice button{white-space:nowrap}
+.workedBoard[data-build=ripple] .choice{display:grid;grid-template-columns:repeat(3,1fr)}
+#workspace .timerPanel .timerRead strong{letter-spacing:-.05em}
+@media(max-width:620px){.readPage .titleRow .chapterMark{width:64px}.wireList li b{letter-spacing:-.04em}.jkBoard .choice.wide button{padding-inline:4px}.interactive .mathLine{font-size:13px}#matches{max-height:min(46dvh,450px)}}
+
+
+</style>
 </head>
-<body>
+<body class="thermodynamics">
   <header id="mast"><div class="frame">
-    <button class="brand" data-mode="tutorial"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#f6ad72"/><path d="M5 27C12 27 10 8 17 8S23 27 31 27M5 27H31" fill="none" stroke="#262234" stroke-width="2.4"/></svg>热统讲义</button>
-    <nav aria-label="学习模式"><button id="modeTutorialBtn" data-mode="tutorial">学理论</button><button id="modeQuizBtn" data-mode="quiz">英文练习</button><button id="modeCheatBtn" data-mode="cheat">公式速查</button></nav>
-    <div class="tools"><button id="themeToggleBtn"></button><button id="lang" title="显示或隐藏中英对照"></button><button id="dictBtn">查术语</button></div>
+    <button class="brand" data-mode="tutorial" aria-label="返回课程"><svg width="37" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 26C13 26 9 6 17 6S22 26 34 26M3 30H33"/></svg><span class="brandName">热统讲义<small>THERMAL PHYSICS</small></span></button>
+    <nav aria-label="学习模式"><button id="modeTutorialBtn" data-mode="tutorial">课程讲义</button><button id="modeQuizBtn" data-mode="quiz">英文练习</button><button id="modeCheatBtn" data-mode="cheat">公式速查</button></nav><div class="tools"><button id="themeToggleBtn" title="切换主题">浅色</button><button id="lang">只看英文</button><button id="dictBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>查术语</button></div>
   </div></header>
+  <dialog id="finder" aria-label="查找章节和题目"><div class="findHead">
+    <div class="row"><strong>课程索引</strong><button class="quit" aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div>
+    <div class="choice">
+      <button data-group="all">全部章节</button><button data-group="current">本节导航</button>
+
+    </div>
+    <input type="search" id="matchText" placeholder="搜索章节、概念或公式，如 entropy" aria-label="搜索课程"/>
+    </div><div id="matches"></div>
+    <div class="findActions">
+      <button data-go-mode="quiz">英文练习 ↗</button><button data-go-mode="cheat">公式速查 ↗</button>
+    </div>
+  </dialog>
+  <dialog id="sourceView" aria-label="试卷原图"><div class="row"><strong></strong><small>点击图片缩放</small><button class="quit" aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div><div><img alt=""/></div></dialog>
   <dialog id="lexicon" aria-label="中英术语"><div class="dictTop"><div class="row"><strong>符号与术语 · Glossary</strong><button onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div><input id="look" type="search" placeholder="搜关键词，例如 β、熵、entropy" aria-label="查找术语"></div><div id="entries"></div></dialog>
   <div class="frame" id="workspace">
     <button id="retryWrongBtn" class="btn btn-danger hidden">重练错题 (<span id="wrongCountBadge">0</span>)</button>
     <section id="tutorialView">
-      <aside id="rail"><div class="row"><strong>课程目录</strong><span id="basicScore"></span></div><progress id="courseBar" max="72" value="0"></progress><div id="tutorialNavBar"></div><div id="tutorialTabSub"></div><span id="saveStatusBadge"></span></aside>
+      <aside id="rail">
+        <button class="finderButton" data-find="all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索课程<kbd>/</kbd></button>
+        <div class="outlineTitle">CONTENTS</div><div class="row"><strong>课程目录</strong><span id="basicScore"></span></div><progress id="courseBar" max="72" value="0"></progress><div id="tutorialNavBar"></div><div id="tutorialTabSub"></div><span id="saveStatusBadge"></span></aside>
       <div class="reading"><div id="readStrip">
+          <button id="partTitle" data-find="current"></button>
           <button id="backToQuizBtn" class="hidden">← 回原题</button>
           <div class="modes" role="group" aria-label="阅读方式"><button data-layout="book">通读</button><button data-layout="single">分节</button></div>
           <select id="basicJump" aria-label="跳转目录"></select><span class="where"></span>
           <button id="helpToggle">中英对照</button><button id="readerTop" aria-label="返回顶部" title="返回顶部">↑</button>
-        </div><div id="tutorialContent"></div></div>
+        </div><div id="tutorialContent"></div>
+      </div>
+      <aside id="outline" aria-label="本节导航"></aside>
+      <div id="phoneNav"><button data-find="all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg> 目录</button><button data-find="current">本节</button><button data-step="-1">← 上节</button><button data-step="1">下节 →</button></div>
     </section>
     <!-- View 2: Quiz -->
     <section id="quizView" class="quiz-stack hidden"><div id="quizTabSub"></div>
@@ -3432,7 +3783,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         const units=lessons.filter(u=>u.ch===ch);
         const first=continuous?units[0]:units.find(u=>!passed.has(u.id))||units[0];
         return `<button class="chapter ${here?'on':''}" data-go="${first.id}"><small>${ch.padStart(2,'0')}</small>${name}<i>${readModules.has('ch'+ch)?'✓':here?'−':'+'}</i></button>`+
-        (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}">${u.id} ${safeText(titleOf(u))}</button>`).join(''):'');
+        (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}"><em>${u.id}</em><span>${safeText(u.title[1])}</span></button>`).join(''):'');
       }).join('');
     }
 
@@ -4663,6 +5014,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       saveProgress();
     }
     function indicate(u){
+      outline(u);
       jump.value=u.id;
       const n=courseIds.get(u.id)+1;
       strip.style.setProperty('--part',n/course.length);
@@ -4701,7 +5053,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
         let a=0,b=pageNodes.length;
         while(a+1<b){
           const i=(a+b)>>1;
-          if(pageNodes[i].getBoundingClientRect().top<=strip.offsetHeight+70)a=i;
+          if(pageNodes[i].getBoundingClientRect().top<=strip.getBoundingClientRect().bottom+24)a=i;
           else b=i;
         }
         const u=course[a];
@@ -4711,7 +5063,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     function syncSupport(){
       const active=currentMode==='tutorial' ? document.getElementById('unit-'+currentUnit().id) : null;
       const line=strip.getBoundingClientRect().bottom+10;
-      const anchor=active && ([...active.querySelectorAll(':scope > *, .onPaper li, .check label, .studyTable tr')]
+      const anchor=active && ([...active.querySelectorAll(':scope > *, .onPaper li, .check label, .studyTable tr, .depth > *, .wireList li, .paperItem, .paperItem > *, .timerPanel > *')]
         .filter(n=>!n.classList.contains('zhMatch') && n.offsetHeight && n.getBoundingClientRect().top<=line).pop() || active);
       const before=anchor?.getBoundingClientRect().top;
       const visible=chineseOn();
@@ -4744,6 +5096,151 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     function exerciseFormat(u){
       return ['Enter a number or fraction without units, e.g. 0.375 or 3/8.','填数值或分数，不写单位，如 0.375 或 3/8。'];
     }
+    const digitalCourse=false;
+    const paperCases = [];
+    function lessonDrawing(u){
+      const k=+u.id.split('.')[0];
+      const svg=content=>`<svg class="chapterMark" viewBox="0 0 145 80" fill="none" aria-hidden="true" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${content}</svg>`;
+      if(!digitalCourse)return svg(`<path d="M8 4V72H141" stroke="var(--lineInk)"/><path d="M9 67C43 67 41 10 64 10S79 67 140 67" stroke="var(--accent)"/><path d="M9 67C48 67 63 29 85 29S111 67 140 67" stroke="var(--violet)"/><circle cx="64" cy="10" r="4" fill="var(--accent)"/>`);
+      if(k===7||k===1||k===12)return svg(`<path d="M3 34H13V9H50V34H77V9H114V34H141" stroke="var(--accent)"/><path d="M3 58L13 70Q24 46 50 46Q54 62 77 70Q88 46 114 46Q118 62 141 70" stroke="var(--amber)"/><path d="M13 2V76M50 2V76M77 2V76M114 2V76" stroke="var(--lineInk)" opacity=".45" stroke-dasharray="2 5"/>`);
+      if(k===2||k===9||k===8)return svg([0,1,2,3].map(i=>`<path d="M${10+i*34} 20v44" stroke="var(--lineInk)"/><circle cx="${10+i*34}" cy="${i%2?56:26}" r="9" fill="${i%2?'var(--violet)':'var(--accent)'}"/>`).join('')+'<path d="M3 43h134" stroke="var(--lineInk)"/>');
+      return svg(`<path d="M4 12H34M4 38H34M80 25H133M82 25V65H10" stroke="var(--lineInk)"/><path d="M34 3H55A22 22 0 0 1 55 47H34Z" stroke="var(--accent)"/><circle cx="82" cy="25" r="4" fill="var(--amber)"/><circle cx="10" cy="65" r="4" fill="var(--accent)"/>`);
+    }
+    const casesOf=u=>digitalCourse?(paperByLesson[u.id]||[]):[];
+    function landmarks(u){
+      const parts=[['start','基本概念','Concept']];
+      if(digitalCourse)parts.push(['deep','进阶原理','Theory']);
+      if(digitalCourse&&['7.5','7.6'].includes(u.id))parts.push(['timer','555 电路','555']);
+      else if(digitalCourse?demos.includes(u.id)||u.id==='6.8':curves[u.id])parts.push(['fig',digitalCourse?'互动电路':'交互图解','Model']);
+      parts.push(['method','解题步骤','Method']);
+      if(casesOf(u).length)parts.push(['papers','历年真题','Papers']);
+      parts.push(['exercise','随堂练习','Practice']);
+      return parts;
+    }
+    function jumpSection(root,key,scroll=true){
+      const area=root.querySelector(({start:'.headBlock',deep:'.depth',timer:'.timerPanel',fig:root.dataset.lesson==='6.8'&&digitalCourse?'[data-mux]':'.figure',method:'.onPaper',papers:'.paperSet',exercise:'.check'})[key]||'.headBlock');
+      if(scroll)area?.scrollIntoView({block:'start',behavior:'instant'});
+      return area;
+    }
+    function heading(u){
+      const c=casesOf(u);
+      return `<header class="headBlock">
+        <div class="titles"><span class="lessonId">${u.id}</span><span>${chapterName(u)}</span><span class="divider"></span>
+          ${c.length?`<button class="toCase" data-part="papers">真题 × ${c.length} ↓</button>`:''}
+          <span class="pass">${completed.has(u.id)?'✓ Passed':''}</span>
+        </div>
+        <div class="titleRow"><div><h1 lang="en">${safeText(titleOf(u))}</h1><div class="cnTerm zhMatch" lang="zh-CN">${safeText(u.title[1])}</div></div>${lessonDrawing(u)}</div>
+        <div class="microNav">${landmarks(u).slice(1).map(([key,n])=>`<button data-part="${key}" ${key==='exercise'?'data-exercise':''}>${n} <span>↓</span></button>`).join('')}</div>
+      </header>`;
+    }
+    function outline(u){
+      const c=casesOf(u),index=courseIds.get(u.id);
+      document.getElementById('outline').innerHTML=`<div class="outlineTitle">ON THIS PAGE</div>
+        <div class="outlineLinks">${landmarks(u).map(([key,n],i)=>`<button data-part="${key}" class="${i===0?'mark':''}">${n}</button>`).join('')}</div>
+        ${c.length?`<div class="sideTitle">2025 · 本节真题</div>${c.map(q=>`<button class="itemLink" data-case="${q.code}">${q.code} <span>↘</span></button>`).join('')}`:''}
+        <div class="pager"><button data-step="-1" ${index===0?'disabled':''}>← 上节</button><button data-step="1" ${index===course.length-1?'disabled':''}>下节 →</button></div>
+        <button class="topLink" data-part="start">↑ 回到节首</button>`;
+      document.querySelectorAll('#phoneNav [data-step]').forEach(b=>b.disabled=+b.dataset.step<0?index===0:index===course.length-1);
+      document.getElementById('partTitle').textContent=u.id+'  ·  '+u.title[1];
+      refreshLocation();
+    }
+    let navFrame=0;
+    function refreshLocation(){
+      if(navFrame)return;
+      navFrame=requestAnimationFrame(()=>{
+        navFrame=0;
+        if(currentMode!=='tutorial')return;
+        const u=currentUnit(),root=document.getElementById('unit-'+u.id);
+        if(!root)return;
+        let key='start',top=strip.getBoundingClientRect().bottom+75,offset=-Infinity;
+        for(const [id]of landmarks(u)){
+          const y=jumpSection(root,id,false)?.getBoundingClientRect().top;
+          if(y<=top&&y>offset){key=id;offset=y}
+        }
+        document.querySelectorAll('#outline .outlineLinks button').forEach(b=>b.classList.toggle('mark',b.dataset.part===key));
+        const pos=root.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(top-pos.top)/pos.height));
+        strip.style.setProperty('--read',ratio);
+      });
+    }
+    function openItem(code){
+      const c=paperCases.find(v=>v.code===code);
+      if(!c)return;
+      moveToUnit(course[courseIds.get(c.unit)]);
+      document.getElementById('ex-'+paperKey(c.code))?.scrollIntoView({block:'start'});
+    }
+    function mountNavigator(){
+      const dialog=document.getElementById('finder'),results=document.getElementById('matches'),search=document.getElementById('matchText');
+      let group='all';
+      const compact=s=>s.toLowerCase().replace(/[\s.·\-]/g,'');
+      function list(){
+        const term=compact(search.value);
+        let html='';
+        if(group==='current'){
+          html=landmarks(currentUnit()).map(([key,n,en])=>`<button data-part="${key}"><b>↘</b><span>${n} <small>${en}</small></span></button>`).join('');
+        }else if(group==='all'){
+          const ordered=term?[...course].sort((a,b)=>{
+            const score=u=>u.id===search.value.trim()?0:compact(u.title.join(' ')).includes(term)?1:casesOf(u).some(c=>compact(c.code)===term)?2:3;
+            return score(a)-score(b);
+          }):course;
+          for(const u of ordered){
+            const text=compact([u.id,...u.title,chapterName(u),...u.concept,...u.rule,...u.intro,...u.steps.flat(),...(digitalCourse?depth[u.id]:u.equation),...casesOf(u).flatMap(v=>[v.code,...v.prompt])].join(' '));
+            if(!text.includes(term))continue;
+            const direct=casesOf(u).find(v=>term&&compact(v.code)===term);
+            if(direct){
+              html+=`<button data-case="${direct.code}"><b>${direct.code}</b><span>${safeText(direct.prompt[1])}<small>${safeText(direct.prompt[0])}</small></span><em>${u.id}</em></button>`;
+              continue;
+            }
+            html+=`<button data-read="${u.id}"><b>${u.id}</b><span>${safeText(u.title[1])}<small>${safeText(u.title[0])}</small></span><em>${completed.has(u.id)?'✓':'↗'}</em></button>`;
+          }
+        }else{
+          for(const c of paperCases.filter(c=>c.code[0]===group)){
+            if(!compact([c.code,c.unit,...c.prompt,...c.method].join(' ')).includes(term))continue;
+            html+=`<button data-case="${c.code}"><b>${c.code}</b><span>${safeText(c.prompt[1])}<small>${safeText(c.prompt[0])}</small></span><em>${c.unit}</em></button>`;
+          }
+        }
+        results.innerHTML=html||'<p>未找到对应内容，试试章节号或关键词。</p>';
+        results.scrollTop=0;
+        dialog.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.group)));
+        search.hidden=group==='current';
+      }
+      function find(k){
+        group=k;search.value='';list();dialog.showModal();
+        if(k==='all')search.focus();else dialog.querySelector('[data-group="'+k+'"]').focus();
+      }
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+      search.addEventListener('input',list);
+      search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click()}};
+      window.addEventListener('keydown',e=>{
+        if(e.key==='/'&&currentMode==='tutorial'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!document.querySelector('dialog[open]')&&!e.target.matches('input,textarea,select')){e.preventDefault();find('all')}
+      });
+      document.addEventListener('click',e=>{
+        const b=e.target.closest('button');if(!b)return;
+        const d=b.dataset;
+        if(d.goMode){dialog.close();document.querySelector('#mast [data-mode="'+d.goMode+'"]').click();window.scrollTo(0,0);return}
+        if(d.find){find(d.find);return}
+        if(d.group){group=d.group;search.value='';list();return}
+        if(dialog.open&&b.closest('#matches'))dialog.close();
+        if(d.read)moveToUnit(course[courseIds.get(d.read)]);
+        if(d.case)openItem(d.case);
+        if(d.part)jumpSection(b.closest('.readPage')||document.getElementById('unit-'+currentUnit().id),d.part);
+        if(d.step){const u=course[courseIds.get(currentUnit().id)+Number(d.step)];if(u)moveToUnit(u)}
+        if(d.zoom){
+          const view=document.getElementById('sourceView'),im=view.querySelector('img');
+          im.src=examFigures[d.zoom].src;im.alt=d.zoom;view.querySelector('strong').textContent='2025 · '+d.zoom;
+          im.classList.remove('actual');view.showModal();
+        }
+        if(d.timerJump){
+          const panel=b.closest('article').querySelector('.timerPanel');
+          panel.querySelector('[data-set="'+d.timerJump+'"]').click();panel.scrollIntoView({block:'start'});
+        }
+        if(d.tick)stepTrace(b.closest('.scopeCard'),Number(d.tick));
+        if(d.jk!==undefined)pickInput(b.closest('.jkBoard'),Number(d.jk));
+      });
+      courseRoot.addEventListener('input',e=>{const board=e.target.closest('.scopeCard');if(board)stepTrace(board)});
+      window.addEventListener('scroll',refreshLocation,{passive:true});
+      document.getElementById('sourceView').querySelector('img').onclick=e=>e.target.classList.toggle('actual');
+    }
+
     function article(u){
       const i=courseIds.get(u.id), prev=course[i-1],next=course[i+1];
       const name=titleOf(u);
@@ -4753,9 +5250,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       const c=curves[u.id];
       return `
         <article class="lesson readPage" id="unit-${u.id}" data-lesson="${u.id}">
-          <div class="titles"><span class="lessonId">${u.id}</span> ${chapterName(u)}<button data-exercise type="button" class="textLink doNow">做这节题 ↓</button><span class="pass">${completed.has(u.id)?'✓ Passed':''}</span></div>
-          <h1 lang="en">${safeText(name)}</h1>
-          <div class="cnTerm zhMatch" lang="zh-CN">${safeText(u.title[1])}</div>
+          ${heading(u)}
           <p class="key textBody">${pair(u.concept,'concept')}</p>
           <p class="textBody">${pair(u.intro,'intro')}</p>
           <div class="equation">${pair(u.equation,'equation')}</div>
@@ -5389,7 +5884,18 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     // Boot
     initTheme();
     const restored = loadProgress();
+    mountNavigator();
     initReader();
+    const requestedPart=new URLSearchParams(location.search).get('part');
+    if(requestedPart){
+      requestAnimationFrame(()=>{
+        const root=document.getElementById('unit-'+currentUnit().id);
+        if(!root||currentMode!=='tutorial')return;
+        if(paperCases.some(v=>v.code===requestedPart))openItem(requestedPart);
+        else jumpSection(root,requestedPart);
+        const url=new URL(location.href);url.searchParams.delete('part');history.replaceState(null,'',url);
+      });
+    }
     if(saved.page || !restored) activeTutorialId='ch'+lesson.ch;
     language();
     updateModeButtons();

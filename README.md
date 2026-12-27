@@ -1,8 +1,16 @@
 # 热力学与统计物理（热统）复习仓库 / Thermodynamics & Statistical Physics Review
 
-## 双语互动讲义
+## 双语互动讲义与逐步推导
 
 [打开热统讲义](https://wjwhhh5.github.io/thermo-stat-review/) · [离线单文件](./index.html)
+
+第一次学可从 [0.1 温度变化](https://wjwhhh5.github.io/thermo-stat-review/?read=0.1&lang=both) 开始。如果已经会基本代数，推荐跟着下列三组推导练习。
+
+- **微分怎样用到熵上**　[乘积微分](https://wjwhhh5.github.io/thermo-stat-review/?read=0.5&lang=both&part=deep) → [正则概率](https://wjwhhh5.github.io/thermo-stat-review/?read=9.4&lang=both&part=deep) → [12 月 7 日正则熵推导](https://wjwhhh5.github.io/thermo-stat-review/?read=9.5&lang=both&part=deep) → [12 月 10 日巨正则熵推导](https://wjwhhh5.github.io/thermo-stat-review/?read=9.11&lang=both&part=deep)
+- **怎样从已知量求出偏导**　[选热力学势](https://wjwhhh5.github.io/thermo-stat-review/?read=2.0&lang=both&part=deep) → [四条麦克斯韦关系](https://wjwhhh5.github.io/thermo-stat-review/?read=2.1a&lang=both&part=deep) → [热容差](https://wjwhhh5.github.io/thermo-stat-review/?read=2.2a&lang=both&part=deep)
+- **怎样从数态求出热学量**　[三维态密度](https://wjwhhh5.github.io/thermo-stat-review/?read=6.2&lang=both&part=deep) → [量子平均值](https://wjwhhh5.github.io/thermo-stat-review/?read=8.1&lang=both&part=deep) → [玻色凝聚](https://wjwhhh5.github.io/thermo-stat-review/?read=8.3&lang=both&part=deep)与[费米能](https://wjwhhh5.github.io/thermo-stat-review/?read=8.5&lang=both&part=deep)
+
+点节首「逐步推导」进入正文。默认展开全部步骤。点「分步跟学」后，先在纸上试写下一行，再点「下一步」对照。需要时点前置知识的节号，就能在原处展开定义、公式和推导。每节的「换个条件想一想」有两个选项，选后可读理由并重试，独立于随堂计算题的通过记录。
 
 电脑上点「搜索课程」或按 `/` 搜索，手机上点底部「目录」。点击当前小节标题或使用右侧导航，可在本节内跳转。
 
@@ -12,7 +20,7 @@
 - 选择题点选项即判分。**How to start** 提供本题的第一步提示，展开 **Method** 查看方法。点「回看正文」查看相关小节，点「回原题」继续。
 - 通读位置和答对记录分开保存。浏览某节不会自动计为通过。
 
-从 9 节数学预备开始，接着学习第 1–3、6–9 章。共 72 节，每节有英文讲解、算例和自测解法。52 节提供可调参数图。练习区另有 36 道选择题，题干、文字选项、起手提示和解析均可中英对照，纯公式共用一份，支持复习错题。首次访问采用深色，进度按浏览器保存在本机。
+从 9 节数学预备开始，接着学习第 1–3、6–9 章。共 72 节，每节有英文讲解、算例和自测解法。正文有 265 个推理步骤和 72 道理解题，每节都有可调参数图。练习区另有 36 道选择题，题干、文字选项、起手提示和解析均可中英对照，纯公式共用一份，支持复习错题。首次访问采用深色，进度按浏览器保存在本机。
 
 ## 期末突击主指南（文字长文版）
 - **[《热力学与统计物理》期末突击指南（七幕故事串联 + 逐行推导版）](./chapters/00-期末突击指南-故事串联版.md)**  

@@ -859,7 +859,7 @@
     #mast nav .active{color:var(--primary);border-bottom:3px solid var(--primary)}
     .check input{width:0;color:var(--text)}.check details{margin-bottom:10px}
     .lesson h1{margin-bottom:4px}.enName{color:var(--primary);font-size:17px}
-    #values,.equation{font:600 16px/1.8 var(--font-mono);color:var(--primary);overflow-wrap:anywhere}
+    .plotVal,.equation{font:600 16px/1.8 var(--font-mono);color:var(--primary);overflow-wrap:anywhere}
     .equation{padding:14px 16px;background:var(--surface-alt);border-radius:10px;margin:18px 0}
     .translation,.optZh{color:var(--text-secondary);font-weight:400;display:block;font-size:15px;line-height:1.75}
     .translation{border-left:2px solid var(--primary);padding-left:15px;margin:14px 0}
@@ -891,7 +891,89 @@
     .lesson .figure output{line-height:1.6}.subunit{overflow-wrap:anywhere}
     .lesson .equation{overflow-wrap:anywhere;white-space:normal}
     .lesson .check output{overflow-wrap:anywhere}
-    </style></head>
+    </style><style>
+  #readStrip{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;background:var(--card);padding:10px 13px;border:1px solid var(--border);border-radius:13px;margin:0 0 14px;box-shadow:0 3px 12px #0001}
+  #readStrip .modes{display:inline-flex;gap:3px;flex:none}
+  #readStrip button,#readStrip select{color:var(--primary);line-height:1.45;font-size:14px;font-weight:600;white-space:nowrap;border-radius:8px;padding:7px 10px}
+  #readStrip button[aria-pressed=true]{color:var(--primary-foreground);background:var(--primary)}
+  #readStrip select#basicJump{min-width:0;flex:1;max-width:100%;width:1px;padding:7px;color:inherit;background:var(--card);text-overflow:ellipsis}
+  #readStrip #helpToggle{border:1px solid var(--border)}
+  #readStrip:after{position:absolute;bottom:-1px;left:9px;content:"";border-radius:2px;height:2px;background:var(--primary);width:calc((100% - 18px)*var(--part,0))}
+  .readPage{scroll-margin-top:80px}
+  .readPage+.readPage{margin-top:42px;border-top:1px solid var(--border);padding-top:36px}
+  .readPage .titles{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .doNow{margin-left:auto;font-size:13px}.pass:empty{display:none}
+  .readPage .pass{color:var(--primary);font-size:14px}
+  .lesson .lead strong,.lesson .key strong{color:var(--primary);font-weight:700}
+  .lesson .key{font-size:17px}
+  .lesson .cnLine,.studyTable .note,.howTo,.formatHint,.readPage .cnTerm{color:var(--muted-foreground);font-size:14px;font-weight:450;line-height:1.7}
+  .lesson .cnTerm{margin-top:-3px;margin-bottom:15px}
+  .lesson .cnLine{margin:8px 0 18px;border-left:2px solid var(--border);padding-left:13px}
+  .lesson .onPaper{margin:24px 0;padding:0;counter-reset:step}
+  .lesson .onPaper ol,#quizSteps ol{padding:0;list-style:none;counter-reset:step;margin:12px 0}
+  .lesson .onPaper li,#quizSteps li{position:relative;counter-increment:step;padding:0 0 0 36px;margin:13px 0;line-height:1.65}
+  .lesson .onPaper li:before,#quizSteps li:before{position:absolute;top:.07em;left:0;content:counter(step);color:var(--primary);background:var(--primary-soft);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;font-weight:700}
+  .studyTable{margin:24px 0}
+  .studyTable h3{font-size:18px;font-weight:680;margin:0}
+  .studyTable table{border-collapse:collapse;width:100%;font:inherit;font-size:15px;text-align:left;line-height:1.55;margin:12px 0}
+  .studyTable th,.studyTable td{border:1px solid var(--border);padding:8px 11px;vertical-align:middle;font-variant-numeric:tabular-nums}
+  .studyTable th{color:var(--primary);background:var(--primary-soft);font-weight:650}
+  .studyTable .note{margin:9px 0}
+  .howTo{margin:6px 0 12px}.howTo b{color:var(--primary)}
+  .check .formatHint{display:block;margin:4px 0 9px}
+  .check .row{display:flex;flex-wrap:nowrap;gap:9px}
+  .check output[data-error]{color:var(--warm)}
+  .lesson .check summary, #quizSteps summary{font-weight:600;cursor:pointer;line-height:1.65}
+  .checkTools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .readPage .check .checkTools button{background:none;color:var(--primary);border:0;font-weight:600;font-size:14px;padding:5px 0;text-align:left}
+  .lesson .check details.solution{margin-top:8px}
+  #quizSteps{margin:10px 0;background:var(--primary-soft);padding:9px 14px;border-radius:10px;overflow-wrap:anywhere}
+  #quizSteps summary{color:var(--primary);font-size:15px}
+  #quizSteps h4{margin:14px 0 6px}
+  #quizSteps .returnLesson{font-size:14px;color:var(--primary);font-weight:600;padding:5px 0;display:block;text-align:left}
+  .readPage .endChapter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:15px 0}
+  .endChapter button{padding:10px 0;color:var(--primary);font-weight:600;font-size:15px}
+  .readPage .devices{display:flex;gap:8px;flex-wrap:wrap}
+  .readPage .devices button{padding:9px 12px}
+  .readPage .check button{color:var(--primary-foreground);background:var(--primary)}
+  .lesson :is(.worked,.onPaper,.studyTable,.figure,.check),#quizCard{scroll-margin-top:75px}
+  #readStrip #backToQuizBtn{margin:0;padding:7px;font-size:13px;background:var(--card)}
+  #readStrip:has(#backToQuizBtn:not(.hidden)) .modes{display:none}
+  #readStrip #readerTop{flex:none}
+  .readPage #courseActions{display:flex;justify-content:space-between}
+  #quizMethod .howTo{margin:7px 0}
+  .firstMove{margin:10px 0 14px;line-height:1.7;font-size:16px}
+  .drillLine{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .drillLine button{font-weight:650;font-size:14px;color:var(--primary)}
+  .lesson .onPaper small{letter-spacing:0}
+  .studyTable table{font-variant-numeric:tabular-nums}
+  @media(max-width:360px){#readStrip select#basicJump{font-size:12px}}
+  @media(max-width:660px){#readStrip #readerTop{display:inline-block}#mast .tools button{padding:6px 4px}}
+  @media(max-width:359px){#mast .brand svg{display:none}#mast .tools button{font-size:11px}}
+  .readPage .check h2{font-size:18px}
+  @media(max-width:600px){
+    #readStrip{gap:5px;padding:7px 6px;border-radius:9px;margin:0 auto 10px}
+    #readStrip button,#readStrip select#basicJump{font-size:13px;padding:7px}
+    #readStrip #helpToggle{padding:7px 6px}
+    .lesson .key{font-size:16px}
+    .lesson .onPaper li{padding-left:31px}
+    .readPage+.readPage{padding-top:28px;margin-top:28px}
+    .studyTable th,.studyTable td{padding:6px 5px;font-size:13px;overflow-wrap:anywhere}
+    .studyTable h3{font-size:17px}
+    .check .row input{min-width:0;width:0}
+    #mast .frame{max-width:100%}
+  }
+  @media print{
+    #mast,#rail,#readStrip,.devices,.feed,.endChapter,.check input,.check button,.extra,#backToQuizBtn{display:none!important}
+    #tutorialView{display:block}#tutorialContent{padding:0;border:0;box-shadow:none}.studyTable,.worked{break-inside:avoid}
+  }
+</style>
+<style>.readPage h2 small,.where{font-size:13px;font-weight:500;color:var(--muted-foreground)}
+   #readStrip button#readerTop{padding:6px 8px;font-size:19px}
+   .readPage:first-of-type{padding-top:0}.extra>div>div{scroll-margin-top:78px}
+   @media(max-width:650px){.where{display:none}}
+   @media(max-width:360px){#readStrip #readerTop{display:none}}
+   </style></head>
 <body>
   <header id="mast"><div class="frame">
     <button class="brand" data-mode="tutorial"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#f6ad72"/><path d="M5 27C12 27 10 8 17 8S23 27 31 27M5 27H31" fill="none" stroke="#262234" stroke-width="2.4"/></svg>热统讲义</button>
@@ -903,7 +985,12 @@
     <button id="retryWrongBtn" class="btn btn-danger hidden">重练错题 (<span id="wrongCountBadge">0</span>)</button>
     <section id="tutorialView">
       <aside id="rail"><div class="row"><strong>课程目录</strong><span id="basicScore"></span></div><progress id="courseBar" max="72" value="0"></progress><div id="tutorialNavBar"></div><div id="tutorialTabSub"></div><span id="saveStatusBadge"></span></aside>
-      <div class="reading"><button id="backToQuizBtn" class="hidden">← 返回刚才那道题</button><div id="tutorialContent"></div></div>
+      <div class="reading"><div id="readStrip">
+          <button id="backToQuizBtn" class="hidden">← 回原题</button>
+          <div class="modes" role="group" aria-label="阅读方式"><button data-layout="book">通读</button><button data-layout="single">分节</button></div>
+          <select id="basicJump" aria-label="跳转目录"></select><span class="where"></span>
+          <button id="helpToggle">中文辅助</button><button id="readerTop" aria-label="返回顶部" title="返回顶部">↑</button>
+        </div><div id="tutorialContent"></div></div>
     </section>
     <!-- View 2: Quiz -->
     <section id="quizView" class="quiz-stack hidden"><div id="quizTabSub"></div>
@@ -956,6 +1043,7 @@
         </div>
 
         <div id="qPrompt" class="q-prompt"></div>
+        <div id="quizMethod"></div>
         <div id="optionsList" class="options-list"></div>
 
         <div id="feedbackBox" class="feedback-box hidden">
@@ -1054,7 +1142,7 @@
     "Use the pressure in the units requested. The reciprocal of 200 kPa is 0.005 kPa⁻¹."
   ],
   "1.4": [
-    "Work transfers energy when a force displaces a boundary. At constant external pressure the work done on a gas is −p_ext(V₂ − V₁). Read the words “on” and “by” carefully because they reverse the sign.",
+    "At constant external pressure the work done on a gas is −p_ext(V₂ − V₁). Read the words “on” and “by” carefully because they reverse the sign.",
     "Expansion from 2 L to 5 L against 100 kPa gives W_on = −100(5 − 2) = −300 J. The gas delivers 300 J to its surroundings.",
     "The volume change is 3 − 5 = −2 L. The work on the gas is −80 × (−2) = +160 J."
   ],
@@ -1069,17 +1157,17 @@
     "Use Q = CᵥΔT. The kelvin units cancel in 25 J/K × 4 K = 100 J."
   ],
   "1.7": [
-    "Molar heat capacities refer to one mole. For an ideal gas U depends on T alone. Since H = U + nRT, differentiating with respect to temperature gives Cₚ − Cᵥ = nR for the whole sample.",
+    "At fixed pressure, pΔV = nRΔT. The heat supplied must increase U and allow the gas to expand. Thus CₚΔT = CᵥΔT + nRΔT for constant heat capacities over the interval.",
     "For one mole with Cᵥ = 5R/2, add R to obtain Cₚ = 7R/2. The ratio γ = Cₚ/Cᵥ is 7/5.",
     "In molar units add one R to 1.5R. The result is 2.5R, so enter 2.5."
   ],
   "1.8": [
-    "Adiabatic means Q = 0. Temperature can still change through work. For an ideal gas with constant heat capacities, the extra condition of reversibility gives pVᵞ = constant, where γ = Cₚ/Cᵥ.",
+    "Temperature can still change through work. For an ideal gas with constant heat capacities, the extra condition of reversibility gives pVᵞ = constant, where γ = Cₚ/Cᵥ.",
     "During an insulated compression, 50 J of work is done on a gas. The first law gives ΔU = 0 + 50 = 50 J. The gas warms up.",
     "Work done by the gas removes energy. With no heat transfer, ΔU = 0 − 70 = −70 J."
   ],
   "1.9": [
-    "A cyclic engine returns to its initial state, so its net change in internal energy is zero. Write Qₕ and Qc as positive amounts absorbed from the hot reservoir and rejected to the cold reservoir. Efficiency is useful work divided by heat input.",
+    "A cyclic engine returns to its initial state, so its net change in internal energy is zero. Write Qh and Qc as positive amounts absorbed from the hot reservoir and rejected to the cold reservoir. Efficiency is useful work divided by heat input.",
     "If 500 J enters and 350 J leaves as heat, the net work is 150 J. Divide by 500 J to get an efficiency of 0.30.",
     "Subtract the rejected heat first. The work is 800 − 600 = 200 J. Divide by 800 to get 0.25."
   ],
@@ -1089,7 +1177,7 @@
     "The first law gives ΔU = 100 − 100 = 0 J. This balance alone cannot establish that the cycle is possible."
   ],
   "1.11": [
-    "A reservoir maintains a fixed temperature during heat exchange. For a reversible cycle the entropy taken from the hot reservoir equals the entropy delivered to the cold one. Hence Qc/Qₕ = Tc/Tₕ.",
+    "For a reversible cycle the ratio of the heat amounts equals the ratio of absolute temperatures. Hence Qc/Qh = Tc/Th.",
     "Between 600 K and 300 K the smallest rejected fraction is 300/600 = 0.5. Subtract it from one to get a maximum efficiency of 0.5.",
     "Use absolute temperatures. The Carnot bound is 1 − 300/500 = 0.4."
   ],
@@ -1099,7 +1187,7 @@
     "Released heat has a negative sign for the system. Divide −800 J by 400 K to get −2 J/K."
   ],
   "1.14": [
-    "Entropy production measures irreversibility. For an isolated pair of reservoirs add both entropy changes. The hot side loses Q/Tₕ and the cold side gains Q/Tc. The sum must be nonnegative.",
+    "For an isolated pair of reservoirs add both entropy changes. The hot side loses Q/Th and the cold side gains Q/Tc. The sum must be nonnegative.",
     "Transfer 600 J from 600 K to 300 K. The changes are −1 and +2 J/K. The total gain of 1 J/K indicates an irreversible transfer.",
     "The hot reservoir loses 400/400 = 1 J/K. The cold one gains 400/200 = 2 J/K. The total is +1 J/K."
   ],
@@ -1109,17 +1197,17 @@
     "Divide by nR and substitute V₂/V₁ = e². Taking the natural logarithm gives 2."
   ],
   "2.0": [
-    "A thermodynamic potential combines state properties to suit particular constraints. The Helmholtz energy is F = U − TS. The Gibbs energy is G = H − TS. Substitute H = U + pV to relate them.",
+    "The products pV and TS both have units of energy. You can check a proposed identity by expanding every potential into U, pV and TS and cancelling equal terms.",
     "If U = 500 J, TS = 200 J and pV = 80 J, then F = 300 J. Adding pV gives G = 380 J.",
     "Use G = F + pV. Both terms are already energies, so add 180 + 70 = 250 J."
   ],
   "2.1": [
-    "The natural variables are the independent quantities whose differentials appear in the energy relation. At fixed composition, dG = −S dT + V dp. Each coefficient gives a partial derivative.",
+    "At fixed composition, dG = −S dT + V dp. Each coefficient gives a partial derivative.",
     "Hold temperature fixed so that dT = 0. The remaining equation is dG = V dp. Thus the pressure slope of G at fixed T is the volume.",
     "At fixed pressure dp = 0. The coefficient of dT is −S, so the answer is −12 J/K."
   ],
   "2.1a": [
-    "A Maxwell relation follows by differentiating a smooth potential twice in opposite orders. From dG = −S dT + V dp, one first derivative is −S and the other is V. Their cross derivatives must agree.",
+    "From dG = −S dT + V dp, one first derivative is −S and the other is V. Their cross derivatives must agree.",
     "Differentiate −S with respect to p at fixed T. Differentiate V with respect to T at fixed p. Equating the results gives (∂S/∂p)ₜ = −(∂V/∂T)ₚ.",
     "The two slopes have opposite signs. A volume slope of +3 implies an entropy slope of −3."
   ],
@@ -1139,17 +1227,17 @@
     "Ideal-gas enthalpy depends only on temperature. Equal enthalpies imply equal temperatures, so ΔT = 0 K."
   ],
   "2.4": [
-    "Integrating a partial derivative with respect to V determines the V-dependent part of the energy. The integration constant can depend on T. Use a second derivative condition or reference value to determine it.",
+    "The word “determine” may require deciding how much information the data actually supply. Two candidate functions can have the same volume derivative even if their temperature dependences differ.",
     "If (∂U/∂V)ₜ = 4/V², integrating gives U = −4/V + f(T). If (∂U/∂T)ᵥ = 3, then f(T) = 3T plus a constant.",
     "The term −4/V is identical at both endpoints. Only 3T changes, giving ΔU = 3 × 2 = 6."
   ],
   "2.5": [
-    "A characteristic function in its natural variables determines other equilibrium properties by differentiation. For thermal radiation, pressure is one third of energy density u. Using U = u(T)V in the internal energy equation gives T du/dT = 4u.",
+    "For thermal radiation, pressure is one third of energy density u. Using U = u(T)V in the internal energy equation gives T du/dT = 4u.",
     "Separate the variables to get du/u = 4 dT/T. Integration gives u proportional to T⁴. Tripling T multiplies u by 3⁴ = 81.",
     "The ratio u₂/u₁ equals (T₂/T₁)⁴. Doubling absolute temperature gives 2⁴ = 16."
   ],
   "3.1": [
-    "Stable equilibrium of an isolated system is an entropy maximum under the allowed changes. At fixed temperature and pressure the corresponding criterion is a minimum of Gibbs energy. Check the constraints before choosing the function.",
+    "For an isolated system, a small displacement from a strict entropy maximum must lower entropy. In a plot of S against one variable the slope vanishes at an interior maximum and negative curvature confirms a local maximum.",
     "For S = 8 − x² the slope is −2x and vanishes at zero. The second derivative is −2, so the stationary point is a maximum.",
     "Evaluate both states. S(0) = 10 and S(1) = 8. The change is 8 − 10 = −2."
   ],
@@ -1164,7 +1252,7 @@
     "A kilopascal litre is a joule. Apply the minus sign to 120 × 3 to obtain −360 J."
   ],
   "3.3": [
-    "A phase is a uniform region with well-defined properties. At common temperature and pressure a substance tends to transfer from higher to lower chemical potential. Coexistence requires equality for each transferable component.",
+    "At common temperature and pressure a substance tends to transfer from higher to lower chemical potential. Coexistence requires equality for each transferable component.",
     "If the liquid has μ = 500 J/mol and the vapour has μ = 480 J/mol, transferring one small amount to the vapour lowers G. At equilibrium this driving difference vanishes.",
     "Set the two chemical potentials equal. The coexisting phase also has μ = 360 J/mol."
   ],
@@ -1194,7 +1282,7 @@
     "Motion along a line needs x and pₓ. The phase space therefore has two dimensions."
   ],
   "6.2": [
-    "The density of states g(ε) counts available states per unit energy near ε. For a free particle ε = p²/(2m). In three dimensions the number of momentum states inside a sphere scales as p³.",
+    "For a free particle ε = p²/(2m). In three dimensions the number of momentum states inside a sphere scales as p³.",
     "Substituting p proportional to √ε gives a cumulative count proportional to ε raised to 3/2. Differentiating with respect to ε gives g proportional to √ε.",
     "Take the ratio √(9ε)/√ε = 3. The cumulative count and the density have different powers."
   ],
@@ -1204,12 +1292,12 @@
     "The lower level contributes 3 × 1 = 3 and the upper level contributes 2 × 4 = 8. The total is 11."
   ],
   "6.4": [
-    "A macrostate groups microstates with the same observed properties. Under equal a priori probabilities, each accessible microstate has the same weight. The probability of an event is its count divided by the total count.",
+    "Suppose two arrangements give one observed result and six give another. Even though every arrangement has the same probability, the second observed result occurs three times as often.",
     "With ten equally probable states, an event containing four has probability 4/10 = 0.4. The remaining six have combined probability 0.6.",
     "Two favourable states out of eight give 2/8 = 1/4 = 0.25."
   ],
   "6.5": [
-    "Multiplicity is the number of microscopic arrangements consistent with specified occupation numbers. For distinguishable particles, choosing which r of N particles go left gives N!/[r!(N − r)!] possibilities.",
+    "For distinguishable particles, choosing which r of N particles go left gives N!/[r!(N − r)!] possibilities.",
     "For three labelled particles, the counts for zero, one, two and three on the left are 1, 3, 3 and 1. The middle occupations are the most probable.",
     "Choose one of four labels for the left side. The other three must go right, giving four arrangements."
   ],
@@ -1219,32 +1307,32 @@
     "Divide the gap by kT to get ln 2. The negative exponent gives exp(−ln 2) = 1/2."
   ],
   "6.7": [
-    "A complete state includes all quantum labels, including spin. Bosons may share one state. The Pauli exclusion principle restricts a fermion state to occupancy zero or one. Identical particles carry no distinguishing labels.",
+    "The restriction for fermions is the Pauli exclusion principle. Two electrons may share the same spatial orbital when their spin labels differ, because then they occupy different complete states.",
     "Two bosons in two states have occupations (2,0), (1,1) or (0,2). Two identical fermions in the same two available states allow only (1,1).",
     "Choose two different states out of three. The pairs are 12, 13 and 23, giving three arrangements."
   ],
   "6.8": [
-    "Write x = exp[(ε − μ)/(kT)]. The mean occupation per state is 1/(x + 1) for fermions and 1/(x − 1) for bosons. For very large x the extra one has little effect.",
+    "To test whether the classical approximation is accurate, compare 1 with exp(x). A gas at high temperature and low density typically has many more accessible states than particles, so most states are empty.",
     "At x = 100 the Fermi value is 1/101 and the Bose value is 1/99. Both are close to the classical estimate 1/100.",
     "Use the exact plus sign for fermions. The occupation is 1/(4 + 1) = 0.2."
   ],
   "7.1": [
-    "A partition function is the total statistical weight. Divide a state’s weight by this sum to get its probability. A level containing g states of the same energy contributes g times one state’s weight.",
+    "Divide a state’s weight by this sum to get its probability. A level containing g states of the same energy contributes g times one state’s weight.",
     "For a ground state of weight 1 and three states of weight 0.2, the sum is 1 + 3 × 0.2 = 1.6. The ground-state probability is 1/1.6.",
     "Count the two excited states separately. The sum is 1 + 0.5 + 0.5 = 2."
   ],
   "7.2": [
-    "In the canonical ensemble F = −kT ln Z, where Z refers to the whole system. Pressure is minus the volume slope of F at fixed T and N. Thus p = kT(∂ ln Z/∂V) at fixed T,N.",
+    "For fixed particle number, volume and temperature, the probability model is called the canonical ensemble. Its whole-system partition function Z gives F = −kT ln Z. Pressure is minus the volume slope of F at fixed T and N. Thus p = kT(∂ ln Z/∂V) at fixed T,N.",
     "For an ideal gas Z contains V raised to the power N. Its logarithm contains N ln V. The volume derivative is N/V, giving p = NkT/V.",
     "Divide 600 J by 3 m³. Since a joule per cubic metre equals a pascal, the answer is 200 Pa."
   ],
   "7.3": [
-    "Speed is the magnitude of velocity. The Maxwell speed density is proportional to v² exp[−mv²/(2kT)]. The factor v² counts the increasing number of velocity directions in a shell of fixed thickness.",
+    "The Maxwell speed density is proportional to v² exp[−mv²/(2kT)]. The factor v² counts the increasing number of velocity directions in a shell of fixed thickness.",
     "At the positive maximum, the slope of the logarithm is 2/v − mv/(kT) = 0. Solving gives v = √(2kT/m). This is the most probable speed.",
     "At fixed mass the speed ratio is the square root of the temperature ratio. The result is √4 = 2."
   ],
   "7.4": [
-    "Equipartition applies to independent classical terms containing a squared coordinate or momentum. Each contributes kT/2 on average. Count energy terms carefully because one oscillation has both kinetic and potential energy.",
+    "For a free particle the energy is (pₓ² + pᵧ² + p_z²)/(2m). Three independent momentum squares contribute. In a harmonic oscillator the position also contributes through a squared displacement.",
     "For a free particle the three squared momentum components contribute 3kT/2. A one-dimensional harmonic oscillator has two quadratic terms and contributes kT.",
     "Five terms each supply half a unit of kT. Their sum is 5/2 = 2.5 in the requested units."
   ],
@@ -1254,7 +1342,7 @@
     "A fully excited vibration adds two terms. The total is 3 + 2 + 2 = 7, so the molar heat capacity is 7R/2 = 3.5R."
   ],
   "7.6": [
-    "Counting permutations of identical particles as different states would introduce an artificial mixing entropy. The classical dilute gas partition function includes a factor 1/N! to remove this overcounting.",
+    "A quick test for extensivity is to double N and V together at fixed T. The term N ln V alone introduces an unwanted contribution. Subtracting ln N! cancels it to leading order for large N.",
     "For three identical particles there are 3! = 6 ways to exchange labels. They describe the same physical configuration. Dividing the labelled count by six counts it once.",
     "The two samples have identical composition, temperature and pressure. Removing the partition introduces no distinguishable mixture, so ΔS of mixing is zero."
   ],
@@ -1264,12 +1352,12 @@
     "Differentiate the high-temperature molar energy 3RT with respect to T. The heat capacity is 3R, so enter 3."
   ],
   "8.1": [
-    "A level can contain many distinct quantum states. Its degeneracy g counts these states. A mean occupation is an average and may be fractional even when every measurement gives an integer.",
+    "The mean occupation need not be a whole number. If a state contains one particle in three of ten equally likely configurations and is empty in the other seven, its mean occupation is 0.3.",
     "For g = 3 and mean occupation 0.4, the level contains 1.2 particles on average. At energy 10 per particle the mean energy contribution is 12.",
     "First compute the population 4 × 0.3 = 1.2. Multiply by the energy 5 to get 6."
   ],
   "8.2": [
-    "The thermal wavelength λ measures a particle’s quantum length scale. With number density n = N/V, the parameter nλ³ estimates the number of particles in a cube of side λ. Small values favour classical statistics.",
+    "The mean separation scales as ρ^(−1/3). When the thermal wavelength is much smaller than that distance, wave overlap is small. At fixed density, cooling makes overlap more important.",
     "For a fixed species λ scales as 1/√T. Raising T by a factor of four halves λ and reduces nλ³ by a factor of eight at fixed density.",
     "At fixed temperature and mass the wavelength is unchanged. Multiplying n by three multiplies nλ³ by three."
   ],
@@ -1299,7 +1387,7 @@
     "Each particle contributes three positions and three momenta. Four particles give 4 × 6 = 24 dimensions."
   ],
   "9.2": [
-    "An ensemble is a collection of possible copies of a system under the same constraints. For the microcanonical ensemble energy, volume and particle number are fixed. Let Ω count accessible microstates in the allowed energy shell.",
+    "A single energy level can contain several equally probable states. When a problem asks for the probability of a level, include all those states in the numerator.",
     "If Ω = 20, each state has probability 1/20. A group of five states then has probability 5/20 = 0.25.",
     "One specified state has probability 1/Ω. Substituting 50 gives 1/50 = 0.02."
   ],
@@ -1309,7 +1397,7 @@
     "Take the reciprocal of 0.005 K⁻¹. This gives 200 K."
   ],
   "9.4": [
-    "A canonical system exchanges energy with a reservoir while keeping its volume and particle number fixed. Different microstates can have different energies. Normalize their Boltzmann weights by the partition function Z.",
+    "Different microstates can have different energies. Normalize their Boltzmann weights by the partition function Z.",
     "For weights 1 and 0.5, Z = 1.5. The probabilities are 1/1.5 and 0.5/1.5, or 2/3 and 1/3. Their sum is one.",
     "The total weight is 1.25. Divide the higher-energy weight 0.25 by 1.25 to get 0.2."
   ],
@@ -1324,12 +1412,12 @@
     "The mean is (2 + 6)/2 = 4. Each deviation has magnitude 2, so the mean squared deviation is 4."
   ],
   "9.6": [
-    "The number density ρ is N/V. The virial expansion describes how pressure departs from the ideal value at low density. Its first correction involves a temperature-dependent coefficient B₂ describing pair interactions.",
+    "The virial expansion describes how pressure departs from the ideal value at low density. Its first correction involves a temperature-dependent coefficient B₂ describing pair interactions.",
     "Keeping only the first correction gives p/(ρkT) ≈ 1 + B₂ρ. A value B₂ρ = 0.03 makes the pressure 1.03 times the ideal prediction.",
     "Add the signed correction to one. The result is 1 − 0.04 = 0.96."
   ],
   "9.10": [
-    "In a grand canonical ensemble the system exchanges particles and energy with a reservoir. Temperature T, volume V and chemical potential μ are fixed. Each state has weight exp[(μN − E)/(kT)].",
+    "Adding one particle at energy ε multiplies a state’s weight by exp[β(μ − ε)]. Increasing μ at fixed temperature favours larger particle numbers. The total probability is still normalized to one.",
     "For particle numbers 0 and 2 with weights 1 and 4, the probabilities are 1/5 and 4/5. Their weighted mean particle number is 0 × 1/5 + 2 × 4/5 = 1.6.",
     "Normalize the weights by 1 + 3 = 4. Only the occupied state contributes to the mean, giving 1 × 3/4 = 0.75."
   ],
@@ -1344,7 +1432,7 @@
     "For a factor of 25 the standard deviation grows by 5. Dividing by the new mean gives 5/25 = 0.2 of the original ratio."
   ],
   "9.12": [
-    "For a single state define x = exp[(μ − ε)/(kT)]. A fermion permits only occupations zero and one, giving a sum 1 + x. A boson permits every nonnegative integer, giving the geometric sum 1/(1 − x) when x is below one.",
+    "Each state of a noninteracting quantum gas has its own occupation sum. Their product gives Ξ. Taking its logarithm changes the product into a sum, so the total mean count can be obtained by adding the individual means.",
     "The mean occupation equals x times the derivative of the logarithm of the sum with respect to x. For bosons this gives x/(1 − x). At x = 0.5 the mean is 1.",
     "Use the Bose denominator 1 − 0.8 = 0.2. Dividing 0.8 by 0.2 gives 4 particles on average."
   ]
@@ -1393,9 +1481,9 @@
   "1.1": "Extensive quantities add. Temperature is intensive.",
   "1.4": "δW_on = −p_ext dV",
   "1.8": "Reversible ideal gas, fixed γ = Cₚ/Cᵥ: pVᵞ = constant",
-  "1.9": "η = (Qₕ − Qc)/Qₕ",
+  "1.9": "η = (Qh − Qc)/Qh",
   "1.10": "A reversible process can restore both system and surroundings.",
-  "1.11": "ηmax = 1 − Tc/Tₕ",
+  "1.11": "ηmax = 1 − Tc/Th",
   "1.13": "dS = δQrev / T",
   "1.14": "ΔStotal = ΔSsystem + ΔSsurroundings ≥ 0",
   "2.1a": "df = A dx + B dy  ⇒  (∂A/∂y)ₓ = (∂B/∂x)ᵧ",
@@ -2890,26 +2978,34 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     plot('8.3','基态比例 · Condensate fraction','T/Tc','N₀/N',0,1.5,0.5,x=>Math.max(0,1-x**1.5),'三维均匀理想气体在热力学极限下，达到临界温度后宏观凝聚消失。');
     plot('9.5a 9.11a','相对涨落 · Relative fluctuations','N/N₀','Fluctuation ratio',1,100,25,x=>1/Math.sqrt(x),'假定涨落按粒子数平方根的倒数缩小。');
     plot('9.10','单占概率 · Single occupancy','Occupied weight','Mean count',0,9,3,x=>x/(1+x),'只允许空态和单占态，空态权重固定为 1。');
-    function drawGraph(c,x){
+    function drawGraph(c,x,node,u){
       const {fn,min,max,xName,yName,shade}=c;
       const fmt=v=>Number(v.toFixed(4));
       const samples=Array.from({length:101},(_,i)=>min+(max-min)*i/100);
       const bottom=Math.min(0,...samples.map(fn)),top=Math.max(0,...samples.map(fn));
       const X=v=>52+302*(v-min)/(max-min), Y=v=>24+134*(top-v)/(top-bottom);
       const path=(f,values=samples)=>values.map((v,i)=>(i?'L':'M')+X(v)+','+Y(f(v))).join(' ');
-      const point=fn(x),slope=['0.3','0.4','0.5'].includes(lesson.id);
-      const discrete=['0.9','6.5','7.4','7.5','6.4','9.2','0.8'].includes(lesson.id);
+      const point=fn(x),slope=['0.3','0.4','0.5'].includes(u.id);
+      const discrete=['0.9','6.5','7.4','7.5','6.4','9.2','0.8'].includes(u.id);
       const lines=discrete?Array.from({length:max-min+1},(_,i)=>min+i):samples;
-      byId('diagram').innerHTML=`<svg viewBox="0 0 372 202" role="img" aria-label="${c.title}"><defs><clipPath id="plotClip"><rect x="51" y="22" width="305" height="139"/></clipPath></defs>
+      node.querySelector('.chart').innerHTML=`<svg viewBox="0 0 372 202" role="img" aria-label="${c.title}"><defs><clipPath id="plotClip-${courseIds.get(u.id)}"><rect x="51" y="22" width="305" height="139"/></clipPath></defs>
         <g stroke="var(--border-strong)" fill="none"><path d="M52 24V158H354"/><path d="M52 ${Y(0)}H354" stroke-dasharray="4 4"/></g>
         <g fill="var(--text-secondary)" font-size="12"><text x="52" y="14">${yName}</text><text x="354" y="197" text-anchor="end">${xName}</text><text x="45" y="30" text-anchor="end">${fmt(top)}</text><text x="45" y="159" text-anchor="end">${fmt(bottom)}</text><text x="52" y="176" text-anchor="middle">${min}</text><text x="354" y="176" text-anchor="middle">${max}</text></g>
         ${shade?`<path d="M52 158L52 ${Y(fn(min))} L${X(x)} ${Y(point)} V158Z" fill="var(--primary)" opacity=".2"/>`:''}
         <g fill="none" stroke-width="2.4" stroke="var(--primary)">${discrete?lines.map(v=>`<circle cx="${X(v)}" cy="${Y(fn(v))}" r="3"/>`).join(''):`<path d="${path(fn)}"/>`}
-        ${lesson.id==='1.8'?`<path d="${path(v=>200/v)}" stroke-dasharray="5 4" stroke-width="1.5"/>`:''}
-        ${slope?`<path d="${path(v=>point+2*x*(v-x))}" stroke="var(--warm)" clip-path="url(#plotClip)"/>`:''}
+        ${u.id==='1.8'?`<path d="${path(v=>200/v)}" stroke-dasharray="5 4" stroke-width="1.5"/>`:''}
+        ${slope?`<path d="${path(v=>point+2*x*(v-x))}" stroke="var(--warm)" clip-path="url(#plotClip-${courseIds.get(u.id)})"/>`:''}
         <path d="M${X(x)} 158V${Y(point)}H52" stroke="var(--warm)" stroke-dasharray="3 4" stroke-width="1.3"/></g>
         <circle fill="var(--warm)" stroke="var(--surface)" stroke-width="2" cx="${X(x)}" cy="${Y(point)}" r="5.5"/></svg>`;
-      byId('values').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　Slope = '+fmt(2*x):shade?lesson.id==='1.4'?'　W = '+fmt(-100*(x-1))+' J':'　Area = '+fmt(x*x):'');
+      node.querySelector('.plotVal').textContent=xName+' = '+fmt(x)+'　→　'+yName+' = '+fmt(point)+(slope?'　Slope = '+fmt(2*x):shade?u.id==='1.4'?'　W = '+fmt(-100*(x-1))+' J':'　Area = '+fmt(x*x):'');
+    }
+    function bindFigure(node,u){
+      const c=curves[u.id];
+      if(!c)return;
+      const slider=node.querySelector('.sheet input');
+      slider.oninput=()=>drawGraph(c,+slider.value,node,u);
+      node.querySelector('.resetGraph').onclick=()=>{slider.value=c.x0;slider.oninput()};
+      slider.oninput();
     }
     function rail(){
       byId('basicScore').textContent=passed.size+' / '+lessons.length;
@@ -2917,77 +3013,1398 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       byId('tutorialNavBar').innerHTML=Object.entries(sections).map(([ch,name])=>{
         const here=ch===lesson.ch;
         const units=lessons.filter(u=>u.ch===ch);
-        const first=units.find(u=>!passed.has(u.id))||units[0];
+        const first=continuous?units[0]:units.find(u=>!passed.has(u.id))||units[0];
         return `<button class="chapter ${here?'on':''}" data-go="${first.id}"><small>${ch.padStart(2,'0')}</small>${name}<i>${readModules.has('ch'+ch)?'✓':here?'−':'+'}</i></button>`+
         (here?units.map(u=>`<button class="subunit ${u.id===lesson.id?'active':''} ${passed.has(u.id)?'done':''}" data-go="${u.id}">${u.id} ${u.en}</button>`).join(''):'');
       }).join('');
     }
-    function renderTutorial(){
-      if(activeTutorialId!=='ch'+lesson.ch)lesson=lessons.find(u=>'ch'+u.ch===activeTutorialId)||lessons[0];
-      const u=lesson,idx=lessons.indexOf(u),prev=lessons[idx-1],next=lessons[idx+1];
-      const m=TUTORIAL_MODULES.find(v=>v.id===activeTutorialId);
-      const c=curves[u.id];
+
+    const readings = {
+  "0.1": [
+    "We describe a system by *physical quantities*. Every measured value needs both a number and a unit. Temperature T measures thermal state. Its absolute scale starts at zero kelvin (K). Read “from A to B” as starting at A and ending at B.",
+    "T 是温度，K 是开尔文。from 后是初态，to 后是末态。by 表示变化了多少，to 表示变到多少。",
+    "Label the initial and final readings with subscripts 1 and 2.",
+    "Write final minus initial before inserting the numbers. Keep the minus sign for cooling.",
+    "For “decrease by how much” give the positive magnitude. For ΔT give the signed change."
+  ],
+  "0.2": [
+    "*Pressure* p is force per unit area and volume V is space occupied. SI units are the pascal and cubic metre. The dot in Pa·m³ means multiplication. A negative exponent means a reciprocal, so m⁻² means 1/m².",
+    "压强是单位面积所受的垂直力。帕乘立方米就是焦耳。1 L = 10⁻³ m³，1 kPa = 10³ Pa。",
+    "Write every numerical value with its unit. Replace prefixes by powers of ten.",
+    "Cancel units algebraically. For pV, use (N/m²) × m³ = N·m, the unit of energy.",
+    "Check that the unit matches the requested physical quantity before rounding."
+  ],
+  "0.3": [
+    "A *function* y = f(x) assigns an output y to each input x. A graph places x horizontally and y vertically. The symbol d/dx means “differentiate with respect to x”. It asks how rapidly the output changes locally.",
+    "函数表示输入和结果的对应关系。导数是某一点的局部斜率，单位是纵轴单位除以横轴单位。",
+    "Identify the horizontal variable. Keep any constant multipliers outside the derivative.",
+    "Use d(xⁿ)/dx = n x^(n−1) for powers. Differentiate a constant to zero.",
+    "Substitute the point only after differentiating. Check whether the graph rises, falls or is flat there."
+  ],
+  "0.4": [
+    "Pressure can depend on both volume and temperature. To describe one dependence unambiguously, specify a *constraint*, the quantity held fixed. Read (∂p/∂T)ᵥ as “partial derivative of pressure with respect to temperature at constant volume”.",
+    "偏导上面的量是结果，下面的量是要改变的变量，括号外下标表示保持不变的量。held fixed 与 at constant 意思相同。",
+    "Circle the variable after ∂ in the denominator. Underline the fixed subscript.",
+    "Treat the fixed variable as a number. Differentiate only with respect to the circled variable.",
+    "Substitute the given values and attach the units of numerator divided by denominator."
+  ],
+  "0.5": [
+    "A small change can have several causes. A *total differential* combines the slopes you just calculated. If z depends on x and y then dz = (∂z/∂x)ᵧ dx + (∂z/∂y)ₓ dy. Each slope multiplies its own change.",
+    "全微分把每个方向的偏导乘对应的小变化，再相加。d 表示微小变化，Δ 表示有限差值。",
+    "List the independent variables and compute one partial slope for each.",
+    "Evaluate the slopes at the initial point. Multiply by signed changes, including decreases.",
+    "Add the terms. Keep products of changes only when the question asks for an exact finite change rather than the differential."
+  ],
+  "0.6": [
+    "A *definite integral* adds narrow strips. In ∫ₐᵇ f(x) dx, a is the lower limit, b the upper limit and dx identifies the variable and strip width. The area below the horizontal axis counts negatively.",
+    "∫ 从下限累加到上限，dx 说明按哪个量积分。被积函数为负时对结果作负贡献。",
+    "Write the bounds beside ∫. Identify what stays constant and take constant factors outside.",
+    "Find an antiderivative. For xⁿ with n different from −1 use x^(n+1)/(n+1). For 1/x with x positive use ln x.",
+    "Evaluate upper minus lower. Check the sign against the area and the units against height times width."
+  ],
+  "0.7": [
+    "The *exponential* exp(x) means eˣ. Its derivative is itself. The inverse function ln x, read “natural log of x”, has slope 1/x for x positive. Hence integrating 1/x between two positive limits gives the logarithm of their ratio.",
+    "exp(x) 就是 e 的 x 次方。自然对数 ln 是它的反函数。先把同单位的量相除，再取对数。",
+    "Reduce ratios and collect powers. Use ln(a/b) = ln a − ln b and ln(aʳ) = r ln a.",
+    "Cancel inverse functions such as ln(exp x). Check that every logarithm has a positive dimensionless argument.",
+    "Use the sign check. For a ratio below one its logarithm is negative. At one it is zero."
+  ],
+  "0.8": [
+    "An *outcome* is a possible result. Its weight tells how strongly to count it. In Σᵢ PᵢEᵢ, sigma means add one term per outcome i. Pᵢ is the probability and Eᵢ is the corresponding energy. Read ⟨E⟩ as “mean energy”.",
+    "Σ 是逐项求和，尖括号表示平均。权重可以没有归一化，概率的和必须是 1。",
+    "Make columns for outcome, weight, probability and contribution.",
+    "Divide each weight by the sum of all weights. Multiply each outcome value by its probability.",
+    "Add the contributions. The mean must lie between the smallest and largest possible values."
+  ],
+  "0.9": [
+    "When outcomes arise in many ways we need *counting rules*. Independent choices multiply. If exchanging two selected items leaves the same selection, count that selection only once. The symbol ∏ means multiply a sequence of factors.",
+    "独立选择用乘法，互斥的情况用加法。∏ 表示连乘。组合只看选中了谁，排列还关心顺序。",
+    "Decide whether order matters and whether each position may be chosen again.",
+    "For r distinct ordered selections from n positions write n(n−1)…(n−r+1). Divide by r! for unordered selections.",
+    "Check C(n,r) = C(n,n−r). Choosing the occupied positions also fixes all unoccupied positions."
+  ],
+  "1.1": [
+    "We now connect measurements to matter. Draw a *boundary* around the system. Everything outside is the surroundings. An open system may exchange matter. A closed system retains its matter. An isolated system exchanges neither matter nor energy. A state is described by measurable properties such as p, V and T.",
+    "研究对象叫系统，其余叫环境。开系可交换物质，闭系不交换物质，孤立系连能量也不交换。先认边界，才知道该算谁的变化。",
+    "List the allowed exchanges across the boundary. Check thermal, mechanical and material equilibrium where relevant.",
+    "Ask what doubles when two identical copies are combined at the same conditions. Volume and total energy are extensive.",
+    "Keep intensive quantities such as temperature and pressure unchanged when the initial states are identical and remain undisturbed."
+  ],
+  "1.2": [
+    "A *thermal contact* allows energy to pass because of a temperature difference. Thermal equilibrium means no net transfer caused by such a difference. A thermometer is a third system whose reading provides the common temperature.",
+    "热平衡的条件是温度相同。摄氏度与开尔文的零点不同，温差数值相同。",
+    "Identify an absolute temperature or a temperature difference.",
+    "For a Celsius reading add 273.15 to obtain kelvin. For a difference the two offsets cancel.",
+    "Use kelvin for temperature ratios, products in gas laws and absolute limits."
+  ],
+  "1.3": [
+    "An *ideal gas* neglects particle volume and interactions except during collisions. One mole (mol) contains approximately 6.022 × 10²³ particles. Lowercase n counts moles, uppercase N counts particles. R ≈ 8.314 J/(mol K) and Boltzmann’s constant k ≈ 1.381 × 10⁻²³ J/K obey nR = Nk.",
+    "n 是物质的量，N 是粒子数，两种计数分别配 R 和 k。等温 isothermal、等压 isobaric、等容 isochoric 先圈出不变量。",
+    "Pick pV = nRT for moles or pV = NkT for particles. Use absolute pressure and temperature.",
+    "For a fixed sample write p₁V₁/T₁ = p₂V₂/T₂ and cancel the quantities held constant.",
+    "Isolate the unknown, then substitute. A tripled volume at fixed T should reduce pressure by the inverse factor."
+  ],
+  "1.3a": [
+    "A *response coefficient* is a normalized slope. Alpha α = (∂V/∂T)ₚ/V measures thermal expansion. Kappa κₜ = −(∂V/∂p)ₜ/V measures compression. In this chapter β = (∂p/∂T)ᵥ/p measures pressure response. The subscript T means isothermal.",
+    "体胀系数看升温后体积的相对变化，压缩系数看加压后体积的相对减小。这里 β 是压强系数，到统计物理中会改用别的定义。",
+    "Rearrange the equation of state to express the quantity in the derivative numerator.",
+    "Hold the subscripted variable fixed, take the derivative and divide by the original volume or pressure.",
+    "Check the sign and units. For an ideal gas α = β = 1/T, κₜ = 1/p and α = pβκₜ."
+  ],
+  "1.4": [
+    "*Work* is energy transferred mechanically. Here W means work done on the system. The small symbol δ in δW marks a path-dependent transfer. A gas pushing a boundary outward supplies work to its surroundings. The opposing external pressure determines how much.",
+    "本讲义取外界对系统做功为正。by the gas 是气体对外做功，on the gas 是外界对气体做功。δW 表示沿过程传递的功，W 不是状态量。",
+    "Underline “by” or “on”. Mark V₁ and V₂ on the horizontal axis of a p–V diagram.",
+    "Use W_on = −∫p_ext dV, where p_ext is the opposing pressure. For constant external pressure take it outside. For reversible isothermal ideal-gas expansion substitute nRT/V.",
+    "Reverse the sign to give W_by. Identify the area under the correct pressure curve and check that compression gives positive W_on."
+  ],
+  "1.5": [
+    "*Heat* is energy transferred because of a temperature difference. Define Q as heat entering the system. Internal energy U records microscopic energy stored in the system. Energy conservation links a change in U to both ways energy can cross the boundary.",
+    "吸热 Q 为正，放热为负。ΔU 只取决于初末态。走完一圈 ΔU 为零，但热和功都可以不为零。",
+    "Make two signed entries. “Absorbs” adds heat, “releases” subtracts it. Convert any work by the gas to work on it.",
+    "Set the blocked transfer to zero. An insulated boundary blocks heat and a rigid boundary blocks volume work.",
+    "Add Q and W_on. For a complete cycle set ΔU to zero and solve for the missing transfer."
+  ],
+  "1.6": [
+    "*Heat capacity* C has units J/K for the specified sample. The subscripts on Cᵥ and Cₚ name what is held fixed. Enthalpy H adds the pressure–volume term to U. At fixed pressure the expansion work needed during heating is included in the change of H.",
+    "总热容用 J/K，摩尔热容用 J/(mol K)。定容看内能 U，定压且只有体积功时看焓 H。",
+    "Identify the constraint and whether the given capacity applies to one mole or the entire sample.",
+    "Use Qᵥ = ΔU or Qₚ = ΔH for a closed system with only volume work in the stated process. Multiply molar values by n.",
+    "For constant capacity use CΔT. If C depends on temperature integrate C(T) dT over the stated interval."
+  ],
+  "1.7": [
+    "For an ideal gas, *Joule’s law* says that at fixed amount U depends only on T. The pressure and volume can change without changing U if T stays fixed. A subscript m in Cᵥ,ₘ means per mole. Read γ as gamma, the dimensionless ratio Cₚ/Cᵥ.",
+    "理想气体内能只随温度改变。定压比定容多出的热容是每摩尔 R。比热容比 γ 没有单位。",
+    "Decide whether the data are total or molar capacities. Use nR for their total difference and R for their molar difference.",
+    "Use the difference to find the missing capacity. Divide Cₚ by Cᵥ if γ is requested.",
+    "If γ and n are given instead, solve Cᵥ = nR/(γ − 1) and Cₚ = γCᵥ. Check Cₚ > Cᵥ."
+  ],
+  "1.8": [
+    "*Adiabatic* describes the absence of heat transfer. Reversible means both system and surroundings could be restored by reversing the process. A quasistatic path passes through states arbitrarily close to equilibrium. Friction can still make such a slow path irreversible.",
+    "绝热只给出 Q = 0。还要有可逆、理想气体、热容比恒定等条件，才能使用 pVᵞ 不变。",
+    "Start from Q = 0 and ΔU = W_on. For given work this alone can be enough.",
+    "For a reversible ideal gas with constant capacities use Cᵥ dT = −nRT dV/V. Divide by T and integrate to obtain TV^(γ−1) = constant.",
+    "Use pV = nRT to obtain pVᵞ = constant. In a general polytropic law pVʳ = constant the given exponent r need not equal γ."
+  ],
+  "1.9": [
+    "A *cycle* returns a working substance to its starting state. A reservoir supplies or absorbs heat at practically constant temperature. A heat engine delivers work. A refrigerator takes in work to extract heat from the cold reservoir. Here Qh and Qc denote positive heat amounts.",
+    "循环回到初态。热机求输出功与吸热量的比，制冷机求从冷源吸热与输入功的比。都先用正的热量大小画箭头。",
+    "Draw the hot and cold reservoirs. Mark which direction the heat and work arrows point.",
+    "For an engine write W_out = Qh − Qc. Divide W_out by Qh for efficiency η, read “eta”.",
+    "For a refrigerator write W_in = Qh − Qc and COP = Qc/W_in. The coefficient of performance may exceed one."
+  ],
+  "1.10": [
+    "The *second law* tests the direction of a proposed change. The Kelvin–Planck statement rules out a cycle whose only effect converts heat from a single source entirely to work. The Clausius statement rules out moving heat from cold to hot as the sole effect.",
+    "开尔文表述限制单热源完全变功，克劳修斯表述限制热量自行从冷到热。能量守恒只是第一步，还要判断方向是否可能。",
+    "Read “by the first law alone” literally. Balance energy before considering feasibility.",
+    "List every change left in the surroundings after one cycle. Check whether work input or another reservoir is present.",
+    "For a two-reservoir engine compare the claimed efficiency with the reversible limit derived next."
+  ],
+  "1.11": [
+    "A *Carnot cycle* consists of two reversible isothermal processes linked by two reversible adiabatic processes. Heat enters at the hot absolute temperature Th and leaves at the cold temperature Tc. For a reversible cycle the heat ratio equals the temperature ratio.",
+    "卡诺循环由两段等温、两段绝热组成。最高效率只看两个热源的开尔文温度。maximum、reversible、Carnot 是重要题眼。",
+    "Rank the reservoir temperatures in kelvin. Set Qc/Qh = Tc/Th for the reversible limit.",
+    "For an engine compute ηmax = 1 − Tc/Th. For a refrigerator compute COPmax = Tc/(Th − Tc).",
+    "Check the limiting case Th = Tc for engine efficiency. A proposed engine above the bound is impossible."
+  ],
+  "1.13": [
+    "*Entropy* S measures how heat transfer and irreversibility constrain state changes. Divide reversible heat entering by absolute temperature to define a small entropy change. The unit is J/K. The d in dS marks a change of a state function, whereas δQ is a transfer along a path.",
+    "熵 S 是状态量。先找一条连接相同初末态的可逆路径。恒温才能直接把 T 移到积分号外。",
+    "Identify whose entropy is requested. Sign the heat relative to that body.",
+    "Use ΔS = ∫δQ_rev/T. For reversible constant-temperature exchange use Q_rev/T. For heating with constant capacity use C ln(T₂/T₁).",
+    "Check the sign and unit. A body losing heat can have a negative change even though total entropy cannot decrease in isolation."
+  ],
+  "1.14": [
+    "*Entropy production* is the part generated inside a process. Heat can also carry entropy across a boundary. When system and surroundings form an isolated whole, adding all their entropy changes gives the entropy produced.",
+    "熵可以随热量传递，也可以因不可逆过程产生。判断可行性要把系统和环境都算上。",
+    "Give each body a separate line. Use a negative sign for the donor and a positive sign for the receiver.",
+    "For heat Q exchanged between fixed temperatures add −Q/Th and Q/Tc. For changing temperatures integrate instead.",
+    "A positive total indicates irreversibility, zero is the reversible limit and a negative total contradicts the second law for an isolated whole."
+  ],
+  "1.15": [
+    "A *vacuum* offers no opposing pressure. A gas freely expanding into it may change volume with zero work. For an ideal gas with constant total Cᵥ, a reversible reference path gives dS = Cᵥ dT/T + nR dV/V. Its integral also applies to irreversible changes between equilibrium states.",
+    "自由膨胀时外压为零。绝热自由膨胀的理想气体温度不变，但可占体积变大，熵会增加。不可用实际 Q = 0 直接断言 ΔS = 0。",
+    "Find W from external pressure and Q from the insulation condition. Use the first law to determine ΔU and hence ΔT for an ideal gas.",
+    "Integrate along a reversible reference path. Write both logarithms with final over initial values.",
+    "Cross out the temperature term only if the temperatures agree. Expansion into extra volume must give a positive entropy change."
+  ],
+  "2.0": [
+    "A *thermodynamic potential* packages energy and the variables controlled in a problem. Starting from U, adding pV gives enthalpy H. Subtracting TS from U gives Helmholtz energy F, sometimes called A. Doing both gives Gibbs energy G. All four have energy units.",
+    "四个函数从内能 U 出发。加 pV 得焓 H，减 TS 得自由能 F，两步都做得吉布斯能 G。先看给了什么，再找最短的换算关系。",
+    "Write U, H, F and G as corners of a square. Move horizontally by adding pV and vertically by subtracting TS.",
+    "Choose a path from the given quantity to the unknown one. Reverse the sign for a backward move.",
+    "Convert pressure times volume and temperature times entropy to the same energy unit before adding."
+  ],
+  "2.1": [
+    "For a simple compressible closed system of fixed composition, *natural variables* are the independent arguments of a potential’s differential. Start with dU = T dS − p dV. The coefficient of dS is T and the coefficient of dV is −p. This is a relation between equilibrium states.",
+    "先从 dU 出发。展开乘积微分 d(pV) 和 d(TS) 时各有两项，抵消后剩下的微分量告诉你自然变量。",
+    "Choose the potential matching the two independent variables in the derivative.",
+    "Expand d(pV) = p dV + V dp and d(TS) = T dS + S dT. Cancel opposite terms.",
+    "Set the differential of the fixed quantity to zero. Read off the coefficient of the remaining differential with its sign."
+  ],
+  "2.1a": [
+    "A *mixed derivative* takes one slope and then differentiates it in a second direction. For a smooth state function the order can be exchanged. The Maxwell relations use this fact to replace an entropy derivative with a slope of observable p, V or T.",
+    "对同一个光滑函数先后求两次偏导，交换次序结果相同。等式两边的负号取决于原微分中各项的系数。",
+    "Find a differential containing both required independent variables. Write it as df = A dx + B dy.",
+    "Differentiate A with respect to y at fixed x and B with respect to x at fixed y.",
+    "Equate the cross derivatives and isolate the requested one. Check the result with an ideal-gas equation if possible."
+  ],
+  "2.2": [
+    "The *internal pressure* (∂U/∂V)ₜ measures how energy changes with volume at fixed temperature. Its unit J/m³ equals Pa. A material with interactions can have a nonzero value even when its temperature stays fixed.",
+    "内压是定温下内能对体积的偏导。由 dU 除以 dV 后，需用 F 的麦克斯韦关系把熵的偏导换掉。",
+    "Write (∂U/∂V)ₜ = T(∂S/∂V)ₜ − p. Use dF to replace (∂S/∂V)ₜ by (∂p/∂T)ᵥ.",
+    "Differentiate the stated pressure equation at constant volume. Multiply the slope by T.",
+    "Subtract the full original pressure, including temperature-independent terms. Linear terms proportional to T cancel."
+  ],
+  "2.2a": [
+    "Compare heating at fixed pressure with heating at fixed volume. At fixed pressure the sample can expand. This adds a *volume contribution* to the temperature derivative of entropy, proportional to (∂S/∂V)ₜ(∂V/∂T)ₚ.",
+    "沿定压路径加热，体积也发生变化。将熵对温度的变化拆成定容部分与体积部分，才能推出热容差。",
+    "Start from Cₚ − Cᵥ = T(∂S/∂V)ₜ(∂V/∂T)ₚ. Replace the first slope using the Maxwell relation.",
+    "Use dV/V = α dT − κₜ dp to obtain (∂p/∂T)ᵥ = α/κₜ and (∂V/∂T)ₚ = Vα.",
+    "Multiply and simplify. Check the ideal-gas case by substituting α = 1/T and κₜ = 1/p."
+  ],
+  "2.3": [
+    "The *Joule–Thomson coefficient* μJT is the temperature change per pressure change at constant enthalpy. “Throttled” signals steady flow through a restriction. Insulated throttling and reversible adiabatic expansion impose different constraints.",
+    "节流看焓 H 不变，可逆绝热看熵 S 不变，自由膨胀常看内能 U 不变。μJT 是焦耳–汤姆孙系数，降压时 Δp 为负。",
+    "Write dH = Cₚ dT + [V − T(∂V/∂T)ₚ] dp using dH = T dS + V dp and a Maxwell relation.",
+    "Set dH = 0 and solve for dT/dp. For an ideal gas insert V = nRT/p.",
+    "For a small drop use ΔT ≈ μJT Δp. Positive μJT with negative Δp gives cooling."
+  ],
+  "2.4": [
+    "A *state function* is recovered by integrating a partial derivative while preserving dependence on the other variables. Integration with respect to V cannot tell us the part that depends only on T. That is why an unknown function survives.",
+    "对 V 积分时，任何只含 T 的项求 V 偏导后都会消失。积分后要保留 f(T)，再用热容或参考状态确定它。",
+    "Obtain the volume derivative of U from the equation of state. Integrate only in V and append f(T).",
+    "Differentiate the candidate U in T at fixed V. Match it to Cᵥ to solve for f′(T).",
+    "Integrate once more. Use a reference value for the last constant or cancel it in a difference."
+  ],
+  "2.5": [
+    "A *characteristic function* given in its natural variables determines the rest of the thermodynamics. For F(T,V), S and p are the negatives of its two slopes. Radiation is energy carried by electromagnetic waves. Here u = U/V denotes its energy per unit volume. Lowercase u in a different problem may mean energy per mole.",
+    "给出 F(T,V) 后，分别求偏导得到 S 和 p，再由 U = F + TS 求内能。热辐射中小写 u 表示单位体积的能量。",
+    "Write the exact differential before differentiating the supplied expression. Hold the other natural variable fixed.",
+    "Recover p and S with their signs, then substitute them into the definition of the potential to find U.",
+    "For a radiation law check that p = U/(3V). Check exponents by doubling T at fixed V."
+  ],
+  "3.1": [
+    "An *equilibrium criterion* tells which change is favoured under stated surroundings. At fixed energy, volume and particle number an isolated system maximizes entropy. A heat reservoir keeps T fixed and changes the appropriate criterion. At fixed T,V minimize F and at fixed T,p minimize G for a closed simple system.",
+    "先看约束再选判据。孤立系熵最大，定温定容自由能最小，定温定压吉布斯能最小。导数为零只说明可能是极值。",
+    "List the fixed variables and choose S, F or G. Identify the allowed displacement x.",
+    "For an interior candidate solve the first-derivative equation. Test the second derivative for a maximum or minimum.",
+    "Compare remaining candidates and allowed endpoints. If asked for a finite change subtract the two actual function values."
+  ],
+  "3.2": [
+    "When material crosses the boundary, its amount becomes an extra variable. The coefficient of dn is *chemical potential* μ, read “mu”. For moles μ is in J/mol. With particle number N the corresponding coefficient is energy per particle. Lowercase s and v here denote S/n and V/n.",
+    "开系多出 μ dn 项。用摩尔数 n 求导得到摩尔化学势，用粒子数 N 求导得到每粒子的化学势。证明时一定说明固定了什么。",
+    "At fixed T and p write G = n g(T,p) for a pure homogeneous phase. Here g is molar Gibbs energy.",
+    "Differentiate in n. Since g is fixed under these conditions, μ = (∂G/∂n) at fixed T,p = g.",
+    "For U = nu at fixed S,V the ratios S/n and V/n change with n. Applying the product rule instead gives μ = u − Ts + pv."
+  ],
+  "3.2a": [
+    "A reservoir may control μ rather than the number of particles. Subtract μn from F to replace dn by dμ. The course calls this *grand potential* J. Other texts write Ω. A J after a number also denotes the unit joule, so use the context.",
+    "巨势 J = F − μn，常见另一种记号是 Ω。自然变量为 T、V、μ。注意区分函数 J 和单位焦耳 J。",
+    "Write dF = −S dT − p dV + μ dn and subtract d(μn) = μ dn + n dμ.",
+    "Read S, p and n from the three negative slopes of J. Keep the other two natural variables fixed each time.",
+    "For a single homogeneous bulk phase use G = μn and F = G − pV to derive J = −pV."
+  ],
+  "3.3": [
+    "A *phase* is a homogeneous region such as a liquid or its vapour. At coexistence the phases can exchange heat, volume and particles without a net driving force. Label them 1 and 2. Their amounts and molar volumes can still differ.",
+    "两相平衡要求温度、压强和同一组分的化学势分别相等。两相的体积、熵和物质的量不必相等。",
+    "Write the three equality conditions for flat interfaces without external fields. Identify any that the question already guarantees.",
+    "For a transfer dn from phase 1 to phase 2 at fixed T,p, use dG = (μ₂ − μ₁)dn.",
+    "A negative dG favours transfer in that direction. At equilibrium solve μ₁(T,p) = μ₂(T,p)."
+  ],
+  "3.4": [
+    "*Latent heat* L is the energy absorbed per mole on a reversible phase change at fixed T and p. Let Δv = v₂ − v₁ and Δs = s₂ − s₁ use the same direction. Along the coexistence line dμ = −s dT + v dp for each phase.",
+    "克拉珀龙方程先统一相变方向。摩尔潜热配摩尔体积差。压强随温度变化的斜率可以为负。",
+    "Set dμ₁ = dμ₂, collect the dp terms on one side and the dT terms on the other.",
+    "Substitute Δs = L/T. Divide by Δv and dT to obtain dp/dT.",
+    "Convert L to J/mol and Δv to m³/mol. Check that the sign agrees with the relative changes of entropy and volume."
+  ],
+  "3.5": [
+    "In the *van der Waals equation* v is molar volume, a describes attraction and b accounts for excluded volume. A critical isotherm has a flat point of inflection. Both its slope and its curvature there vanish.",
+    "范德瓦耳斯方程中的 a 描述吸引，b 表示排除体积。临界等温线有水平拐点，需要一阶和二阶导数同时为零。",
+    "At fixed T differentiate p(v) once and twice. Set both derivatives to zero at vc and Tc.",
+    "Divide the equations to eliminate RTc, then solve for vc. Insert it back to find Tc.",
+    "Use the original equation to obtain pc. The model predicts vc = 3b, Tc = 8a/(27Rb) and pc = a/(27b²)."
+  ],
+  "3.7": [
+    "The *order of a transition* in the Ehrenfest classification comes from the first derivative order of molar Gibbs energy that is discontinuous. Its temperature slope is −s and its pressure slope is v. Heat capacity, expansion and compressibility involve second derivatives.",
+    "先看摩尔熵和摩尔体积有没有跳变。二者都连续而热容等二阶量跃变时，不能把 0/0 直接代入克拉珀龙方程。",
+    "Compare s and v on the two sides. A jump in either is first order. Compute L = TΔs if relevant.",
+    "For the classical second-order case differentiate the equalities s₁ = s₂ and v₁ = v₂ along the transition line.",
+    "Use the resulting Ehrenfest slopes ΔCₚ,ₘ/(TvΔα) and Δα/Δκₜ when the denominators are nonzero. Use molar capacities with molar v."
+  ],
+  "3.10": [
+    "The *ground state* is the lowest-energy state. A crystal is a solid with a repeating microscopic structure. The third law fixes an entropy reference for a perfect crystal with a unique ground state. A low-temperature heat capacity law can therefore determine absolute entropy without an arbitrary additive constant.",
+    "基态是能量最低的状态。理想完整晶体在唯一基态条件下，零温熵取零。由热容求熵，先除以温度再积分。",
+    "Choose the appropriate heat capacity for the fixed constraint. Write S(T) − S(0) as the integral of C(t)/t from 0 to T.",
+    "Substitute the low-temperature power law and integrate. Add latent-heat terms L/T at any first-order transitions crossed.",
+    "Check that the assumed law holds over the full interval. Doubling T in a power law multiplies the result by two raised to that power."
+  ],
+  "6.1": [
+    "Thermodynamics describes the whole sample. *Statistical physics* explains its properties by counting possible microscopic configurations. A particle of mass m and velocity v has momentum p = mv at ordinary speeds. Here p labels momentum. A coordinate and its momentum form a pair.",
+    "从宏观转到微观。此处 p 表示动量，位置和对应动量各占一个坐标。机会相同的状态要逐个计数。",
+    "Count the independent ways the particle can move after constraints. Call this number r.",
+    "Write r position coordinates and r matching momentum coordinates, giving dimension 2r.",
+    "For a semiclassical state count divide the accessible phase volume by hʳ, where h is Planck’s constant, approximately 6.626 × 10⁻³⁴ J·s. Add any spin factor separately."
+  ],
+  "6.2": [
+    "A particle’s allowed energies are *levels*. Different quantum states may share a level. Their number is the degeneracy g. Read ε as epsilon, the energy of one particle. D(ε), also written g(ε) for continuous energies, is a density per unit energy.",
+    "能级是允许的能量值，简并度是同一能量对应的状态个数。态密度是每单位能量内有多少状态。",
+    "Count states up to momentum p. For a three-dimensional box multiply volume V by 4πp³/3, then divide by h³ and include spin degeneracy if specified.",
+    "For a nonrelativistic particle substitute p = √(2mε) to express the cumulative count in energy.",
+    "Differentiate once to find D(ε). Multiply by a small interval Δε or integrate over a larger interval for the number of states."
+  ],
+  "6.3": [
+    "The *occupation number* aᵢ, also written nᵢ, counts particles sharing energy εᵢ. It can differ from the number gᵢ of states available there. Capital E refers to the combined energy and N to the total particle count.",
+    "aᵢ 是实际粒子数，gᵢ 是可用状态数，εᵢ 是一个粒子在该能级的能量。求总能量时要先逐行相乘。",
+    "Draw columns headed i, εᵢ, gᵢ, aᵢ and aᵢεᵢ.",
+    "Sum the occupations to find N. For independent particles sum the last column to find E.",
+    "If a question gives occupation per state multiply by gᵢ first. Skip this factor when the occupation already covers the entire level."
+  ],
+  "6.4": [
+    "The same observed *macrostate* can arise from many microstates. Let Ω, read “capital omega”, count the accessible microstates. Equal a priori probability assigns each the same chance in an isolated equilibrium system. Here Ω is a count, distinct from the earlier grand potential.",
+    "一个宏观态可能对应多个微观态。等概率指允许的微观态等概率。这里 Ω 表示可达微观态数，熵为 k ln Ω。",
+    "Count the equally likely microstates compatible with the constraints. Count the subset giving the requested outcome.",
+    "For probability divide favourable by total. For entropy take k times the natural logarithm of the count.",
+    "Independent systems have multiplying counts. Check that the logarithm converts their product into a sum of entropies."
+  ],
+  "6.5": [
+    "*Multiplicity* W counts arrangements giving a chosen occupation list. For distinguishable particles first allocate labels to the levels. Then each of the aᵢ particles has gᵢ possible states within its level. Some notes use ωᵢ instead of gᵢ.",
+    "最概然分布就是允许的分布中微观排法最多的那个。先按能级分配粒子，再数简并度带来的内部排法。",
+    "Keep only lists satisfying both Σaᵢ = N and Σεᵢaᵢ = E. For each list start with N! and divide by every aᵢ!.",
+    "Multiply by gᵢ raised to aᵢ for every level and compare W. Large values are easier to compare using ln W.",
+    "For large occupations use Stirling’s approximation ln(a!) ≈ a ln a − a. Maximize under both constraints, as in the next section."
+  ],
+  "6.6": [
+    "The *Boltzmann factor* is the relative weight exp(−βε) of one state. In statistical physics β, read “beta”, means 1/(kT). Here α and β are Lagrange multipliers, numbers introduced to keep N and E fixed during maximization. At equilibrium α = −βμ for the usual gas convention.",
+    "统计物理中 β 换成 1/(kT)，α = −βμ。指数内必须没有单位。简并度不同时，比较的是整个能级还是单个状态要先区分。",
+    "Differentiate ln W − αΣaᵢ − βΣεᵢaᵢ with respect to aᵢ using the large-number approximation.",
+    "Set the result to zero. Solve ln(gᵢ/aᵢ) = α + βεᵢ to obtain aᵢ = gᵢ exp(−α − βεᵢ).",
+    "For population ratios cancel the common factor exp(−α). Keep the degeneracy ratio and use the energy difference in the exponent."
+  ],
+  "6.7": [
+    "A *quantum state* includes every distinguishing quantum label, including spin, an intrinsic angular momentum. Identical particles cannot be distinguished by labels. Bose–Einstein (BE) particles may share a state. Fermi–Dirac (FD) particles obey the exclusion rule of one per complete state.",
+    "玻色子允许挤到同一状态，费米子每个完整状态至多一个。一个能级可以有多个状态。组合数 C(g,a) 读作 g choose a。",
+    "Identify whether the particles are distinguishable, bosons or fermions. Write a for the number of particles and g for available states.",
+    "For fermions choose a different states from g. For bosons arrange a identical marks and g − 1 separators to count nonnegative occupations.",
+    "Multiply counts for different levels when their populations are fixed. Reject any fermion list with a greater than g."
+  ],
+  "6.8": [
+    "A *mean occupation* f is the average number in one state. Put x = (ε − μ)/(kT), so exp(x) = eˣ. The compact expression f = 1/[exp(x) + η] uses η = +1 for fermions, −1 for bosons and 0 for the Maxwell–Boltzmann approximation.",
+    "平均占据数按单个状态算。分母加一是费米，减一是玻色。当指数项远大于 1 时两者趋近经典分布。",
+    "Determine whether the supplied value is x or exp(x). Use the exponential only once.",
+    "Insert the correct sign in the denominator. For the classical limit require exp(x) much larger than one.",
+    "A Fermi occupation must lie between zero and one. A Bose occupation may exceed one and needs a positive denominator for a finite result."
+  ],
+  "7.1": [
+    "The *single-particle partition function* Z₁ sums the weights available to one particle. The subscript distinguishes it from Z for the whole system. Normalizing the Boltzmann populations gives N = exp(−α)Z₁, so the multiplier disappears from the probabilities.",
+    "Z₁ 把一个粒子可处的每个状态的权重加起来。按能级求和时乘简并度，按状态逐个求和时不要重复乘。",
+    "Make one row per level with weight gᵢ exp(−βεᵢ). Sum the weights to find Z₁.",
+    "Divide each weight by Z₁ for its level probability. Multiply by N for the mean population in a classical independent-particle gas.",
+    "Multiply populations by energy and sum. Equivalently U = −N ∂ln Z₁/∂β at fixed volume and fixed levels."
+  ],
+  "7.2": [
+    "A free particle in a box can occupy any point in volume V. Its *translational* energy is the sum of three squared momentum components divided by 2m. A Gaussian integral has the form ∫exp(−ax²) dx over the whole real line and gives √(π/a) for positive a.",
+    "平动配分函数的位置积分给 V，三个动量方向分别做一次高斯积分。求压强时只需要找出 ln Z₁ 中含体积的项。",
+    "Integrate the classical one-particle weight over position and momentum. The three momentum factors give Z₁ = V[2πm/(βh²)]^(3/2) for a spinless particle.",
+    "Take the logarithm. Differentiate with respect to V at fixed T. The only volume term is ln V.",
+    "Multiply the slope by NkT to get p. Multiply by V and compare with pV = nRT to connect microscopic and molar constants."
+  ],
+  "7.3": [
+    "*Velocity* specifies both speed and direction. *Speed* v is its nonnegative magnitude. Converting a distribution of three velocity components to a speed distribution introduces the spherical shell factor 4πv² dv. The area under a normalized probability density equals one.",
+    "速度有方向，速率只有大小。由三维速度分布变成速率分布要乘球壳因子。最概然、平均、方均根分别对应峰值、一阶平均和平方平均再开根。",
+    "Write the normalized velocity density [m/(2πkT)]^(3/2) exp[−mv²/(2kT)]. Multiply by 4πv² for speed.",
+    "For the most probable speed set the positive peak derivative to zero. For a probability between speeds integrate the speed density over that interval.",
+    "For mean speed use √(8kT/πm). For root mean square speed use √(3kT/m). Check that the peak speed is smallest of the three."
+  ],
+  "7.4": [
+    "A *quadratic term* in the energy has the form constant times a variable squared. Classical equipartition assigns kT/2 to each independent active term. A motion involving a position and a momentum can contribute twice.",
+    "能均分按能量式中的独立平方项计数。动能和势能各有一个平方项时，要分别计入。",
+    "Write the energy and circle each independent active square. Ignore constants in the heat capacity.",
+    "Multiply the term count by kT/2 per particle or RT/2 per mole.",
+    "Differentiate the energy with respect to T for heat capacity. Drop T from the result only when the term count is fixed."
+  ],
+  "7.5": [
+    "A *mode* is an independent pattern of motion. A molecule can translate, rotate or vibrate. Thermal activation depends on the gap between allowed energies compared with kT. For a linear molecule an active vibration stores both kinetic and potential energy.",
+    "平动按方向数，线性分子通常有两个转动自由度。一个完全激发的振动模式有动能和势能两项。被冻结的模式对热容贡献很小。",
+    "Check the molecule and temperature range. Count three translational terms and any active rotation terms.",
+    "Add two quadratic terms per fully active vibrational mode. Omit modes with gaps far above kT.",
+    "For an ideal gas convert the count to Cᵥ,ₘ and add R if the question asks for Cₚ,ₘ."
+  ],
+  "7.6": [
+    "Entropy must scale with sample size. The *Gibbs paradox* arises if exchanging two identical gas particles is counted as a new arrangement. In a dilute classical gas the count must be corrected for exchanging labels. Fixed, distinguishable oscillator sites require a different count.",
+    "同种气体的全同粒子交换编号不产生新的物理状态，所以除以 N!。固定格点上的振子已有位置标签，不能机械地也除一次。",
+    "Begin with Z₁ raised to N for independent labelled particles. For a dilute gas of identical particles divide by N!.",
+    "Take ln Z = N ln Z₁ − ln N!. Substitute into S = k ln Z + U/T. The correction is −k ln N!.",
+    "For the same gas at equal T and p on both sides of a partition verify zero mixing entropy in the thermodynamic limit."
+  ],
+  "7.7": [
+    "In an *Einstein solid*, each atom supplies three oscillators of frequency ν, read “nu”. Their energy spacing is hν. The ratio x = hν/(kT) compares the spacing with thermal energy. Raising temperature reduces x.",
+    "爱因斯坦模型把 N 个原子看作 3N 个同频振子。ν 是频率，v 常指速度或摩尔体积。低温时还要区分爱因斯坦与德拜模型。",
+    "Use mean excitation energy hν/[exp(x) − 1] per oscillator. Multiply by 3N.",
+    "Differentiate in T using dx/dT = −x/T. A temperature-independent ground energy contributes no heat capacity.",
+    "For small x use exp(x) − 1 ≈ x. For large x the Einstein heat capacity decays exponentially, while the three-dimensional Debye model predicts a T³ law."
+  ],
+  "8.1": [
+    "For a quantum gas the *average* of a sum is the sum of the averages. First find the mean occupation fᵢ of a single state at energy εᵢ. Degeneracy gᵢ converts it to the mean number of particles occupying that level.",
+    "求平均粒子数时按 gᵢfᵢ 加，求平均能量时再乘 εᵢ。若已给整个能级的平均人数，不能再乘简并度。",
+    "Choose the Bose or Fermi distribution supplied by the particle type. List each level once.",
+    "Compute gᵢfᵢ and εᵢgᵢfᵢ in adjacent columns and sum separately.",
+    "For a continuous spectrum replace the level sum by an integral with density D(ε). Include isolated states separately when required."
+  ],
+  "8.2": [
+    "The *thermal wavelength* λ, read “lambda”, increases as particles cool. The density ρ, read “rho”, is N/V here. The degeneracy parameter ρλ³/g compares the available space per particle with its quantum scale, accounting for internal degeneracy g.",
+    "ρ 是数密度，λ 是热波长。简并参数很小时接近经典气体。降温或压缩会增大这一参数。",
+    "Use λ = h/√(2πmkT) for nonrelativistic particles of mass m. Identify which quantities change.",
+    "At fixed species divide the new parameter by the old one using (ρ₂/ρ₁)(T₁/T₂)^(3/2).",
+    "For weak degeneracy compare at equal T and density. The ideal Fermi pressure is slightly above the classical value and the ideal Bose pressure slightly below."
+  ],
+  "8.3": [
+    "A *Bose–Einstein condensate* (BEC) is a macroscopic occupation of the lowest state. In a uniform three-dimensional ideal Bose gas with fixed total N, the maximum excited population scales as T^(3/2). Tc is the temperature where this capacity first equals N.",
+    "玻色凝聚是大量粒子占据同一基态。N₀ 是基态粒子数，Tc 是临界温度。先分清题目要的是基态还是激发态比例。",
+    "Compare T with Tc. Above or at Tc the condensate fraction vanishes in the thermodynamic limit.",
+    "Below Tc calculate the excited fraction (T/Tc)^(3/2). Subtract from one to obtain the ground-state fraction.",
+    "Multiply by N only if the actual number is requested. Check the limiting values at zero and at Tc."
+  ],
+  "8.4": [
+    "A *photon* is a quantum of radiation, with energy hν. Thermal radiation can exchange photons with matter so their equilibrium chemical potential is zero. For an isotropic photon gas the energy density u = U/V is proportional to T⁴.",
+    "光子数可变，热平衡时光子化学势为零。先认清大写 U 是总能量，小写 u 是能量密度，s 在此表示熵密度。",
+    "Set μ = 0 in the Bose occupation. Include both polarization states when counting electromagnetic modes.",
+    "Use p = u/3. For a temperature change at fixed volume scale the energy by the fourth power of the temperature ratio.",
+    "Use Ts = u + p to obtain s = 4u/(3T). Multiply a density by V only when a total is required."
+  ],
+  "8.5": [
+    "At zero temperature the *Fermi energy* εF is the highest occupied energy in a large gas. Planck’s constant divided by 2π is ℏ, read “h-bar”. For free electrons there are two spin states per momentum. The formula below assumes three dimensions and nonrelativistic motion.",
+    "费米能是零温下填到的最高能量。ℏ 是约化普朗克常数，m 是电子质量。平均能量要对已占据的所有状态求平均。",
+    "Fill states from zero up to εF. Use ρ = N/V and count two spin states for each momentum.",
+    "Integrate the density of states to get N. Multiply by ε inside the integral to get U with the same limits.",
+    "Divide U by N for the mean. For a density change use εF proportional to ρ^(2/3) and p proportional to ρ^(5/3)."
+  ],
+  "8.5a": [
+    "The *Fermi temperature* TF = εF/k converts an energy to kelvin. When T is much smaller than TF, only a fraction of order T/TF of the electrons can move to unoccupied states. This explains the small electronic contribution to heat capacity.",
+    "费米温度由费米能除以 k 得到。低温金属的电子热容与 T 成正比，晶格低温项与 T³ 成正比。",
+    "Check that T is well below TF and that the question specifies the electronic part.",
+    "At fixed number and density write Cₑ ≈ (π²/2)Nk(T/TF). For a ratio cancel the common constants.",
+    "For total heat capacity in the low-temperature metal model use C/T = γ + bT². On a plot against T² the intercept gives the electronic coefficient γ."
+  ],
+  "9.1": [
+    "A point in the *full phase space* of a gas now specifies the entire system. Each free particle has three position and three momentum components. The Hamiltonian is the energy function that generates their motion. An ensemble is a collection of possible copies prepared under the same constraints.",
+    "单粒子相空间的一点只记录一个粒子，整体相空间的一点记录整个系统。刘维尔定理沿随运动的轨道讨论密度。",
+    "Count independent coordinates and pair each with its momentum. Remove any constraints explicitly given.",
+    "For Hamiltonian motion follow the same moving phase-space element. Its volume is preserved even if its shape changes.",
+    "Distinguish a derivative along a trajectory from the change at a fixed location through which different states pass."
+  ],
+  "9.2": [
+    "An *energy shell* contains the states with energy in a narrow allowed interval. A microcanonical ensemble describes an isolated equilibrium system with fixed N, V and E. Let Ω count the states on its accessible shell.",
+    "微正则系综固定 N、V、E。只在允许的能量层内等概率，层外状态概率为 0。",
+    "Identify what is fixed and list the accessible states. Distinguish individual states from energy levels with several states.",
+    "Assign 1/Ω to each allowed microstate and add the probabilities for any requested event.",
+    "Use S = k ln Ω to pass from counting to thermodynamics. Check that the probabilities sum to one."
+  ],
+  "9.3": [
+    "The *entropy representation* treats S as a function of E, V and N. Rearranging dE = T dS − p dV + μ dN gives dS = dE/T + (p/T)dV − (μ/T)dN. Each slope has a measurable interpretation.",
+    "把熵当作 E、V、N 的函数。固定另外两个量时，三个偏导依次是 1/T、p/T、−μ/T。",
+    "When given Ω take its natural logarithm and multiply by k to obtain S.",
+    "Differentiate in the variable specified while fixing the other two. For example Ω proportional to Eᵃ gives ∂S/∂E = ka/E.",
+    "Invert the energy slope for T. For a volume or number slope multiply by T and use the correct sign."
+  ],
+  "9.4": [
+    "A *canonical ensemble* describes a system with a fixed number of particles exchanging energy with a heat reservoir at temperature T. The label i now indexes a whole-system state. Its probability Pᵢ uses a weight exp(−βEᵢ) and the whole-system sum Z.",
+    "正则系综固定 N、V、T，能量可涨落。Z 对整个系统的微观状态求和，Z₁ 只针对单个粒子。",
+    "Write the weight for each state. If using levels multiply by their degeneracies. Sum once to get Z.",
+    "Normalize the weights. Compute U = ΣPᵢEᵢ or use U = −∂ln Z/∂β at fixed N and V.",
+    "For other properties use F = −kT ln Z, then differentiate at fixed natural variables. Check that a common energy offset leaves probabilities unchanged."
+  ],
+  "9.5": [
+    "The *Gibbs entropy* uses a probability-weighted average of log probabilities. For equal probabilities it reduces to k ln Ω. For a canonical ensemble the energy inside the logarithm depends on the state, while ln Z is the same for every state.",
+    "求正则熵时先对 Pᵢ 取对数，再乘 −kPᵢ 求和。常数项靠概率归一化，能量项靠平均能量定义。",
+    "Write ln Pᵢ = −βEᵢ − ln Z. Multiply by −kPᵢ and sum over i.",
+    "Replace ΣPᵢ by 1 and ΣPᵢEᵢ by U. Use kβ = 1/T.",
+    "Check S = k ln Z + U/T by rearranging F = U − TS. If asked for S/k, divide both terms by k."
+  ],
+  "9.5a": [
+    "The *variance* of energy measures the squared spread around U. Standard deviation is its positive square root. The canonical energy can change with the reservoir even while its mean remains fixed.",
+    "方差是偏差平方的平均，标准差是方差的平方根。正则系综中固定温度不等于固定能量。",
+    "For tabulated states calculate U = ΣPᵢEᵢ and the second moment ΣPᵢEᵢ² separately.",
+    "Subtract U². In a canonical derivation differentiate ln Z twice in β, obtaining −∂U/∂β.",
+    "Use dT/dβ = −kT² to obtain kT²Cᵥ. For a relative fluctuation divide the square root by the mean."
+  ],
+  "9.6": [
+    "A *virial coefficient* quantifies a departure from ideal-gas behaviour. B₂(T) describes the leading contribution from particle pairs. With ρ in particles per volume, B₂ has dimensions of volume, so B₂ρ is dimensionless.",
+    "维里展开按密度的幂次排列。B₂ 是两粒子相互作用的首个修正。若题中用摩尔密度，注意常数与单位也要一起换。",
+    "Identify the density convention. Write the dimensionless ratio p/(ρkT) for number density.",
+    "At low density retain 1 + B₂ρ and discard higher powers only when that approximation is justified.",
+    "Recover p by multiplying by ρkT. A negative first correction lowers the pressure and vanishes in the dilute limit."
+  ],
+  "9.10": [
+    "A *grand canonical ensemble* permits particle exchange as well as energy exchange. The controlled quantities are μ, V and T. Read Ξ as capital xi. It sums weights over different particle counts and every accessible state at each count.",
+    "巨正则系综固定 μ、V、T，粒子数和能量都可涨落。Ξ 比 Z 多一层对粒子数的求和。",
+    "List pairs (Nᵢ,Eᵢ). Give each a weight exp[−β(Eᵢ − μNᵢ)] and sum them for Ξ.",
+    "Normalize by Ξ. For a mean multiply each probability by the state’s Nᵢ or Eᵢ and add.",
+    "With α = −βμ the exponent is −αNᵢ − βEᵢ. Holding β fixed gives ⟨N⟩ = −∂ln Ξ/∂α. Holding α fixed gives U = −∂ln Ξ/∂β."
+  ],
+  "9.11": [
+    "The normalized log probability now includes the energy and the *particle number* of each state. The same entropy rule still applies. Symbols U and ⟨N⟩ denote averages, while Eᵢ and Nᵢ label one state.",
+    "巨正则求熵比正则多一项。对数中的 −αNᵢ 求平均后出现 α⟨N⟩，再代入 α = −βμ 才能确定负号。",
+    "Write ln Pᵢ = −αNᵢ − βEᵢ − ln Ξ. Multiply by −Pᵢ, sum and identify S/k.",
+    "Use the two averages to obtain S/k = ln Ξ + α⟨N⟩ + βU. Replace α and β by their definitions.",
+    "Check the result against J = U − TS − μ⟨N⟩ = −kT ln Ξ. The particle term has a minus sign in the final entropy."
+  ],
+  "9.11a": [
+    "The *particle-number variance* measures exchange with the reservoir. The first derivative of ln Ξ in α gives minus the mean count. The second gives the variance. Away from criticality a large system with short-range correlations has relatively small fluctuations.",
+    "粒子数涨落先分绝对和相对。方差一般随粒子数增加，标准差随平方根增加，相对标准差随平方根的倒数减小。",
+    "Write Var(N) = ⟨N²⟩ − ⟨N⟩² or evaluate the second α derivative at fixed β and V.",
+    "At fixed T convert the derivative to kT times the slope of mean count with respect to μ. Strong compressibility can enhance fluctuations near criticality.",
+    "Take the square root and divide by ⟨N⟩ for the relative value. Use the inverse-square-root scaling only under its stated conditions."
+  ],
+  "9.12": [
+    "Focus on *one quantum state*. Write x = exp[β(μ − ε)], the weight ratio between successive occupations. A state containing j particles contributes xʲ. Here x is the exponential itself, whereas the x used in the earlier occupation formula was an exponent.",
+    "单态问题先列允许的占据数，再求和。费米只允许 0、1，玻色允许所有非负整数。先看题目中 x 的具体定义。",
+    "Write Ξ₁ = Σxʲ over the allowed j. For fermions the sum stops at one. For bosons sum the geometric series with x below one.",
+    "Compute x times the derivative of ln Ξ₁ with respect to x. The factor j from differentiating supplies the occupation number.",
+    "Substitute x back to recover the Fermi and Bose distributions. In the dilute limit both answers approach x, connecting back to Boltzmann statistics."
+  ]
+};
+    const paperExamples = {
+  "0.1": [
+    [
+      "Read an English exam instruction",
+      "Look for the action verb first. The requested result determines how much working to show. The word “respectively” asks for the results in the order the quantities were named.",
+      [
+        [
+          "Verb",
+          "What to write"
+        ],
+        [
+          "State",
+          "A precise definition or law"
+        ],
+        [
+          "Derive",
+          "The starting law and intermediate steps"
+        ],
+        [
+          "Show that",
+          "An argument ending at the stated result"
+        ],
+        [
+          "Evaluate",
+          "A substitution and numerical value"
+        ],
+        [
+          "Sketch",
+          "Axes with units and key points"
+        ]
+      ],
+      "state 陈述，derive 推导，show that 证明，evaluate 计算，sketch 画出带标注的示意图。"
+    ]
+  ],
+  "0.4": [
+    [
+      "Read the subscript before calculating",
+      "For z = x²y use the same point x = 2 and y = 3 in both rows. The results differ because the direction changes.",
+      [
+        [
+          "Fixed",
+          "Variable",
+          "Slope",
+          "Value"
+        ],
+        [
+          "y",
+          "x",
+          "2xy",
+          "12"
+        ],
+        [
+          "x",
+          "y",
+          "x²",
+          "4"
+        ]
+      ],
+      "下标不是让你对这个量求导，而是要求它在求导时保持不变。"
+    ]
+  ],
+  "1.3": [
+    [
+      "Identify what is held fixed",
+      "The ideal-gas relations here describe a fixed quantity of gas. Use absolute temperatures. Heat constraints describe a process, while p, V and T label states.",
+      [
+        [
+          "English wording",
+          "Condition",
+          "Consequence"
+        ],
+        [
+          "Isothermal",
+          "T fixed",
+          "pV fixed"
+        ],
+        [
+          "Isobaric",
+          "p fixed",
+          "V ÷ T fixed"
+        ],
+        [
+          "Isochoric",
+          "V fixed",
+          "p ÷ T fixed"
+        ],
+        [
+          "Adiabatic",
+          "Q = 0",
+          "ΔU = W_on"
+        ]
+      ],
+      "前三个词分别固定温度、压强和体积。最后一个只限制热交换，并没有说温度保持不变。"
+    ]
+  ],
+  "1.5": [
+    [
+      "Set signs before substituting",
+      "A gas releases 30 J and is compressed by an external force doing 80 J of work. The question asks for the change in internal energy.",
+      [
+        [
+          "Phrase",
+          "Symbol",
+          "Signed value"
+        ],
+        [
+          "Releases heat",
+          "Q",
+          "−30 J"
+        ],
+        [
+          "Work on gas",
+          "W_on",
+          "+80 J"
+        ],
+        [
+          "Change in energy",
+          "ΔU",
+          "+50 J"
+        ]
+      ],
+      "可以在卷面上写 The internal energy increases by 50 J. 若题目改成气体对外做功，功项就要换号。"
+    ]
+  ],
+  "1.11": [
+    [
+      "Follow one reversible Carnot cycle",
+      "Follow an ideal gas around the four legs. Subscripts h and c mean hot and cold. In the two insulated legs the temperature changes because work transfers energy.",
+      [
+        [
+          "Leg",
+          "Constraint",
+          "Heat into gas"
+        ],
+        [
+          "Expansion at Th",
+          "T fixed",
+          "+Qh"
+        ],
+        [
+          "Expansion to Tc",
+          "Adiabatic",
+          "0"
+        ],
+        [
+          "Compression at Tc",
+          "T fixed",
+          "−Qc"
+        ],
+        [
+          "Compression to Th",
+          "Adiabatic",
+          "0"
+        ]
+      ],
+      "回到同一温度并不足以证明完成循环，所有状态量都要回到起始值。循环净功等于吸热减放热。"
+    ]
+  ],
+  "2.1": [
+    [
+      "Choose the potential from the independent variables",
+      "Each row assumes a fixed amount of a simple compressible substance. If a question holds p fixed and asks about a change with T, pick the last row.",
+      [
+        [
+          "Potential",
+          "Variables",
+          "Differential"
+        ],
+        [
+          "U",
+          "S and V",
+          "T dS − p dV"
+        ],
+        [
+          "H",
+          "S and p",
+          "T dS + V dp"
+        ],
+        [
+          "F",
+          "T and V",
+          "−S dT − p dV"
+        ],
+        [
+          "G",
+          "T and p",
+          "−S dT + V dp"
+        ]
+      ],
+      "先写一整行再取系数。温度前的系数是负熵，压强前是正体积，体积前是负压强。"
+    ]
+  ],
+  "2.1a": [
+    [
+      "Reconstruct the four Maxwell relations",
+      "Use a short notation in this table only. S[T at p] means the slope of S with respect to T while p remains fixed. Read each row from the differential of the named potential.",
+      [
+        [
+          "From",
+          "One slope",
+          "Equal slope"
+        ],
+        [
+          "U",
+          "T[V at S]",
+          "−p[S at V]"
+        ],
+        [
+          "H",
+          "T[p at S]",
+          "V[S at p]"
+        ],
+        [
+          "F",
+          "S[V at T]",
+          "p[T at V]"
+        ],
+        [
+          "G",
+          "S[p at T]",
+          "−V[T at p]"
+        ]
+      ],
+      "以 G 为例，先写出两个系数 −S 和 V，再分别对另一个自变量求导并相等，最后把负号移到等号右边。"
+    ]
+  ],
+  "3.1": [
+    [
+      "Select an equilibrium test",
+      "The same physical system can be placed under different constraints. For a stable homogeneous phase also check a positive heat capacity at fixed V and positive isothermal compressibility in the usual stable regime.",
+      [
+        [
+          "Fixed quantities",
+          "Function",
+          "Stable equilibrium"
+        ],
+        [
+          "U V N",
+          "S",
+          "Maximum"
+        ],
+        [
+          "T V N",
+          "F",
+          "Minimum"
+        ],
+        [
+          "T p N",
+          "G",
+          "Minimum"
+        ]
+      ],
+      "先圈题目里写明保持不变的量，再选极值判据。稳定态的判断不能只凭某个函数正在增大或减小。"
+    ]
+  ],
+  "3.7": [
+    [
+      "Obtain the two Ehrenfest slopes",
+      "At a classical continuous transition the two phases have equal molar s and v along the line. Take a differential of each equality. Use Δ to mean the value on side 2 minus the value on side 1.",
+      [
+        [
+          "Equality",
+          "Differential on either side"
+        ],
+        [
+          "s₁ = s₂",
+          "ds = (Cₚₘ ÷ T)dT − vα dp"
+        ],
+        [
+          "v₁ = v₂",
+          "dv = vα dT − vκₜ dp"
+        ]
+      ],
+      "两侧相减，分别令 Δ(ds) 与 Δ(dv) 为零，再解 dp/dT。第一行的 Cₚₘ 是摩尔定压热容。"
+    ]
+  ],
+  "6.7": [
+    [
+      "Count two particles in three distinct states",
+      "Label the available single-particle states a, b and c. For bosons the two particles may occupy the same state. For fermions each complete state can appear only once.",
+      [
+        [
+          "Particles",
+          "Allowed pairs",
+          "Count"
+        ],
+        [
+          "Labelled",
+          "3 choices each",
+          "9"
+        ],
+        [
+          "Bosons",
+          "aa ab ac bb bc cc",
+          "6"
+        ],
+        [
+          "Fermions",
+          "ab ac bc",
+          "3"
+        ]
+      ],
+      "全同粒子交换次序不再多算一次。玻色与费米的差别在于 aa、bb、cc 这三种能否出现。"
+    ]
+  ],
+  "7.3": [
+    [
+      "Choose the requested speed",
+      "Use k and the mass m of one molecule together, or R and the molar mass in kilograms per mole together. The ratio of the three speeds does not depend on temperature.",
+      [
+        [
+          "Quantity",
+          "Meaning",
+          "Value"
+        ],
+        [
+          "Most probable",
+          "Peak",
+          "√(2kT ÷ m)"
+        ],
+        [
+          "Mean",
+          "Average",
+          "√(8kT ÷ πm)"
+        ],
+        [
+          "Root mean square",
+          "√⟨v²⟩",
+          "√(3kT ÷ m)"
+        ]
+      ],
+      "同一种气体温度相同时，最概然速率小于平均速率，平均速率小于方均根速率。"
+    ]
+  ],
+  "8.5": [
+    [
+      "Keep density and total energy separate",
+      "For free nonrelativistic electrons at zero temperature with fixed N, halving the volume doubles ρ. Use U/N = 3εF/5 and p = 2U/(3V) to predict the pressure.",
+      [
+        [
+          "Quantity",
+          "Power of density",
+          "New divided by old"
+        ],
+        [
+          "Fermi energy",
+          "2÷3",
+          "2^(2÷3)"
+        ],
+        [
+          "Energy per electron",
+          "2÷3",
+          "2^(2÷3)"
+        ],
+        [
+          "Pressure",
+          "5÷3",
+          "2^(5÷3)"
+        ]
+      ],
+      "压强比平均能量多一个数密度因子。若题目给单粒子能量与动量成正比的超相对论关系，压强则为能量密度的三分之一。"
+    ]
+  ],
+  "9.2": [
+    [
+      "Choose the ensemble from the boundary",
+      "A reservoir fixes an intensive variable while its conjugate extensive quantity may fluctuate. In all three rows volume is fixed. The later two sections derive how to normalize the weights.",
+      [
+        [
+          "Ensemble",
+          "Fixed",
+          "Can fluctuate"
+        ],
+        [
+          "Microcanonical",
+          "N V E",
+          "Neither E nor N"
+        ],
+        [
+          "Canonical",
+          "N V T",
+          "Energy"
+        ],
+        [
+          "Grand canonical",
+          "μ V T",
+          "Energy and N"
+        ]
+      ],
+      "隔离用微正则，只换热用正则，同时换热换粒子用巨正则。先判系综，再写概率。"
+    ]
+  ],
+  "9.5": [
+    [
+      "Show that S = k ln Z + U/T",
+      "For an alternative derivation start from F = −kT ln Z. The product rule gives one term from T and one from the T dependence of ln Z. All derivatives in this derivation hold N and V fixed.",
+      [
+        [
+          "Line",
+          "What to write"
+        ],
+        [
+          "1",
+          "S = −∂F ÷ ∂T"
+        ],
+        [
+          "2",
+          "S = k ln Z + kT ∂ln Z ÷ ∂T"
+        ],
+        [
+          "3",
+          "U = kT² ∂ln Z ÷ ∂T"
+        ],
+        [
+          "4",
+          "S = k ln Z + U ÷ T"
+        ]
+      ],
+      "这条推导用自由能。正文另一条推导对数概率求平均，两种方法得到同一结果。"
+    ]
+  ],
+  "9.11": [
+    [
+      "Express S using derivatives of ln Ξ",
+      "Treat α and β as independent in Ξ(α,β,V). In the table, L stands for ln Ξ. The two minus signs appear because the exponent contains −αN and −βE.",
+      [
+        [
+          "Quantity",
+          "Derivative or expression"
+        ],
+        [
+          "Mean count",
+          "−∂L ÷ ∂α at fixed β and V"
+        ],
+        [
+          "Mean energy",
+          "−∂L ÷ ∂β at fixed α and V"
+        ],
+        [
+          "S ÷ k",
+          "L − α ∂L ÷ ∂α − β ∂L ÷ ∂β"
+        ]
+      ],
+      "题目若给 Ξ(α,β,V)，求 β 偏导保持 α 不变。若改成保持 μ 不变，α 随 β 变化，求导会多一项。"
+    ]
+  ]
+};
+    const examStarts = {
+  "q1": "Separate the differential of an equilibrium state function from heat and work along a specific path.",
+  "q2": "Draw both pressure curves starting at the same point. At a fixed larger volume which gas is warmer? Compare the areas beneath the curves.",
+  "q3": "Write the heat and external pressure first. Use them to decide whether the temperature term in the entropy change survives.",
+  "q4": "Use the reversible temperature ratio to find the rejected heat before applying the energy balance. Keep the requested order.",
+  "q5": "Check separately for entropy transported with heat and entropy generated internally. Isentropic means constant entropy.",
+  "q6": "Write the two fixed quantities. Choose the potential whose two natural variables match them.",
+  "q7": "Label the coefficients of dT and dp. Differentiate each in the other variable and keep the minus sign on the first coefficient.",
+  "q8": "Isolate p as a function of T and V. Find its temperature slope at fixed V before evaluating the internal pressure.",
+  "q9": "Start with the steady-flow energy balance. Cross out each transfer or change excluded in the question.",
+  "q10": "Use the bulk relation Ts = u + p − μρ. Decide which chemical potential applies to equilibrium photons.",
+  "q11": "Write the total Gibbs energy as mole number times a molar quantity. Take the derivative holding T and p fixed.",
+  "q12": "Replace the molar arguments by S/n and V/n. Apply the product rule and check whether these arguments stay fixed.",
+  "q13": "Identify the derivatives of molar Gibbs energy that give entropy and volume. Then consider their next derivatives.",
+  "q14": "At a critical isotherm sketch a horizontal tangent and a change of curvature. Translate these conditions into two derivatives.",
+  "q15": "Relate the thermal expansion to a pressure derivative of entropy. Consider how entropy differences behave near zero kelvin.",
+  "q16": "Multiply the real-space volume by the volume of a momentum sphere. Divide by phase-space volume per state and check spin.",
+  "q17": "Compare the extra plus or minus one with the exponential at low occupation. Which terms become negligible?",
+  "q18": "Label the three available states. Count the pairs using two different labels before adding any allowed repeated pairs.",
+  "q19": "For independent systems A and B write their total number of arrangements. Which operation turns this composition into addition?",
+  "q20": "Expand the exponent (ε − μ)/(kT) and compare its constant and linear terms with α + βε.",
+  "q21": "Ask whether exchanging the names of two identical particles can produce a new observation. Apply the correction before the logarithm.",
+  "q22": "Count squared terms in the energy, including both momentum and displacement terms. Convert the result per oscillator to one mole.",
+  "q23": "In the low-temperature Debye model the density of acoustic modes grows as frequency squared. Count the thermally excited modes up to a frequency proportional to T.",
+  "q24": "Write the excited fraction at T/Tc = 1/2. The question asks for the fraction left in the ground state.",
+  "q25": "Check how large kT is compared with the Fermi energy. Which occupied states have nearby vacancies?",
+  "q26": "Determine whether the particle number is held fixed. Identify which potential has T, V and μ as natural variables.",
+  "q27": "Take the second β derivative of ln Z. Use the derivative of temperature with respect to β to express the result with heat capacity.",
+  "q28": "Ask how a small pressure change affects the volume near the critical point. Identify the response coefficient measuring this change.",
+  "q29": "Consider whether exchanging two fixed oscillator sites changes a labelled configuration. Decide whether a factorial divisor belongs in the product.",
+  "q30": "Write S/k using ln Ξ, the mean energy and the mean particle number. Replace the means by partial derivatives at fixed α or β as appropriate.",
+  "q31": "Take separate temperature and volume derivatives of F. Then use U = F + TS to recover energy.",
+  "q32": "Here p in ε = cp means momentum. For an isotropic three-dimensional gas pressure equals one third of the sum of momentum times speed per volume. Substitute the stated dispersion.",
+  "q33": "Add the two opposite exponential weights. For entropy at zero temperature count how many states share the lowest energy in a nonzero field.",
+  "q34": "Only ln V contributes to the volume derivative. Only ln T contributes to the temperature derivative. Keep the prefactors N and 3N/2.",
+  "q35": "Find the density ratio before applying its powers to the Fermi energy and pressure. Check whether the extra factor N/V has been included.",
+  "q36": "Compare both gases with the classical pressure at the same density and temperature. Think about how exclusion and shared occupancy redistribute momentum."
+};
+    const examMethods = {
+  "q1": [
+    "2.1"
+  ],
+  "q2": [
+    "1.4",
+    "1.8"
+  ],
+  "q3": [
+    "1.15"
+  ],
+  "q4": [
+    "1.11"
+  ],
+  "q5": [
+    "1.14"
+  ],
+  "q6": [
+    "3.1"
+  ],
+  "q7": [
+    "2.1a"
+  ],
+  "q8": [
+    "2.2"
+  ],
+  "q9": [
+    "2.3"
+  ],
+  "q10": [
+    "8.4"
+  ],
+  "q11": [
+    "3.2"
+  ],
+  "q12": [
+    "3.2"
+  ],
+  "q13": [
+    "3.7"
+  ],
+  "q14": [
+    "3.5"
+  ],
+  "q15": [
+    "3.10"
+  ],
+  "q16": [
+    "6.2"
+  ],
+  "q17": [
+    "6.8"
+  ],
+  "q18": [
+    "6.7"
+  ],
+  "q19": [
+    "6.4"
+  ],
+  "q20": [
+    "6.6"
+  ],
+  "q21": [
+    "7.6"
+  ],
+  "q22": [
+    "7.4"
+  ],
+  "q23": [
+    "7.7"
+  ],
+  "q24": [
+    "8.3"
+  ],
+  "q25": [
+    "8.5a"
+  ],
+  "q26": [
+    "3.2a",
+    "9.10"
+  ],
+  "q27": [
+    "9.5a"
+  ],
+  "q28": [
+    "9.11a"
+  ],
+  "q29": [
+    "7.6"
+  ],
+  "q30": [
+    "9.11"
+  ],
+  "q31": [
+    "2.5"
+  ],
+  "q32": [
+    "8.5"
+  ],
+  "q33": [
+    "7.1",
+    "3.10"
+  ],
+  "q34": [
+    "7.2",
+    "9.4"
+  ],
+  "q35": [
+    "8.5"
+  ],
+  "q36": [
+    "8.2"
+  ]
+};
+    // Lesson content is shared by the continuous reader and the one-lesson view.
+    const course = lessons;
+    const courseIds = new Map(course.map((u,i)=>[u.id,i]));
+    const courseRoot = document.getElementById('tutorialContent');
+    const strip = document.getElementById('readStrip');
+    const jump = document.getElementById('basicJump');
+    const readingKey = 'ts-reader-v1';
+    const chapterOf = u => 'ch'+u.id.split('.')[0];
+    const chapterName = u => sections[u.ch];
+    const titleOf = u => u.en;
+    const chineseOn = () => !english;
+    const completed = passed;
+    const safeText = escapeText;
+    const currentUnit = () => lesson;
+    const updateRail = () => rail();
+    let continuous = true;
+    try { continuous = localStorage.getItem(readingKey)!=='single'; } catch {}
+    const readingTarget = new URLSearchParams(location.search).get('read');
+    function initReader(){
+      if(readingTarget!==null){
+        try{
+          const url=new URL(location.href);
+          url.searchParams.delete('read');
+          history.replaceState(null,'',url);
+        }catch{}
+        continuous = true;
+        currentMode='tutorial';
+        const unit=course[courseIds.get(readingTarget)] || currentUnit();
+        rememberUnit(unit);
+      }
+      jump.innerHTML=course.map((u,i)=>{
+        const start=i===0 || chapterOf(course[i-1])!==chapterOf(u);
+        const end=i===course.length-1 || chapterOf(course[i+1])!==chapterOf(u);
+        return (start?'<optgroup label="'+chapterName(u)+'">':'')+
+          '<option value="'+u.id+'">'+optionLabel(u)+'</option>'+(end?'</optgroup>':'');
+      }).join('');
+      jump.onchange=()=>moveToUnit(course[courseIds.get(jump.value)]);
+      strip.querySelector('#helpToggle').onclick=()=>document.getElementById('lang').click();
+      strip.querySelector('#readerTop').onclick=()=>window.scrollTo({top:0,behavior:'instant'});
+      strip.querySelectorAll('[data-layout]').forEach(btn=>btn.onclick=()=>changeLayout(btn.dataset.layout==='book',currentUnit()));
+      strip.querySelector('#helpToggle').textContent=chineseOn()?'English':'中文辅助';
+    }
+    function optionLabel(u){
+      return (completed.has(u.id)?'✓ ':'')+u.id+'  '+titleOf(u);
+    }
+    function rememberUnit(u){
+      activeTutorialId=chapterOf(u);
+      lesson=u;saveLesson();
+    }
+    function changeLayout(book,u){
+      continuous=book;
+      try{localStorage.setItem(readingKey,book?'book':'single')}catch{}
+      highlightSecIdx=null;
+      rememberUnit(u);
+      renderTutorial();
+      saveProgress();
+    }
+    function indicate(u){
+      jump.value=u.id;
+      const n=courseIds.get(u.id)+1;
+      strip.style.setProperty('--part',n/course.length);
+      strip.querySelector('.where').textContent=n+' / '+course.length;
+      updateRail();
+      const rail=document.getElementById('rail');
+      const active=rail.querySelector('.subunit.active');
+      if(active && rail.offsetHeight){
+        const r=rail.getBoundingClientRect(),a=active.getBoundingClientRect();
+        if(a.top<r.top || a.bottom>r.bottom)rail.scrollTop+=a.top-r.top-rail.clientHeight/2;
+      }
+    }
+    function locate(u){
+      if(!u)return;
+      if(currentUnit()!==u)rememberUnit(u);
+      indicate(u);
+      const node=document.getElementById('unit-'+u.id);
+      if(!continuous||courseIds.get(u.id)===0)window.scrollTo({top:0,behavior:'instant'});
+      else node?.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    function moveToUnit(u){
+      if(!u)return;
+      highlightSecIdx=null;
+      if(continuous && document.getElementById('unit-'+u.id))locate(u);
+      else{rememberUnit(u);renderTutorial()}
+      saveProgress();
+    }
+    // Track the heading immediately above the reading line, without marking it passed.
+    let pageNodes=[],tracking=false;
+    window.addEventListener('scroll',()=>{
+      if(tracking||!continuous||currentMode!=='tutorial')return;
+      tracking=true;
+      requestAnimationFrame(()=>{
+        tracking=false;
+        if(!continuous||currentMode!=='tutorial'||!pageNodes.length)return;
+        let a=0,b=pageNodes.length;
+        while(a+1<b){
+          const i=(a+b)>>1;
+          if(pageNodes[i].getBoundingClientRect().top<=strip.offsetHeight+70)a=i;
+          else b=i;
+        }
+        const u=course[a];
+        if(u!==currentUnit()){rememberUnit(u);indicate(u)}
+      });
+    },{passive:true});
+    function syncSupport(){
+      const active=document.getElementById('unit-'+currentUnit().id);
+      const before=active?.getBoundingClientRect().top;
+      const visible=chineseOn();
+      document.getElementById('helpToggle').textContent=visible?'English':'中文辅助';
+      courseRoot.dataset.cn=String(visible);
+      courseRoot.querySelectorAll('.support').forEach(n=>n.open=visible);
+      if(active && continuous && currentMode==='tutorial'){
+        window.scrollBy({top:active.getBoundingClientRect().top-before,behavior:'instant'});
+      }
+    }
+    function tableText(id){
+      return (paperExamples[id]||[]).map(([title,text,rows,note])=>`
+        <section class="studyTable">
+          <h3 lang="en">${title}</h3><p lang="en">${text}</p>
+          <table aria-label="${title}"><thead><tr>${rows[0].map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead>
+          <tbody>${rows.slice(1).map(row=>'<tr>'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')}</tbody></table>
+          <p class="note">${note}</p>
+        </section>`).join('');
+    }
+    function writeSteps(id){
+      return '<ol lang="en">'+readings[id].slice(2).map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+    }
+    function exerciseFormat(u){
+      return 'Enter a number or fraction without units, e.g. 0.375 or 3/8. 填数值或分数，再点 Check。';
+    }
+    function article(u){
+      const i=courseIds.get(u.id), prev=course[i-1],next=course[i+1];
       const [intro,example,solution]=englishLessons[u.id];
-      rail();
-      byId('backToQuizBtn').classList.toggle('hidden',!returnState);
-      byId('tutorialContent').innerHTML=`
-        <article class="lesson">
-          <div class="row"><div class="titles"><span class="lessonId">${u.id}</span>${sections[u.ch]} <span id="doneTag">${passed.has(u.id)?'✓ Passed':''}</span></div>
-            <select id="basicJump" aria-label="课程目录"><option value="">目录 ${idx+1}/${lessons.length}</option>
-            ${Object.entries(sections).map(([ch,name])=>`<optgroup label="${ch} · ${name}">${lessons.filter(v=>v.ch===ch).map(v=>`<option value="${v.id}">${passed.has(v.id)?'✓ ':''}${v.id} ${v.en}</option>`).join('')}</optgroup>`).join('')}</select>
-          </div>
-          <h1 lang="en">${u.en}</h1>
-          <p class="lead" lang="en">${intro}</p>
+      const [concept,zh]=readings[u.id];
+      const cn=chineseOn()?'open':'';
+      const name=titleOf(u);
+      const formId='answer-'+u.id.replace('.','-');
+      const id=continuous?formId:'response';
+      const end=!next||chapterOf(next)!==chapterOf(u);
+      const c=curves[u.id];
+      return `
+        <article class="lesson readPage" id="unit-${u.id}" data-lesson="${u.id}">
+          <div class="titles"><span class="lessonId">${u.id}</span> ${chapterName(u)}<button data-exercise type="button" class="textLink doNow">做这节题 ↓</button><span class="pass">${completed.has(u.id)?'✓ Passed':''}</span></div>
+          <h1 lang="en">${name}</h1>
+          <div class="cnTerm">${u.name}</div>
+          <p class="key" lang="en">${concept.replace(/\*([^*]+)\*/g,'<strong>$1</strong>')}</p>
+          <p class="cnLine" lang="zh-CN">${zh}</p>
+          <p lang="en">${intro}</p>
           <div class="equation" lang="en">${formulaNotes[u.id]||u.formula}</div>
           <p class="principle" lang="en">${u.note}</p>
-          <details class="support" ${english?'':'open'}><summary>中文讲解 · ${u.name}</summary>
-            <p>${u.def}</p><p>${u.formula}</p><p>${u.method}</p>
-          </details>
-          ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${c.title.split(" · ").pop()}</strong><button id="resetPlot" class="textLink">Reset</button></div><div id="diagram"></div>
+          <details class="support" ${cn}><summary>中文讲解</summary><p>${u.def}</p><p>${u.formula}</p><p>${u.method}</p></details>
+          ${c?`<div class="figure"><div class="sheet"><div class="row"><strong>${c.title.split(" · ").pop()}</strong><button class="textLink resetGraph">Reset</button></div><div class="chart"></div>
             <input type="range" aria-label="${c.xName}" min="${c.min}" max="${c.max}" value="${c.x0}" step="${['0.9','6.5','7.4','7.5','0.8','9.2','6.4','9.5a','9.11a'].includes(u.id)?1:(c.max-c.min>=30?1:0.01)}"/>
-            <div id="values" aria-live="polite"></div></div><output>${c.noteEn}<span class="bilingual"><br>${c.caption}</span></output></div>`:''}
+            <div class="plotVal" aria-live="polite"></div></div><output>${c.noteEn}<span class="bilingual"><br>${c.caption}</span></output></div>`:''}
+
+          <section class="onPaper"><h2>How to solve <small>解题步骤</small></h2>${writeSteps(u.id)}</section>
+          ${tableText(u.id)}
           <div class="worked"><b>Worked example</b><p lang="en">${example}</p></div>
-          <details class="support" ${english?'':'open'}><summary>中文例题</summary><p>${u.example}</p></details>
-          <form class="check"><h2>Check yourself</h2>
-            <label for="response" lang="en">${u.question}</label>
-            <details class="support" ${english?'':'open'}><summary>中文题意</summary>${u.zh}</details>
-            <div class="row"><input id="response" required placeholder="Number or fraction" autocomplete="off" maxlength="36"><button type="submit">Check</button></div>
+          <details class="support" ${cn}><summary>中文例题</summary><p>${u.example}</p></details>
+          <form class="check">
+            <h2>Check yourself <small>随堂练习</small></h2>
+            <label for="${id}" lang="en">${u.question}</label>
+            <details class="support" ${cn}><summary>中文题意</summary>${u.zh}</details>
+            <small class="formatHint" id="${formId}-hint">${exerciseFormat(u)}</small>
+            <div class="row"><input id="${id}" aria-describedby="${formId}-hint" required placeholder="Your answer" autocomplete="off" spellcheck="false" maxlength="60"><button type="submit">Check</button></div>
             <output aria-live="polite"></output>
-            <details class="solution"><summary>Show solution</summary><p lang="en"><b>${u.answer}</b> · ${solution}</p><details class="support" ${english?'':'open'}><summary>中文解析</summary><p>${u.why}</p></details></details>
+            <div class="checkTools"><button type="button" data-recap>Review steps · 回看步骤 ↑</button><button type="button" data-again>Retry · 重做</button></div>
+            <details class="solution"><summary>Show solution · 看解法</summary><p lang="en"><b>${u.answer}</b> · ${solution}</p><details class="support" ${cn}><summary>中文解析</summary><p>${u.why}</p></details></details>
           </form>
-          <div id="courseActions">${prev?`<button data-go="${prev.id}">← Previous</button>`:'<span></span>'}
-          ${next?`<button data-go="${next.id}">Next · ${next.id} →</button>`:'<button data-filter-jump="comp">综合题 →</button>'}</div>
-        </article>
-        ${m?`<details class="extra" ${highlightSecIdx!==null?'open':''}><summary>本章进阶 · 图解与公式推导</summary>
-          ${m.sections.map((s,j)=>`<div id="tut-sec-${j}">${renderSectionBlock(s,highlightSecIdx===j)}</div>`).join('')}</details>
-          <div class="feed"><button id="practiceThisModBtn" class="mild" data-mod-id="${m.id}">本章英文练习 →</button><button id="toggleReadModBtn" data-mod-id="${m.id}">${readModules.has(m.id)?'✓ 已学完本章 · 撤销':'标记本章已学完'}</button></div>`:''}`;
-      byId('basicJump').onchange=e=>{if(e.target.value)go(e.target.value)};
-      if(c){
-        const slider=document.querySelector('.sheet input');
-        slider.oninput=()=>drawGraph(c,+slider.value);
-        byId('resetPlot').onclick=()=>{slider.value=c.x0;slider.oninput()};
-        slider.oninput();
+          ${!continuous?`<div id="courseActions">${prev?`<button data-page="${prev.id}">← Previous</button>`:'<span></span>'}
+            ${next?`<button data-page="${next.id}">Next · ${next.id} →</button>`:'<button data-mode="quiz">进入练习 →</button>'}</div>`:''}
+          ${continuous&&end?`<div class="endChapter">
+            ${chapterOf(u)!=='ch0'?`<button data-extend="${u.id}">本章进阶图解 ↗</button><button data-drill="${chapterOf(u)}">本章练习 →</button>`:''}
+            ${!next?'<button data-mode="quiz">综合练习 →</button>':''}</div>`:''}
+        </article>`;
+    }
+    const answerDrafts=new Map();
+    function renderTutorial(){
+      const u=currentUnit();
+      activeTutorialId=chapterOf(u);
+      const mod=TUTORIAL_MODULES.find(m=>m.id===activeTutorialId);
+      document.getElementById('backToQuizBtn').classList.toggle('hidden',!returnState);
+      strip.querySelectorAll('[data-layout]').forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.layout==='book')===continuous)));
+      document.getElementById('helpToggle').textContent=chineseOn()?'English':'中文辅助';
+      const rebuild=!continuous||courseRoot.dataset.layout!=='book';
+      if(rebuild){
+        courseRoot.querySelectorAll('.check input').forEach(field=>{
+          answerDrafts.set(field.closest('[data-lesson]').dataset.lesson,field.value);
+        });
       }
-      const form=document.querySelector('.check');
-      form.onsubmit=e=>{
-        e.preventDefault();
-        const raw=byId('response').value.normalize('NFKC').replaceAll('−','-').replace(/\s/g,'');
-        const [a,b='1']=raw.split('/');
-        const result=Number(a)/Number(b);
-        const ok=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:\/[+-]?\d*\.?\d+)?$/.test(raw)&&Math.abs(result-Number(u.answer))<1e-7;
-        form.querySelector('output').textContent=ok?'✓ Correct. '+solution:'Try again. Check the sign and units. Enter a number or fraction, or open the solution below.';
-        if(!ok)return;
-        passed.add(u.id);saveLesson();rail();byId('doneTag').textContent='✓ Passed';
-        byId('basicJump').options[idx+1].textContent='✓ '+u.id+' '+u.en;
-      };
-      if(highlightSecIdx!==null)byId('tut-sec-'+highlightSecIdx)?.scrollIntoView();
+      if(continuous){
+        if(courseRoot.dataset.layout!=='book'){
+          courseRoot.innerHTML=course.map(article).join('');
+          pageNodes=[...courseRoot.querySelectorAll('.readPage')];
+          pageNodes.forEach((node,i)=>bindFigure(node,course[i]));
+        }
+      }else{
+        pageNodes=[];
+        courseRoot.innerHTML=article(u)+(mod?`<details class="extra" ${highlightSecIdx!==null?'open':''}><summary>本章进阶 · 图解与公式推导</summary>
+          ${mod.sections.map((s,j)=>`<div id="tut-sec-${j}">${renderSectionBlock(s,highlightSecIdx===j)}</div>`).join('')}</details>
+          <div class="feed"><button id="practiceThisModBtn" class="mild" data-mod-id="${mod.id}">本章英文练习 →</button><button id="toggleReadModBtn" data-mod-id="${mod.id}">${readModules.has(mod.id)?'✓ 已学完本章 · 撤销':'标记本章已学完'}</button></div>`:'');
+        bindFigure(courseRoot.querySelector('.readPage'),u);
+      }
+      if(rebuild){
+        courseRoot.querySelectorAll('.check input').forEach(field=>{
+          field.value=answerDrafts.get(field.closest('[data-lesson]').dataset.lesson)||'';
+        });
+      }else if(courseRoot.dataset.cn!==String(chineseOn()))syncSupport();
+      courseRoot.dataset.cn=String(chineseOn());
+      courseRoot.dataset.layout=continuous?'book':'single';
+      courseRoot.querySelectorAll('.pass').forEach(n=>n.textContent=completed.has(n.closest('article').dataset.lesson)?'✓ Passed':'');
+      course.forEach((v,i)=>jump.options[i].textContent=optionLabel(v));
+      if(!continuous&&highlightSecIdx!==null) {
+        indicate(u);
+        document.getElementById('tut-sec-'+highlightSecIdx)?.scrollIntoView();
+      } else locate(u);
       updateTabSubtitles();
     }
-    function go(id){
-      lesson=lessons.find(u=>u.id===id);
-      saveLesson();openTutorialModule('ch'+lesson.ch);
-      window.scrollTo({top:0,behavior:'instant'});
+    function validAnswer(u,raw){
+      const str=raw.normalize('NFKC').replaceAll('−','-').trim().replace(/\s*\/\s*/g,'/');
+      const [a,b='1']=str.split('/');
+      return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:\/[+-]?\d*\.?\d+)?$/.test(str)&&Math.abs(Number(a)/Number(b)-Number(u.answer))<1e-7;
     }
+    courseRoot.addEventListener('submit',e=>{
+      const form=e.target.closest('.check');
+      if(!form)return;
+      e.preventDefault();
+      const node=form.closest('[data-lesson]');
+      const u=course[courseIds.get(node.dataset.lesson)];
+      const ok=validAnswer(u,form.querySelector('input').value);
+      const output=form.querySelector('output');
+      output.toggleAttribute('data-error',!ok);
+      output.textContent=ok?'✓ Correct. '+englishLessons[u.id][2]:'Try again. '+readings[u.id][2]+' '+exerciseFormat(u);
+      if(!ok)return;
+      completed.add(u.id);
+      saveLesson();
+      node.querySelector('.pass').textContent='✓ Passed';
+      updateRail();
+      jump.options[courseIds.get(u.id)].textContent=optionLabel(u);
+    });
+    courseRoot.addEventListener('input',e=>{
+      if(e.target.closest('.check'))e.target.closest('.check').querySelector('output').textContent='';
+    });
+    courseRoot.addEventListener('click',e=>{
+      const btn=e.target.closest('button');if(!btn)return;
+      const page=btn.closest('.readPage');
+      if(btn.hasAttribute('data-exercise'))page.querySelector('.check').scrollIntoView({block:'start'});
+      if(btn.hasAttribute('data-recap'))page.querySelector('.onPaper').scrollIntoView({block:'start'});
+      if(btn.hasAttribute('data-again')){
+        const form=page.querySelector('.check');
+        form.reset();
+        form.querySelector('output').textContent='';
+        form.querySelector('.solution').open=false;
+        form.querySelector('input').focus();
+      }
+      if(btn.dataset.page)moveToUnit(course[courseIds.get(btn.dataset.page)]);
+      if(btn.dataset.extend){
+        changeLayout(false,course[courseIds.get(btn.dataset.extend)]);
+        const info=courseRoot.querySelector('.extra');
+        if(info){info.open=true;info.scrollIntoView({block:'start'})}
+      }
+      if(btn.dataset.drill){selectedFilterId=btn.dataset.drill;switchMode('quiz');}
+    });
+    // Relate each exam item to its relevant methods, without disclosing its solution.
+    function renderMethod(q){
+      const host=document.getElementById('quizMethod');
+      const ids=examMethods[q.id];
+      host.innerHTML=`<div class="howTo"></div>
+        <details id="quizSteps"><summary>How to start · 这题怎么下手</summary>
+          <p class="firstMove" lang="en">${safeText(examStarts[q.id])}</p>
+          <details><summary>Method · 展开步骤与对应讲义</summary>
+          ${ids.map(id=>`<h4>${id} · ${titleOf(course[courseIds.get(id)])}</h4>${writeSteps(id)}
+            <p class="howTo">${readings[id][1]}</p>`).join('')}
+          </details>
+          <div class="drillLine">${ids.map(id=>`<button class="returnLesson" data-method="${id}">Read ${id} · 回看正文 ↗</button>`).join('')}</div>
+        </details>`;
+    }
+    document.getElementById('quizMethod').addEventListener('click',e=>{
+      const b=e.target.closest('[data-method]');
+      if(b)jumpToTutorialFromQuestion(b.dataset.method);
+    });
+    function go(id){moveToUnit(course[courseIds.get(id)])}
     function language(){
       byId('lang').textContent=english?'中文辅助':'English';
       byId('lang').setAttribute('aria-pressed',String(english));
@@ -3000,7 +4417,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       if(b.id==='lang'){
         english=!english;language();saveLesson();
         if(currentMode==='quiz'&&deck.length)renderQuestion();
-        document.querySelectorAll('.lesson .support').forEach(n=>n.open=!english);
+        syncSupport();
       }
     });
 
@@ -3118,6 +4535,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     function renderQuestion() {
       if (!deck.length) return;
       const q = deck[currentIndex];
+      renderMethod(q);
       const map = getActiveAnswerMap();
 
       document.getElementById('studyGuidePanel').classList.add('hidden');
@@ -3160,6 +4578,9 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       }
 
       document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('quizMethod').querySelector('.howTo').innerHTML=answered
+        ? 'Read the explanation below. 已判分，点「重做本题」可重新选择。'
+        : 'Select one option to check it. 点选项即判分，点 <b>Next</b> 继续。';
       document.getElementById('nextBtn').textContent = currentIndex === deck.length - 1 ? 'Results →' : 'Next →';
       updateStats();
     }
@@ -3294,20 +4715,14 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       }
     }
 
-    function openTutorialModule(modId, secIdx = null) {
-      activeTutorialId = modId;
-      highlightSecIdx = secIdx;
-      renderTutorial();
-      saveProgress();
-    }
 
-    function jumpToTutorialFromQuestion() {
+    function jumpToTutorialFromQuestion(target) {
       const q = deck[currentIndex];
       if (!q) return;
-      const { mod, secIdx } = getQuestionTargetSection(q);
       returnState = { selectedFilterId, index: currentIndex, isRetryMode };
-      activeTutorialId = mod.id;
-      highlightSecIdx = secIdx;
+      const id=target||examMethods[q.id][0];
+      rememberUnit(course[courseIds.get(id)]);
+      highlightSecIdx=null;
       currentMode = 'tutorial';
       updateModeButtons();
       document.getElementById('quizView').classList.add('hidden');
@@ -3329,7 +4744,11 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       updateModeButtons();
       document.getElementById('tutorialView').classList.add('hidden');
       document.getElementById('quizView').classList.remove('hidden');
-      buildDeck(true);
+      // Keep the current deck even if the last retry removed a question from the wrong set.
+      renderTopicFilters();
+      renderQuestion();
+      saveProgress();
+      document.getElementById('quizCard').scrollIntoView({block:'start'});
     }
 
     function startWrongRetry() {
@@ -3412,11 +4831,11 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
       }
       if (btn.id === 'clearAllBtn') { handleClearAllClick(); return; }
       if (btn.id === 'prevBtn') {
-        if (currentIndex > 0) { currentIndex--; renderQuestion(); saveProgress(); }
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); saveProgress(); document.getElementById('quizCard').scrollIntoView({block:'start'}); }
         return;
       }
       if (btn.id === 'nextBtn') {
-        if (currentIndex < deck.length - 1) { currentIndex++; renderQuestion(); saveProgress(); }
+        if (currentIndex < deck.length - 1) { currentIndex++; renderQuestion(); saveProgress(); document.getElementById('quizCard').scrollIntoView({block:'start'}); }
         else showSummary();
         return;
       }
@@ -3485,6 +4904,7 @@ root mean square / variance|均方根与方差|均方根是平方的平均值再
     // Boot
     initTheme();
     const restored = loadProgress();
+    initReader();
     if(saved.page || !restored) activeTutorialId='ch'+lesson.ch;
     language();
     updateModeButtons();

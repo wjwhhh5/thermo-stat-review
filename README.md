@@ -4,6 +4,10 @@
 
 [打开热统讲义](https://wjwhhh5.github.io/thermo-stat-review/) · [离线单文件](./index.html)
 
+每节的「核心公式」可以直接跳到公式和适用条件。比如先看 [内能方程](https://wjwhhh5.github.io/thermo-stat-review/?read=2.2&lang=both&part=formula)，再看 [如何用麦克斯韦关系推导它](https://wjwhhh5.github.io/thermo-stat-review/?read=2.2&lang=both&part=deep)。
+
+正文、逐步推导、图表、题库和速查表使用 LaTeX 排版。下载 `index.html` 后可离线阅读，文件已内置 [KaTeX](https://katex.org/) 和数学字体。
+
 第一次学可从 [0.1 温度变化](https://wjwhhh5.github.io/thermo-stat-review/?read=0.1&lang=both) 开始。如果已经会基本代数，推荐跟着下列三组推导练习。
 
 - **微分怎样用到熵上**　[乘积微分](https://wjwhhh5.github.io/thermo-stat-review/?read=0.5&lang=both&part=deep) → [正则概率](https://wjwhhh5.github.io/thermo-stat-review/?read=9.4&lang=both&part=deep) → [12 月 7 日正则熵推导](https://wjwhhh5.github.io/thermo-stat-review/?read=9.5&lang=both&part=deep) → [12 月 10 日巨正则熵推导](https://wjwhhh5.github.io/thermo-stat-review/?read=9.11&lang=both&part=deep)

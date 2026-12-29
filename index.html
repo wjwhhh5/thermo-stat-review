@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>热力学与统计物理 · 零基础互动教程</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='serif' font-weight='bold' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="零基础学懂热力学与统计物理（热统）：Ch.0 入门前置 + Ch.1–3 & 6–9 承上启下 8 章精讲、9 张自适应 SVG 图解、38 道高频题与公式符号速查。" />
+  <meta name="description" content="零基础学懂热力学与统计物理（热统）：Ch.0 入门前置 + Ch.1–3 & 6–9 承上启下 8 章精讲、10 张自适应 SVG 图解、40 道高频题与公式符号速查。" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -852,7 +852,7 @@
           <span class="brand-sub">| 零基础互动教程</span>
         </h1>
         <p class="meta-row">
-          <span>Ch.0 入门 + Ch.1–3 &amp; 6–9（8 章连贯精讲）· 9 张图解 · 38 题实战</span>
+          <span>Ch.0 入门 + Ch.1–3 &amp; 6–9（8 章连贯精讲）· 10 张图解 · 40 题实战</span>
           <span id="saveStatusBadge" class="badge">进度自动保存</span>
         </p>
       </div>
@@ -871,7 +871,7 @@
       </button>
       <button id="modeQuizBtn" type="button" data-mode="quiz" class="mode-tab">
         <div class="mode-tab-title">2. 刷题自测</div>
-        <div class="mode-tab-sub" id="quizTabSub">38 道高频题 · 已做 0/38</div>
+        <div class="mode-tab-sub" id="quizTabSub">40 道高频题 · 已做 0/40</div>
       </button>
       <button id="modeCheatBtn" type="button" data-mode="cheat" class="mode-tab">
         <div class="mode-tab-title">3. 公式与符号速查</div>
@@ -975,7 +975,7 @@
     const pd = (n, d, c) => `(${fr('∂' + n, '∂' + d)})<sub>${c}</sub>`;
 
     // =========================================================================
-    // 9 THEME-ADAPTIVE SVG DIAGRAMS (Including Ch.0 Full-Book Roadmap)
+    // 10 THEME-ADAPTIVE SVG DIAGRAMS (Including Ch.0 Full-Book Roadmap & Ch.3 Entropy Criterion)
     // =========================================================================
     const DIAGRAMS = {
       bigPicture: `
@@ -1100,6 +1100,73 @@
           <text x="334" y="173" font-size="11.5" fill="var(--text-secondary)">“一头一尾”取 −（T头,V头 ⇒ +；T头,p尾 ⇒ −）：</text>
           <text x="334" y="193" font-size="11.5" font-weight="700" fill="var(--warm)">(∂S/∂V)ₜ = (∂p/∂T)ᵥ ,  (∂S/∂p)ₜ = −(∂V/∂T)ₚ</text>
           <text x="322" y="213" font-size="11" fill="var(--muted)">口诀：四角顺时针 S–V–T–p，边按 U–F–G–H 排</text>
+        </svg>`,
+
+      entropyCriterion: `
+        <svg viewBox="0 0 640 248" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="248" fill="var(--surface)"/>
+          <text x="18" y="22" font-size="13" font-weight="700" fill="var(--text)">左：孤立系熵 S 的“倒扣山峰”平衡图   |   右：划分子区虚变动与三大判据对照</text>
+          <!-- Left: Inverted entropy curve -->
+          <g transform="translate(18,34)">
+            <rect width="304" height="202" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <!-- Axes -->
+            <line x1="30" y1="154" x2="290" y2="154" stroke="var(--text)" stroke-width="1.5"/>
+            <line x1="30" y1="154" x2="30" y2="16" stroke="var(--text)" stroke-width="1.5"/>
+            <polygon points="292,154 285,150 285,158" fill="var(--text)"/>
+            <polygon points="30,14 26,21 34,21" fill="var(--text)"/>
+            <text x="16" y="25" font-size="12" font-style="italic" font-weight="700" fill="var(--text)">S</text>
+            <text x="266" y="148" font-size="10.5" fill="var(--muted)">状态</text>
+            <!-- Entropy landscape curve: global max -> min -> local max -> flat plateau -->
+            <path d="M40,122 C52,102 62,54 80,54 C98,54 114,114 134,114 C154,114 170,74 190,74 C208,74 214,104 230,104 L278,104" fill="none" stroke="var(--primary)" stroke-width="2.6"/>
+            <!-- Global maximum: Stable -->
+            <circle cx="80" cy="54" r="4.5" fill="var(--success)"/>
+            <text x="80" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">稳定平衡</text>
+            <text x="80" y="40" text-anchor="middle" font-size="10" fill="var(--success)">δS=0, δ²S&lt;0</text>
+            <!-- Minimum: Unstable -->
+            <circle cx="134" cy="114" r="4.5" fill="var(--error)"/>
+            <text x="134" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">不稳定</text>
+            <text x="134" y="145" text-anchor="middle" font-size="10" fill="var(--error)">δ²S&gt;0</text>
+            <!-- Local maximum: Metastable -->
+            <circle cx="190" cy="74" r="4.5" fill="var(--warm)"/>
+            <text x="190" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">亚稳定</text>
+            <text x="190" y="62" text-anchor="middle" font-size="10" fill="var(--warm)">局部极大</text>
+            <!-- Flat plateau: Neutral -->
+            <circle cx="254" cy="104" r="4.5" fill="var(--cool)"/>
+            <text x="254" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="var(--cool)">中性平衡</text>
+            <text x="254" y="93" text-anchor="middle" font-size="10" fill="var(--cool)">δ²S=0</text>
+            <!-- Key warning banner -->
+            <rect x="10" y="166" width="284" height="26" rx="5" fill="var(--warm-soft)" stroke="var(--warm)" stroke-width="1"/>
+            <text x="152" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warm)">注意反转：熵 S 取极大(山顶) ⇔ F, G 取极小(碗底)!</text>
+          </g>
+          <!-- Right: Isolated partition + 3 criteria summary -->
+          <g transform="translate(334,34)">
+            <rect width="288" height="202" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <!-- Isolated system partition box -->
+            <rect x="12" y="10" width="264" height="74" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="4 2"/>
+            <text x="144" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">孤立总系统（总 U, V, n 守恒 ⇒ δS总=0, δ²S总&lt;0）</text>
+            <rect x="22" y="33" width="96" height="43" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.3"/>
+            <text x="70" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">子区 (T, p, μ)</text>
+            <text x="70" y="67" text-anchor="middle" font-size="10" fill="var(--text-secondary)">δU, δV, δn</text>
+            <line x1="124" y1="56" x2="162" y2="56" stroke="var(--warm)" stroke-width="1.8"/>
+            <polygon points="121,56 128,52 128,60" fill="var(--warm)"/>
+            <polygon points="165,56 158,52 158,60" fill="var(--warm)"/>
+            <text x="143" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warm)">虚变动</text>
+            <rect x="168" y="33" width="98" height="43" rx="6" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <text x="217" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">其余 (T₀, p₀, μ₀)</text>
+            <text x="217" y="67" text-anchor="middle" font-size="10" fill="var(--muted)">−δU, −δV, −δn</text>
+            <!-- Three criteria compact table -->
+            <text x="14" y="104" font-size="11" font-weight="700" fill="var(--text)">三大热动平衡判据速记</text>
+            <line x1="14" y1="110" x2="274" y2="110" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="14" y="126" font-size="10.5" font-weight="700" fill="var(--primary)">• 孤立 (U, V)：熵 S</text>
+            <text x="146" y="126" font-size="10.5" font-weight="700" fill="var(--primary)">δS=0 ,  δ²S&lt;0 (极大)</text>
+            <text x="14" y="145" font-size="10.5" fill="var(--text-secondary)">• 等温容 (T, V)：自由能 F</text>
+            <text x="146" y="145" font-size="10.5" fill="var(--warm)">δF=0 ,  δ²F&gt;0 (极小)</text>
+            <text x="14" y="164" font-size="10.5" fill="var(--text-secondary)">• 等温压 (T, p)：吉布斯 G</text>
+            <text x="146" y="164" font-size="10.5" fill="var(--warm)">δG=0 ,  δ²G&gt;0 (极小)</text>
+            <!-- Derived results bar -->
+            <rect x="12" y="174" width="264" height="20" rx="4" fill="var(--primary-soft)"/>
+            <text x="144" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">推出：T=T₀, p=p₀, μᵅ=μᵝ  |  C<tspan dy="2" font-size="8">V</tspan><tspan dy="-2">&gt;0, (∂p/∂V)</tspan><tspan dy="2" font-size="8">T</tspan><tspan dy="-2">&lt;0</tspan></text>
+          </g>
         </svg>`,
 
       phaseDiagram: `
@@ -1495,35 +1562,56 @@
       {
         id: 'ch3',
         shortTitle: 'Ch.3 单元系相变',
-        title: '第三章：单元系的相变（化学势、相平衡与一/二级相变）',
-        goal: '彻底听懂“化学势 μ”是什么、为什么 μ = g 却 μ ≠ u，并掌握克拉珀龙方程、范氏临界点与埃伦费斯特方程。',
-        bridgeIn: '<strong>承上启下：</strong>前两章一直把瓶盖拧死，系统里粒子数 <span class="m"><i>n</i></span> 不能变。但烧水时液态水不断变成水蒸气、冰块不断融化成水——物质在两个“相”之间来回流动！我们需要引入一个新的强度量，来决定“粒子到底往哪边跑”。',
+        title: '第三章：单元系的相变（熵判据、化学势、相平衡与相变）',
+        goal: '吃透热动平衡三大判据（尤其熵判据与稳定条件零跳跃推导）、搞懂化学势 μ = g ≠ u，并掌握克拉珀龙、范氏临界点与埃伦费斯特方程。',
+        bridgeIn: '<strong>承上启下：</strong>前两章我们知道了孤立系熵增（<span class="m">d<i>S</i> ≥ 0</span>），也换出了自由能 <span class="m"><i>F</i></span> 和吉布斯函数 <span class="m"><i>G</i></span>。本章真正把它们用起来干两件大事：① 用<strong>熵判据</strong>严格推出系统什么时候平衡、什么条件才不会塌（稳定平衡条件）；② 打开粒子数开关引入<strong>化学势 <span class="m">μ</span></strong>，一口气打通冰化水、水烧开等相变规律！',
         bridgeOut: '<strong>上篇热力学杀青 → 为什么必须进入下篇统计物理（Ch.6）？</strong>宏观侦探剧到这完美收官！但热力学永远答不出几个终极问题：“单原子气体 <span class="m"><i>C</i><sub>V</sub></span> 为什么偏偏等于 <span class="m">3/2 <i>Nk</i></span>？”“熵到底是什么东西？”“黑体辐射谱长什么样？”课程跳过 Ch.4–5，下一章（Ch.6）我们正式<strong>掀开盖子</strong>看里面的微观粒子！',
         sections: [
           {
-            heading: '3.1 稳定条件、化学势 μ 与讲义必考“μ = g ≠ u”证明',
-            why: '什么是“化学势”？为什么四个势对 n 求偏导都等于 μ，但只有 G/n 才等于 μ，U/n 却不等于 μ？',
-            intuition: `<p><strong>先补一条底线（稳定平衡条件）：</strong>平衡态只是熵的极值（<span class="m">δ<i>S</i> = 0</span>），要想轻轻一碰不会塌掉，熵必须是<strong>极大值（<span class="m">δ²<i>S</i> &lt; 0</span>）</strong>。把 <span class="m">δ²<i>S</i> &lt; 0</span> 展开得到两条极其符合直觉的物理底线：<strong><span class="m"><i>C</i><sub>V</sub> &gt; 0</span></strong>（吸热必须升温，否则越放热越烫直接爆炸）和 <strong><span class="m">${pd('p', 'V', 'T')} &lt; 0</span></strong>（即 <span class="m">κ<sub>T</sub> &gt; 0</span>，一压压强必须反弹增大，否则一捏就塌缩）。</p>
-              <p><strong>化学势 <span class="m">μ</span> 是什么？</strong>类比一下就秒懂：<strong>温度 <span class="m"><i>T</i></span></strong> 决定热量往哪流（高 <span class="m"><i>T</i></span> → 低 <span class="m"><i>T</i></span>）；<strong>压强 <span class="m"><i>p</i></span></strong> 决定活塞往哪移（高 <span class="m"><i>p</i></span> → 低 <span class="m"><i>p</i></span>）；而<strong>化学势 <span class="m">μ</span></strong> 就是粒子的<strong>“逃跑倾向 / 身价”</strong>——打开通道后，粒子永远自发从化学势高的地方跑到化学势低的地方！</p>
+            heading: '3.1 热动平衡判据：熵判据、自由能/吉布斯判据与稳定条件★',
+            why: '什么是“虚变动” δ<i>S</i>、δ²<i>S</i>？为什么熵取极大才稳定，而自由能 <i>F</i> 和吉布斯函数 <i>G</i> 却是取极小才稳定？怎么一步不跳推出 <i>T</i> = <i>T</i>₀、<i>p</i> = <i>p</i>₀ 和两条稳定底线 <i>C</i><sub>V</sub> &gt; 0、(∂<i>p</i>/∂<i>V</i>)<sub>T</sub> &lt; 0？',
+            intuition: `<p><strong>第一步：什么叫“虚变动”（脑内测试平衡的动作）？</strong>想检验一个孤立系统（总能量 <span class="m"><i>U</i></span>、总体积 <span class="m"><i>V</i></span>、总粒子数 <span class="m"><i>N</i></span> 锁死）在某状态是不是稳稳平衡着，我们就在<strong>不打破孤立约束</strong>的前提下，脑内把系统轻轻“拨偏一小下”（叫<strong>虚变动</strong>），把由此引起的熵变按泰勒展开写成：<span class="m">Δ<i>S</i> = δ<i>S</i> + ${fr('1', '2')}δ²<i>S</i> + ⋯</span>。</p>
+              <p><strong>第二步：为什么“熵的最高峰”才叫稳定平衡？</strong>热力学第二定律像一条单行道：孤立系里一切自发过程都必须让熵增加（<span class="m">Δ<i>S</i> &gt; 0</span>）。如果系统此刻正好站在<strong>熵的极大值山顶</strong>，那往任何方向偏一点点都会导致熵减小（<span class="m">Δ<i>S</i> &lt; 0</span>）——这种方向被第二定律<strong>彻底封死</strong>，系统哪儿也去不了，轻轻一碰只能滑回山顶！</p>
+              <p><strong>第三步：四种平衡态与【讲义必考】熵 vs 能量的上下反转！</strong><br>
+              • <strong>稳定平衡</strong>：<span class="m">δ<i>S</i> = 0，δ²<i>S</i> &lt; 0</span>（全局最高峰，任何小虚变动都使 <span class="m">Δ<i>S</i> &lt; 0</span>）；<br>
+              • <strong>不稳定平衡</strong>：<span class="m">δ<i>S</i> = 0，δ²<i>S</i> &gt; 0</span>（谷底，轻轻一碰就顺着熵增方向滚走，一去不复返）；<br>
+              • <strong>中性平衡</strong>：<span class="m">δ<i>S</i> = 0，δ²<i>S</i> = 0</span>（平坡，挪过去熵不变；如两相共存线上的 <span class="m">δ²<i>G</i> = 0</span>）；<br>
+              • <strong>亚稳定平衡</strong>：熵曲面有好几个峰时的<strong>矮山峰（局部极大）</strong>——小扰动推不倒，大扰动一越过山谷就会瞬间崩向更高的全局最大峰（典型例子：<strong>过冷水、过热液体</strong>）！<br>
+              • <strong>⚠️ 符号避坑</strong>：力学势能和 <span class="m"><i>F</i>, <i>G</i></span> 都是<strong>碗底最低点稳定</strong>（<span class="m">δ²<i>F</i> &gt; 0, δ²<i>G</i> &gt; 0</span>），唯独<strong>熵 <span class="m"><i>S</i></span> 是倒扣山顶最高点稳定</strong>（<span class="m">δ²<i>S</i> &lt; 0</span>），正负号千万别反！</p>`,
+            diagramKey: 'entropyCriterion',
+            steps: [
+              `<strong>三大热动平衡判据统一速记</strong>（给什么外界条件，就用谁的极值）：<br>• <strong>孤立系（<span class="m"><i>U, V</i></span> 固定）→ 熵判据</strong>：平衡 <span class="m">δ<i>S</i> = 0</span>，稳定 <strong><span class="m">δ²<i>S</i> &lt; 0</span>（极大值）</strong>；<br>• <strong>等温等容（<span class="m"><i>T, V</i></span> 固定）→ 自由能判据</strong>：平衡 <span class="m">δ<i>F</i> = 0</span>，稳定 <strong><span class="m">δ²<i>F</i> &gt; 0</span>（极小值）</strong>；<br>• <strong>等温等压（<span class="m"><i>T, p</i></span> 固定）→ 吉布斯函数判据</strong>：平衡 <span class="m">δ<i>G</i> = 0</span>，稳定 <strong><span class="m">δ²<i>G</i> &gt; 0</span>（极小值）</strong>。<br><em>一句话打通三者：</em>把“系统 + 大热源 <span class="m"><i>T</i>₀</span>”打包成大孤立系，总熵增 <span class="m">Δ<i>S</i><sub>总</sub> = Δ<i>S</i> − Δ<i>U</i>/<i>T</i>₀ ≥ 0</span> 两边同乘 <strong><span class="m">−<i>T</i>₀</span></strong>（乘负数不等号立刻反方向！），瞬间变成 <span class="m">Δ(<i>U</i> − <i>T</i>₀<i>S</i>) = Δ<i>F</i> ≤ 0</span>；若外压 <span class="m"><i>p</i>₀</span> 也恒定再加 <span class="m"><i>p</i>₀Δ<i>V</i></span> 即得 <span class="m">Δ<i>G</i> ≤ 0</span>！`,
+              `<strong>必考推导 1 — 用 <span class="m">δ<i>S</i><sub>总</sub> = 0</span> 推出平衡条件（<span class="m"><i>T</i> = <i>T</i>₀, <i>p</i> = <i>p</i>₀</span>）</strong>：在孤立均匀系里假想圈出一小块子区 <span class="m">(<i>T, p, U, V</i>)</span>，其余大块记为 <span class="m">(<i>T</i>₀, <i>p</i>₀, <i>U</i>₀, <i>V</i>₀)</span>。孤立约束给出 <span class="m">δ<i>U</i> + δ<i>U</i>₀ = 0</span>、<span class="m">δ<i>V</i> + δ<i>V</i>₀ = 0</span>。由 <span class="m">d<i>S</i> = ${fr('1', '<i>T</i>')}d<i>U</i> + ${fr('<i>p</i>', '<i>T</i>')}d<i>V</i></span>，总熵的一阶变分为：<span class="eq">δ<i>S</i><sub>总</sub> = δ<i>S</i> + δ<i>S</i>₀ = (${fr('1', '<i>T</i>')} − ${fr('1', '<i>T</i>₀')}) δ<i>U</i> + (${fr('<i>p</i>', '<i>T</i>')} − ${fr('<i>p</i>₀', '<i>T</i>₀')}) δ<i>V</i> = 0</span>因为虚变动 <span class="m">δ<i>U</i>, δ<i>V</i></span> 彼此独立且任意，两个括号系数必须同时为零 ⇒ <strong><span class="m"><i>T</i> = <i>T</i>₀</span>（热平衡）</strong>、<strong><span class="m"><i>p</i> = <i>p</i>₀</span>（力学平衡）</strong>！`,
+              `<strong>必考推导 2（习题 3.2 四步零跳跃版）— 用 <span class="m">δ²<i>S</i> &lt; 0</span> 推出两条稳定平衡条件</strong>：<br>① <strong>舍大留小</strong>：其余大块相当于恒温恒压大库（<span class="m"><i>T</i>₀, <i>p</i>₀</span> 几乎不动 ⇒ <span class="m">δ²<i>S</i>₀ ≪ δ²<i>S</i></span> 可略），于是 <span class="m">δ²<i>S</i><sub>总</sub> = δ²<i>S</i> + δ²<i>S</i>₀ ≈ δ²<i>S</i> &lt; 0</span>；<br>② <strong>对一阶变分再取一次变分</strong>：选 <span class="m"><i>U, V</i></span> 为独立变量（故 <span class="m">δ²<i>U</i> = δ²<i>V</i> = 0</span>），对 <span class="m">δ<i>S</i> = ${fr('1', '<i>T</i>')}δ<i>U</i> + ${fr('<i>p</i>', '<i>T</i>')}δ<i>V</i></span> 再变分：<span class="eq">δ²<i>S</i> = δ(${fr('1', '<i>T</i>')})δ<i>U</i> + δ(${fr('<i>p</i>', '<i>T</i>')})δ<i>V</i> = −${fr('δ<i>T</i>', '<i>T</i>²')}(δ<i>U</i> + <i>p</i>δ<i>V</i>) + ${fr('δ<i>p</i> δ<i>V</i>', '<i>T</i>')} = ${fr('1', '<i>T</i>')}(−δ<i>T</i> δ<i>S</i> + δ<i>p</i> δ<i>V</i>)</span>（关键化简：括号里的 <span class="m">δ<i>U</i> + <i>p</i>δ<i>V</i></span> 正好就是 <span class="m"><i>T</i>δ<i>S</i></span>！）<br>③ <strong>换元 <span class="m">(<i>T, V</i>)</span>，用麦克斯韦消光交叉项</strong>：把 <span class="m">δ<i>S</i></span> 与 <span class="m">δ<i>p</i></span> 用 <span class="m">(<i>T, V</i>)</span> 展开（第一式用 <span class="m">${pd('S', 'V', 'T')} = ${pd('p', 'T', 'V')}</span>）：<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="m">δ<i>S</i> = ${fr('<i>C</i><sub>V</sub>', '<i>T</i>')}δ<i>T</i> + ${pd('p', 'T', 'V')}δ<i>V</i></span> ，  <span class="m">δ<i>p</i> = ${pd('p', 'T', 'V')}δ<i>T</i> + ${pd('p', 'V', 'T')}δ<i>V</i></span><br>&nbsp;&nbsp;&nbsp;&nbsp;代入上式，交叉项 <span class="m">−${pd('p', 'T', 'V')}δ<i>T</i>δ<i>V</i></span> 与 <span class="m">+${pd('p', 'T', 'V')}δ<i>T</i>δ<i>V</i></span> <strong>一正一负严丝合缝全消掉</strong>！<br>④ <strong>二次型系数拍板</strong>：<span class="eq">δ²<i>S</i> = −${fr('<i>C</i><sub>V</sub>', '<i>T</i>²')}(δ<i>T</i>)² + ${fr('1', '<i>T</i>')}${pd('p', 'V', 'T')}(δ<i>V</i>)² &lt; 0</span>要对任意非零 <span class="m">(δ<i>T</i>, δ<i>V</i>)</span> 恒成立，两项系数必须全为负 ⇒ <strong>热稳定条件 <span class="m"><i>C</i><sub>V</sub> &gt; 0</span></strong>（吸热必须升温，否则热失控）与 <strong>力学稳定条件 <span class="m">${pd('p', 'V', 'T')} &lt; 0</span></strong>（即等温压缩率 <span class="m">κ<sub>T</sub> &gt; 0</span>，越压压强越高，否则一捏就塌缩）！`,
+              `<strong>顺手秒杀两条必考推论</strong>：① 结合第二章 <span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = <i>TV</i>α²/κ<sub>T</sub></span> 与 <span class="m">κ<sub>T</sub> &gt; 0</span>，立得 <strong><span class="m"><i>C</i><sub>p</sub> ≥ <i>C</i><sub>V</sub> &gt; 0</span></strong>；② 后文 3.3 节范德瓦尔斯等温线中间上升段出现 <span class="m">${pd('p', 'V', 'T')} &gt; 0</span>，正是违背力学稳定条件才不可能稳定存在，必然分裂成气液两相！`
+            ],
+            example: `<strong>例题：若某实际气体在某区间内满足 <i>C</i><sub>V</sub> &gt; 0，但出现 (∂<i>p</i>/∂<i>V</i>)<sub>T</sub> &gt; 0（如范德瓦尔斯曲线中间段），它能稳定存在吗？</strong><p>① 代入二阶熵变公式：<span class="m">δ²<i>S</i> = −${fr('<i>C</i><sub>V</sub>', '<i>T</i>²')}(δ<i>T</i>)² + ${fr('1', '<i>T</i>')}${pd('p', 'V', 'T')}(δ<i>V</i>)²</span>；<br>② 只要发生一次等温微小体积涨落（<span class="m">δ<i>T</i> = 0, δ<i>V</i> ≠ 0</span>），立刻得到 <span class="m">δ²<i>S</i> = ${fr('1', '<i>T</i>')}${pd('p', 'V', 'T')}(δ<i>V</i>)² &gt; 0</span>，说明此处熵是<strong>极小值而非极大值</strong>（不稳定平衡）；<br>③ 哪怕受一丁点扰动，系统都会自发放大偏离，瞬间崩解为气液两相共存！</p>`,
+            takeaway: '孤立系熵判据记牢三句话：平衡 δ<i>S</i>=0、稳定 δ²<i>S</i>&lt;0（与 <i>F</i>, <i>G</i> 取极小正好相反）；一阶变分出 <i>T</i>=<i>T</i>₀, <i>p</i>=<i>p</i>₀；二阶变分（麦克斯韦消交叉项）出 <i>C</i><sub>V</sub>&gt;0 和 (∂<i>p</i>/∂<i>V</i>)<sub>T</sub>&lt;0。'
+          },
+          {
+            heading: '3.2 开放系、化学势 μ = g ≠ u 证明与复相平衡',
+            why: '粒子数 n 可以变化时怎么描述？为什么四个势对 n 求偏导都等于 μ，但只有 G/n 才等于 μ，U/n 却不等于 μ？两相平衡的三个条件怎么用熵判据一口气推出？',
+            intuition: `<p><strong>化学势 <span class="m">μ</span> 是什么？</strong>类比一下就秒懂：<strong>温度 <span class="m"><i>T</i></span></strong> 决定热量往哪流（高 <span class="m"><i>T</i></span> → 低 <span class="m"><i>T</i></span>）；<strong>压强 <span class="m"><i>p</i></span></strong> 决定活塞往哪移（高 <span class="m"><i>p</i></span> → 低 <span class="m"><i>p</i></span>）；而<strong>化学势 <span class="m">μ</span></strong> 就是粒子的<strong>“逃跑倾向 / 身价”</strong>——打开通道后，粒子永远自发从化学势高的地方跑到化学势低的地方！</p>
               <p>数学上，只要允许摩尔数 <span class="m"><i>n</i></span> 变化，四个势的微分方程尾巴上统一添一项 <span class="m">+ μ d<i>n</i></span>（每往里塞 <span class="m">d<i>n</i></span> 摩尔粒子，带来的额外能量代价就是 <span class="m">μ d<i>n</i></span>）。</p>`,
             steps: [
               `<strong>开系四个微分式与化学势定义</strong>：<span class="m">d<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i> + μ d<i>n</i></span>（<span class="m"><i>H, F, G</i></span> 尾巴同理全加 <span class="m">+ μ d<i>n</i></span>），于是：<span class="eq">μ = ${pd('U', 'n', 'S,V')} = ${pd('H', 'n', 'S,p')} = ${pd('F', 'n', 'T,V')} = ${pd('G', 'n', 'T,p')}</span>`,
               `<strong>【讲义专题必考】为什么 <span class="m">μ = <i>g</i> = <i>G</i>/<i>n</i></span>，却不能从 <span class="m"><i>U</i> = <i>nu</i></span> 推出 <span class="m">μ = <i>u</i></span>？</strong><br>• 看 <span class="m"><i>G</i>(<i>T</i>, <i>p</i>, <i>n</i>) = <i>n</i> · <i>g</i>(<i>T</i>, <i>p</i>)</span>：因为 <span class="m"><i>T</i>, <i>p</i></span> 是<strong>强度量</strong>，固定 <span class="m"><i>T</i>, <i>p</i></span> 往里加物质 <span class="m"><i>n</i></span> 时，单摩尔吉布斯函数 <span class="m"><i>g</i>(<i>T</i>,<i>p</i>)</span> 是常数，直接求偏导就得 <span class="m">μ = <i>g</i></span>！<br>• 看 <span class="m"><i>U</i>(<i>S</i>, <i>V</i>, <i>n</i>)</span>：因为 <span class="m"><i>S</i>, <i>V</i></span> 是<strong>广延量</strong>，当你锁死总体积 <span class="m"><i>V</i></span> 和总熵 <span class="m"><i>S</i></span> 硬往里塞新分子时，每个分子摊到的 <span class="m"><i>v</i> = <i>V</i>/<i>n</i></span> 和 <span class="m"><i>s</i> = <i>S</i>/<i>n</i></span> 被迫挤小了，<span class="m"><i>u</i>(<i>s</i>,<i>v</i>)</span> 跟着变，绝不能当常数！`,
               `<strong>最帅的一步证明（欧拉齐次函数定理）</strong>：把整个系统所有广延量同时放大 <span class="m">λ</span> 倍（想象复制 <span class="m">λ</span> 份拼一起），内能也必然放大 <span class="m">λ</span> 倍：<span class="m"><i>U</i>(λ<i>S</i>, λ<i>V</i>, λ<i>n</i>) = λ<i>U</i>(<i>S</i>, <i>V</i>, <i>n</i>)</span>。两边对 <span class="m">λ</span> 求导，再令 <span class="m">λ = 1</span>：<span class="eq"><i>S</i>${pd('U', 'S', 'V,n')} + <i>V</i>${pd('U', 'V', 'S,n')} + <i>n</i>${pd('U', 'n', 'S,V')} = <i>U</i> ⇒ <i>TS</i> − <i>pV</i> + <i>n</i>μ = <i>U</i> ⇒ μ = ${fr('<i>U</i> − <i>TS</i> + <i>pV</i>', '<i>n</i>')} = ${fr('<i>G</i>', '<i>n</i>')} = <i>g</i> ≠ <i>u</i></span>`,
+              `<strong>用 3.1 节的熵判据，三行导出复相平衡三大条件（讲义 §3.2）</strong>：把孤立系分成 <span class="m">α, β</span> 两相，能量、体积、物质可在两相间交换（<span class="m">δ<i>U</i><sup>α</sup> + δ<i>U</i><sup>β</sup> = 0</span>、<span class="m">δ<i>V</i><sup>α</sup> + δ<i>V</i><sup>β</sup> = 0</span>、<span class="m">δ<i>n</i><sup>α</sup> + δ<i>n</i><sup>β</sup> = 0</span>）。由 <span class="m">d<i>S</i> = ${fr('1', '<i>T</i>')}d<i>U</i> + ${fr('<i>p</i>', '<i>T</i>')}d<i>V</i> − ${fr('μ', '<i>T</i>')}d<i>n</i></span>，总熵一阶变分为：<span class="eq">δ<i>S</i> = (${fr('1', '<i>T</i><sup>α</sup>')} − ${fr('1', '<i>T</i><sup>β</sup>')})δ<i>U</i><sup>α</sup> + (${fr('<i>p</i><sup>α</sup>', '<i>T</i><sup>α</sup>')} − ${fr('<i>p</i><sup>β</sup>', '<i>T</i><sup>β</sup>')})δ<i>V</i><sup>α</sup> − (${fr('μ<sup>α</sup>', '<i>T</i><sup>α</sup>')} − ${fr('μ<sup>β</sup>', '<i>T</i><sup>β</sup>')})δ<i>n</i><sup>α</sup> = 0</span>三个虚变动独立任意 ⇒ 系数全零 ⇒ <strong><span class="m"><i>T</i><sup>α</sup> = <i>T</i><sup>β</sup></span>（热平衡）、<span class="m"><i>p</i><sup>α</sup> = <i>p</i><sup>β</sup></span>（力学平衡）、<span class="m">μ<sup>α</sup> = μ<sup>β</sup></span>（相变平衡）</strong>！`,
               `<strong>顺便认识开系专属势——巨热力学势 <span class="m"><i>J</i></span></strong>：把 <span class="m"><i>F</i>(<i>T</i>,<i>V</i>,<i>n</i>)</span> 的 <span class="m"><i>n</i></span> 勒让德变换成 <span class="m">μ</span>，定义 <span class="m"><i>J</i> = <i>F</i> − μ<i>n</i> = <i>F</i> − <i>G</i> = <strong>−<i>pV</i></strong></span>，微分式 <span class="m">d<i>J</i> = −<i>S</i> d<i>T</i> − <i>p</i> d<i>V</i> − <i>n</i> dμ</span>（记住它，第 8、9 章统计物理它是大主角！）。`
             ],
-            example: `<strong>例题：水和冰混在一起，什么时候不再结冰也不再融化？</strong><p>等温等压下总吉布斯函数 <span class="m"><i>G</i> = <i>n</i><sub>冰</sub>μ<sub>冰</sub> + <i>n</i><sub>水</sub>μ<sub>水</sub></span>。当 <span class="m">d<i>n</i></span> 摩尔冰化成水时，<span class="m">d<i>G</i> = (μ<sub>水</sub> − μ<sub>冰</sub>) d<i>n</i></span>。要达到平衡（<span class="m">d<i>G</i> = 0</span>），必须同时满足：热平衡 <span class="m"><i>T</i><sub>冰</sub> = <i>T</i><sub>水</sub></span>、力学平衡 <span class="m"><i>p</i><sub>冰</sub> = <i>p</i><sub>水</sub></span>、以及相变平衡 <strong><span class="m">μ<sub>冰</sub>(<i>T</i>,<i>p</i>) = μ<sub>水</sub>(<i>T</i>,<i>p</i>)</span></strong>。</p>`,
-            takeaway: '化学势 μ 是粒子的逃跑倾向；由欧拉齐次定理严格得 μ = g ≠ u；两相平衡必须 T、p、μ 三相等。'
+            example: `<strong>例题：水和冰混在一起，什么时候不再结冰也不再融化？</strong><p>等温等压下总吉布斯函数 <span class="m"><i>G</i> = <i>n</i><sub>冰</sub>μ<sub>冰</sub> + <i>n</i><sub>水</sub>μ<sub>水</sub></span>。当 <span class="m">d<i>n</i></span> 摩尔冰化成水时，<span class="m">d<i>G</i> = (μ<sub>水</sub> − μ<sub>冰</sub>) d<i>n</i></span>。要达到平衡（<span class="m">d<i>G</i> = 0</span>），必须同时满足：热平衡 <span class="m"><i>T</i><sub>冰</sub> = <i>T</i><sub>水</sub></span>、力学平衡 <span class="m"><i>p</i><sub>冰</sub> = <i>p</i><sub>水</sub></span>、以及相变平衡 <strong><span class="m">μ<sub>冰</sub>(<i>T</i>,<i>p</i>) = μ<sub>水</sub>(<i>T</i>,<i>p</i>)</span></strong>；若 <span class="m">μ<sub>冰</sub> &gt; μ<sub>水</sub></span>，则冰自发向低化学势的水融化（使 <span class="m">d<i>G</i> &lt; 0</span>）。</p>`,
+            takeaway: '化学势 μ 是粒子的逃跑倾向；由欧拉齐次定理严格得 μ = g ≠ u；把熵判据加上 δn 项，一口气推出复相平衡 T、p、μ 三相等。'
           },
           {
-            heading: '3.2 一级相变、范氏临界点、二级相变与第三定律',
+            heading: '3.3 一级相变、范氏临界点、二级相变与第三定律',
             why: '为什么高原上水不到 100°C 就烧开？为什么冰刀压在冰上能让冰融化？相变为什么还分“一级”和“二级”？',
             intuition: `<p><strong>相图上那几条分界线怎么算斜率？</strong>在 <i>p–T</i> 相图上，固/液/气两相共存的界线上，每一点都满足 <span class="m">μ<sup>α</sup>(<i>T</i>,<i>p</i>) = μ<sup>β</sup>(<i>T</i>,<i>p</i>)</span>。沿着这条线往前挪一小步，两相化学势变化量必须依然相等（<span class="m">dμ<sup>α</sup> = dμ<sup>β</sup></span>），两行代数就能直接解出相界线的斜率 <span class="m">d<i>p</i>/d<i>T</i></span>！</p>
               <p><strong>怎么区分一级相变和二级相变？</strong>记住一句话：<strong>几级相变 = 化学势 <span class="m">μ</span> 的第几阶偏导开始“断崖跳变”！</strong><br>• <strong>一级相变</strong>（冰化水、水烧开）：<span class="m">μ</span> 连续，但一阶偏导（摩尔熵 <span class="m">−<i>S</i><sub>m</sub></span> 和摩尔体积 <span class="m"><i>V</i><sub>m</sub></span>）突然跳变——所以既要吸收<strong>相变潜热 <span class="m"><i>L</i> = <i>T</i>Δ<i>S</i><sub>m</sub></span></strong>，又有体积突变！<br>• <strong>二级相变</strong>（超导转变、磁铁居里点）：不仅 <span class="m">μ</span> 连续，连熵和体积也平滑连续（<strong>无潜热、无体积突变</strong>），直到二阶偏导（热容 <span class="m"><i>c</i><sub>p</sub></span>、膨胀率 <span class="m">α</span>、压缩率 <span class="m">κ<sub>T</sub></span>）才发生跃变！</p>`,
             diagramKey: 'phaseDiagram',
             steps: [
               `<strong>一级相变核心：克拉珀龙方程</strong>：由 <span class="m">d<i>G</i> = −<i>S</i> d<i>T</i> + <i>V</i> d<i>p</i></span> 除以 <span class="m"><i>n</i></span> 得 <span class="m">dμ = −<i>S</i><sub>m</sub> d<i>T</i> + <i>V</i><sub>m</sub> d<i>p</i></span>。令 <span class="m">dμ<sup>α</sup> = dμ<sup>β</sup></span>，移项立得：<span class="eq">${fr('d<i>p</i>', 'd<i>T</i>')} = ${fr('<i>S</i><sub>m</sub><sup>β</sup> − <i>S</i><sub>m</sub><sup>α</sup>', '<i>V</i><sub>m</sub><sup>β</sup> − <i>V</i><sub>m</sub><sup>α</sup>')} = ${fr('<i>L</i>', '<i>T</i>(<i>V</i><sub>m</sub><sup>β</sup> − <i>V</i><sub>m</sub><sup>α</sup>)')}</span>对汽化线 <span class="m">Δ<i>V</i> &gt; 0 ⇒</span> 压强越低（高原）沸点越低；对冰融化，水比冰密 <span class="m">Δ<i>V</i> &lt; 0 ⇒ d<i>p</i>/d<i>T</i> &lt; 0</span>，加压反而降低熔点！`,
-              `<strong>范氏气体的 S 形怪弯、临界点与等面积法则</strong>：温度降到临界温度 <span class="m"><i>T</i><sub>c</sub></span> 以下时，范德瓦尔斯方程的 <i>p–V</i> 曲线中间会出现一段“越压体积反而越大”（<span class="m">∂<i>p</i>/∂<i>V</i> &gt; 0</span>）的违法不稳定区！真实气液共存会直接沿一条水平直线跨过去，高度由 <span class="m">μ<sub>液</sub> = μ<sub>气</sub></span>（即积分 <span class="m">∫ <i>V</i> d<i>p</i> = 0</span> → 图中上下两块面积相等，<strong>麦克斯韦等面积法则</strong>）锁定。<br>• 温度升高到 <strong><span class="m"><i>T</i> = <i>T</i><sub>c</sub></span>（临界点）</strong>时，水平线缩成一个水平拐点：<span class="m">${pd('p', 'V_m', 'T')} = 0</span> 且 <span class="m">${pd('²p', 'V_m²', 'T')} = 0</span>，联立范氏方程解得必背三数：<span class="m"><i>V</i><sub>mc</sub> = 3<i>b</i></span>、<span class="m"><i>T</i><sub>c</sub> = ${fr('8<i>a</i>', '27<i>Rb</i>')}</span>、<span class="m"><i>p</i><sub>c</sub> = ${fr('<i>a</i>', '27<i>b</i>²')}</span>。`,
+              `<strong>范氏气体的 S 形怪弯、临界点与等面积法则</strong>：温度降到临界温度 <span class="m"><i>T</i><sub>c</sub></span> 以下时，范德瓦尔斯方程的 <i>p–V</i> 曲线中间会出现一段“越压体积反而越大”（<span class="m">∂<i>p</i>/∂<i>V</i> &gt; 0</span>）的违法不稳定区（直接违背 3.1 节力学稳定条件）！真实气液共存会直接沿一条水平直线跨过去，高度由 <span class="m">μ<sub>液</sub> = μ<sub>气</sub></span>（即积分 <span class="m">∫ <i>V</i> d<i>p</i> = 0</span> → 图中上下两块面积相等，<strong>麦克斯韦等面积法则</strong>）锁定。<br>• 温度升高到 <strong><span class="m"><i>T</i> = <i>T</i><sub>c</sub></span>（临界点）</strong>时，水平线缩成一个水平拐点：<span class="m">${pd('p', 'V<sub>m</sub>', 'T')} = 0</span> 且 <span class="m">${pd('²p', 'V<sub>m</sub>²', 'T')} = 0</span>，联立范氏方程解得必背三数：<span class="m"><i>V</i><sub>mc</sub> = 3<i>b</i></span>、<span class="m"><i>T</i><sub>c</sub> = ${fr('8<i>a</i>', '27<i>Rb</i>')}</span>、<span class="m"><i>p</i><sub>c</sub> = ${fr('<i>a</i>', '27<i>b</i>²')}</span>。`,
               `<strong>二级相变核心：埃伦费斯特方程</strong>：因为 <span class="m">Δ<i>s</i> = 0, Δ<i>v</i> = 0</span>，克拉珀龙变成 0/0！直接沿相界对连续的 <span class="m"><i>s</i><sup>(1)</sup>=<i>s</i><sup>(2)</sup></span> 和 <span class="m"><i>v</i><sup>(1)</sup>=<i>v</i><sup>(2)</sup></span> 求微分，代入 <span class="m">d<i>s</i> = (<i>c</i><sub>p</sub>/<i>T</i>)d<i>T</i> − <i>v</i>α d<i>p</i></span> 与 <span class="m">d<i>v</i> = <i>v</i>α d<i>T</i> − <i>v</i>κ<sub>T</sub> d<i>p</i></span>，立得：<span class="eq">${fr('d<i>p</i>', 'd<i>T</i>')} = ${fr('<i>c</i><sub>p</sub><sup>(2)</sup> − <i>c</i><sub>p</sub><sup>(1)</sup>', '<i>Tv</i>(α<sup>(2)</sup> − α<sup>(1)</sup>)')} = ${fr('α<sup>(2)</sup> − α<sup>(1)</sup>', 'κ<sub>T</sub><sup>(2)</sup> − κ<sub>T</sub><sup>(1)</sup>')}</span>`,
               `<strong>宏观热力学的低温封底——第三定律（能斯特定理）</strong>：当 <span class="m"><i>T</i> → 0</span> 时，凝聚系任何等温过程的熵变 <span class="m">Δ<i>S</i><sub>T</sub> → 0</span>（等价于<strong>绝对零度不可能在有限步骤内达到</strong>；由此用麦克斯韦关系立刻推出 <span class="m"><i>T</i> → 0</span> 时 <span class="m"><i>C</i><sub>V</sub>, <i>C</i><sub>p</sub>, α → 0</span>）。`
             ],
@@ -1654,7 +1742,7 @@
         title: '第九章：系综理论（终极统一 & 12.7 / 12.10 白板压轴！）',
         goal: '从零听懂“系综”到底是什么，亲手推出正则/巨正则分布，默写白板求熵全过程、涨落公式、范氏方程与三行导 BE/FD！',
         bridgeIn: '<strong>承上启下（全书终极大统一）：</strong>第 6–8 章有个绕不开的硬伤——全靠假设“粒子互不相互作用”（总能量能拆成 <span class="m">Σ ε<sub>i</sub></span>）。可遇到液体、磁铁、互相吸引的实际气体，总能量拆不开，单粒子配分函数 <span class="m"><i>Z</i>₁</span> 直接报废！吉布斯的天才升维思路一招破局：不再盯单个粒子，直接把<strong>整个系统打包成一个整体</strong>来统计！',
-        bridgeOut: '<strong>全书完美闭环！</strong>从 Ch.0 的“3 种盒子”出发，走完宏观热力学（Ch.1–3），再掀盖子走完微观统计（Ch.6–9），最终用巨正则系综三行无近似推回 BE/FD、用正则系综推回 Ch.1 的范德瓦尔斯方程！现在去「2. 刷题自测」把 38 题刷一遍，考前扫一眼「3. 公式与符号速查」，热统彻底稳了！',
+        bridgeOut: '<strong>全书完美闭环！</strong>从 Ch.0 的“3 种盒子”出发，走完宏观热力学（Ch.1–3），再掀盖子走完微观统计（Ch.6–9），最终用巨正则系综三行无近似推回 BE/FD、用正则系综推回 Ch.1 的范德瓦尔斯方程！现在去「2. 刷题自测」把 40 题刷一遍，考前扫一眼「3. 公式与符号速查」，热统彻底稳了！',
         sections: [
           {
             heading: '9.1 升维到 Γ 空间：三大系综怎么推出来？+ 白板求熵必背！',
@@ -1690,7 +1778,7 @@
     ];
 
     // =========================================================================
-    // 38 HIGH-YIELD QUESTIONS (2 Ch.0 + 31 Chapter + 5 Comprehensive, Balanced A/B/C/D)
+    // 40 HIGH-YIELD QUESTIONS (2 Ch.0 + 33 Chapter + 5 Comprehensive, Balanced A/B/C/D)
     // =========================================================================
     const QUESTIONS = [
       // Ch.0 (2)
@@ -1855,9 +1943,35 @@
         trick: '光子 μ = 0 ⇒ G = U − TS + pV = 0 ⇒ 一秒口算 s = (u + p)/T = 4u/(3T)！'
       },
 
-      // Ch.3 (5)
+      // Ch.3 (7)
       {
-        id: 'q11', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '化学势专题',
+        id: 'q10a', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '熵判据★',
+        prompt: '关于孤立系统的<strong>熵判据</strong>与等温等压系统的<strong>吉布斯函数判据</strong>，下列表述完全正确的是：',
+        options: [
+          '两者在稳定平衡态都取极小值，即 <span class="m">δ²<i>S</i> &gt; 0</span> 且 <span class="m">δ²<i>G</i> &gt; 0</span>',
+          '只要满足 <span class="m">δ<i>S</i> = 0</span> 就一定是稳定平衡，与 <span class="m">δ²<i>S</i></span> 的正负无关',
+          '孤立系稳定平衡时熵取极大值（<span class="m">δ<i>S</i> = 0, δ²<i>S</i> &lt; 0</span>）；等温等压系稳定平衡时 <span class="m"><i>G</i></span> 取极小值（<span class="m">δ<i>G</i> = 0, δ²<i>G</i> &gt; 0</span>）；熵处于局部极大而非全局极大时为亚稳定平衡',
+          '当 <span class="m">δ<i>S</i> = 0</span> 且 <span class="m">δ²<i>S</i> = 0</span> 时为不稳定平衡'
+        ],
+        answer: 2,
+        explain: '熵判据与能量势判据（F, G）的凹凸方向恰好相反！孤立系稳定平衡要求熵处于最高峰（δS = 0, δ²S < 0），任何微小虚变动都会导致 ΔS < 0 而被第二定律禁止；局部矮峰对应亚稳定平衡（如过冷水）；δ²S > 0 是不稳定平衡，δ²S = 0 是中性平衡。',
+        trick: '熵在山顶稳（δ²S < 0 极大），F 和 G 在碗底稳（δ²F > 0, δ²G > 0 极小）——正负号千万别写反！'
+      },
+      {
+        id: 'q10b', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '稳定条件★',
+        prompt: `由孤立系稳定平衡条件 <span class="m">δ²<i>S</i> = −${fr('<i>C</i><sub>V</sub>', '<i>T</i>²')}(δ<i>T</i>)² + ${fr('1', '<i>T</i>')}${pd('p', 'V', 'T')}(δ<i>V</i>)² &lt; 0</span>，可以直接推得物质稳定存在必须满足的两条基本条件是：`,
+        options: [
+          `<span class="m"><i>C</i><sub>V</sub> &lt; 0</span> 且 <span class="m">${pd('p', 'V', 'T')} &lt; 0</span>`,
+          `<span class="m"><i>C</i><sub>V</sub> &gt; 0</span> 且 <span class="m">${pd('p', 'V', 'T')} &gt; 0</span>`,
+          `<span class="m"><i>C</i><sub>V</sub> &gt; 0</span> 且 <span class="m">${pd('p', 'T', 'V')} &lt; 0</span>`,
+          `<span class="m"><i>C</i><sub>V</sub> &gt; 0</span> 且 <span class="m">${pd('p', 'V', 'T')} &lt; 0</span>（即等温压缩率 <span class="m">κ<sub>T</sub> &gt; 0</span>）`
+        ],
+        answer: 3,
+        explain: '要使二次型对任意非零虚变动 (δT, δV) 恒满足 δ²S < 0，第一项系数 −CV/T² 必须小于 0 ⇒ CV > 0（热稳定：吸热升温）；第二项系数 (1/T)(∂p/∂V)T 必须小于 0 ⇒ (∂p/∂V)T < 0，即 κT = −(1/V)(∂V/∂p)T > 0（力学稳定：压缩时压强增大）。',
+        trick: '热稳定 CV > 0（吸热升温），力稳定 (∂p/∂V)T < 0（一压就顶回来）！'
+      },
+      {
+        id: 'q11', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '化学势专题',
         prompt: '对单组元均匀系统，化学势 <span class="m">μ</span> 与下列四个摩尔热力学势中的哪一个严格相等？',
         options: [
           '摩尔吉布斯函数 <span class="m"><i>g</i> = <i>G</i> / <i>n</i></span>',
@@ -1870,7 +1984,7 @@
         trick: '偏导都等于 μ，但直接除以 n 等于 μ 的只有 G/n！'
       },
       {
-        id: 'q12', modId: 'ch3', secIdx: 0, module: 'Ch.3 单元系相变', tag: '欧拉证明★',
+        id: 'q12', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '欧拉证明★',
         prompt: `讲义专题思考：既然 <span class="m"><i>U</i> = <i>nu</i></span> 且 <span class="m">μ = ${pd('U', 'n', 'S,V')}</span>，为什么不能直接得出 <span class="m">μ = <i>u</i></span>？`,
         options: [
           '因为内能 U 不是广延量',
@@ -1883,7 +1997,7 @@
         trick: '强度量 (T,p) 固定时 g 不动；广延量 (S,V) 固定时 s,v 会被压小！'
       },
       {
-        id: 'q13', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '二级相变',
+        id: 'q13', modId: 'ch3', secIdx: 2, module: 'Ch.3 单元系相变', tag: '二级相变',
         prompt: '按埃伦费斯特分类法，二级相变在相变点处的典型热力学特征是：',
         options: [
           '化学势 μ 不连续，无潜热',
@@ -1896,7 +2010,7 @@
         trick: '几级相变 = 化学势 μ 的第几阶偏导开始突变！'
       },
       {
-        id: 'q14', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '临界点',
+        id: 'q14', modId: 'ch3', secIdx: 2, module: 'Ch.3 单元系相变', tag: '临界点',
         prompt: '求范德瓦尔斯气体临界点坐标 <span class="m">(<i>p</i><sub>c</sub>, <i>V</i><sub>mc</sub>, <i>T</i><sub>c</sub>)</span> 时，除物态方程外，还需联立的两个数学条件是：',
         options: [
           `<span class="m">${pd('p', 'T', 'v')} = 0</span> 与 <span class="m">${pd('²p', 'T²', 'v')} = 0</span>`,
@@ -1909,7 +2023,7 @@
         trick: '临界点 = p–v 临界等温线的水平拐点 ⇒ 一阶、二阶对 v 偏导全为 0！'
       },
       {
-        id: 'q15', modId: 'ch3', secIdx: 1, module: 'Ch.3 单元系相变', tag: '第三定律',
+        id: 'q15', modId: 'ch3', secIdx: 2, module: 'Ch.3 单元系相变', tag: '第三定律',
         prompt: '根据热力学第三定律（能斯特热定理），当温度 <span class="m"><i>T</i> → 0</span> 时，下列哪个结论必定成立？',
         options: [
           '凝聚系的定压热容 <span class="m"><i>C</i><sub>p</sub> → 0</span>，体胀系数 <span class="m">α → 0</span>',
@@ -2698,6 +2812,18 @@
             <div><strong>物理用途：</strong>${pot.criterion}</div>
           </div>
           <div class="svg-box" style="margin-top:12px;">${DIAGRAMS.thermoSquare}</div>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table class="ref-table">
+              <thead>
+                <tr><th>外界约束</th><th>热动平衡判据</th><th>平衡条件</th><th>稳定条件（注意符号反转！）</th><th>典型推论</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>孤立系 (<span class="m"><i>U, V</i></span>)</strong></td><td><strong>熵判据 <span class="m"><i>S</i></span></strong></td><td><span class="m">δ<i>S</i> = 0</span></td><td><strong><span class="m">δ²<i>S</i> &lt; 0</span>（极大值）</strong></td><td><span class="m"><i>T</i>=<i>T</i>₀, <i>p</i>=<i>p</i>₀；<i>C</i><sub>V</sub>&gt;0, (∂<i>p</i>/∂<i>V</i>)<sub>T</sub>&lt;0</span></td></tr>
+                <tr><td><strong>等温等容 (<span class="m"><i>T, V</i></span>)</strong></td><td>自由能判据 <span class="m"><i>F</i></span></td><td><span class="m">δ<i>F</i> = 0</span></td><td><span class="m">δ²<i>F</i> &gt; 0</span>（极小值）</td><td>正则系综 <span class="m"><i>F</i> = −<i>k</i><sub>B</sub><i>T</i> ln <i>Z</i></span></td></tr>
+                <tr><td><strong>等温等压 (<span class="m"><i>T, p</i></span>)</strong></td><td>吉布斯判据 <span class="m"><i>G</i></span></td><td><span class="m">δ<i>G</i> = 0</span></td><td><span class="m">δ²<i>G</i> &gt; 0</span>（极小值）</td><td>复相平衡 <span class="m">μ<sup>α</sup> = μ<sup>β</sup></span>（共存线 <span class="m">δ²<i>G</i>=0</span>）</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="card cheat-card">

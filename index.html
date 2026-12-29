@@ -947,7 +947,7 @@
       </button>
       <button id="modeCheatBtn" type="button" data-mode="cheat" class="mode-tab">
         <div class="mode-tab-title">3. 最小考点与速查</div>
-        <div class="mode-tab-sub" id="cheatTabSub">18 条必考 · 已背 0/18</div>
+        <div class="mode-tab-sub" id="cheatTabSub">16 概念 + 18 大题 · 已背 0/34</div>
       </button>
     </nav>
 
@@ -2626,6 +2626,73 @@
       }
     ];
 
+    const MINIMAL_CONCEPTS = [
+      {
+        id: 'c1', ch: 'Ch.0', modId: 'ch0', secIdx: 0,
+        text: `<strong>三类系统 + 广延量 vs 强度量</strong>：孤立（<span class="m"><i>U,V,N</i></span> 锁死）/ 封闭（只换能）/ 开放（换能+换粒子）；放大两倍翻倍为<strong>广延量</strong>（<span class="m"><i>V,n,U,S,H,F,G</i></span>），不变为<strong>强度量</strong>（<span class="m"><i>T,p,ρ,μ</i></span> 及所有摩尔量 <span class="m"><i>u,s,v</i></span>）。`
+      },
+      {
+        id: 'c2', ch: 'Ch.0', modId: 'ch0', secIdx: 0,
+        text: `<strong>平衡态 / 准静态 / 可逆过程</strong>：无外界影响且宏观参量不变为<strong>平衡态</strong>（区别于靠外源维持的稳定态）；每步无限接近平衡态为<strong>准静态</strong>；准静态 + 无耗散（摩擦/温差/压差）才<strong>可逆</strong>（可逆 ⇒ 准静态，反之不成立）。`
+      },
+      {
+        id: 'c3', ch: 'Ch.1', modId: 'ch1', secIdx: 0,
+        text: `<strong>态函数 vs 过程量 + 四大定律</strong>：态函数只看初末态写 <span class="m">d</span>（全微分），过程量看路径写 <span class="m">δ</span>；<strong>热零</strong>定温度、<strong>热一</strong>能量守恒、<strong>热二</strong>（开尔文：单一热源不能全变功 ⇔ 克劳修斯：热不能自发低传高，定熵与方向）、<strong>热三</strong>（能斯特：<span class="m">lim<sub>T→0</sub>(Δ<i>S</i>)<sub>T</sub>=0</span> ⇔ 绝对零度不可达）。`
+      },
+      {
+        id: 'c4', ch: 'Ch.1', modId: 'ch1', secIdx: 2,
+        text: `<strong>高频过程辨析（小题陷阱王）</strong>：可逆绝热 = <strong>等熵</strong>；真空自由膨胀 = <strong>绝热、W=0、ΔU=0、不可逆（ΔS&gt;0）</strong>；节流 = <strong>等焓（H₁=H₂）、不可逆（ΔS&gt;0）</strong>；母方程 <span class="m">d<i>U</i>=<i>T</i>d<i>S</i>−<i>p</i>d<i>V</i></span> 连接的全是态函数，<strong>对任意平衡态间微变化均成立</strong>。`
+      },
+      {
+        id: 'c5', ch: 'Ch.2', modId: 'ch2', secIdx: 0,
+        text: `<strong>特性函数</strong>：以自然变量表示的热力学势——<span class="m"><i>U</i>(<i>S,V</i>), <i>H</i>(<i>S,p</i>), <i>F</i>(<i>T,V</i>), <i>G</i>(<i>T,p</i>)</span>，仅靠求偏导就能推出全部热力学性质；若写成非自然变量（如 <span class="m"><i>U</i>(<i>T,V</i>)</span>）则<strong>不是</strong>特性函数。`
+      },
+      {
+        id: 'c6', ch: 'Ch.3', modId: 'ch3', secIdx: 0,
+        text: `<strong>四种平衡态与亚稳定态</strong>：按孤立系熵极值分<strong>稳定</strong>（<span class="m">δ²<i>S</i>&lt;0</span> 全局极大）、<strong>亚稳定</strong>（局域极大，小扰动恢复、大扰动跌落，如过热液体/过冷蒸汽）、<strong>中性</strong>（<span class="m">δ²<i>S</i>=0</span>，两相共存线）、<strong>不稳定</strong>（<span class="m">δ²<i>S</i>&gt;0</span>，自动分相）。`
+      },
+      {
+        id: 'c7', ch: 'Ch.3', modId: 'ch3', secIdx: 1,
+        text: `<strong>化学势 μ 的物理意义</strong>：等温等压下每加 1 mol 粒子引起的吉布斯函数增量（单组元 <span class="m">μ=<i>g</i>=<i>G</i>/<i>n</i>≠<i>u</i></span>），衡量粒子“逃跑倾向”；粒子自发从<strong>高 μ 流向低 μ</strong>，两相平衡时 <span class="m">μ<sup>α</sup>=μ<sup>β</sup></span>。`
+      },
+      {
+        id: 'c8', ch: 'Ch.3', modId: 'ch3', secIdx: 2,
+        text: `<strong>临界点 + 一/二级相变判别</strong>：临界点气液界限消失、<strong>潜热 L=0</strong>、<span class="m">${pd('p', 'V', 'T')}=${pd('²p', 'V²', 'T')}=0</span>；<strong>一级相变</strong> μ 连续、<span class="m"><i>s,v</i></span> 跳变（有潜热与体积突变）；<strong>二级相变</strong> <span class="m">μ,<i>s,v</i></span> 连续、<span class="m"><i>c</i><sub>p</sub>,α,κ<sub>T</sub></span> 跳变（无潜热无体积突变，如超导/铁磁）。`
+      },
+      {
+        id: 'c9', ch: 'Ch.6', modId: 'ch6', secIdx: 0,
+        text: `<strong>宏观态 vs 微观态 &amp; μ 空间 vs Γ 空间</strong>：宏观态由 <span class="m">(<i>p,V,T</i>)</span> 或分布 <span class="m">{<i>a</i><sub>l</sub>}</span> 定，微观态由所有粒子的 <span class="m">(<i>q,p</i>)</span> 或量子数定；<strong>μ 空间</strong>描述 1 个粒子（<span class="m">2<i>r</i></span> 维，相格 <span class="m"><i>h</i><sup>r</sup></span>），<strong>Γ 空间</strong>描述整个 N 粒子系统（<span class="m">2<i>Nr</i></span> 维，1 点 = 整个系统 1 个微观态）。`
+      },
+      {
+        id: 'c10', ch: 'Ch.6', modId: 'ch6', secIdx: 1,
+        text: `<strong>等概率原理、最概然分布与 S = k ln Ω</strong>：孤立平衡态各微观态等概率；<span class="m"><i>N</i>~10<sup>23</sup></span> 时最概然分布占压倒多数可代平均值；取 <span class="m">ln</span> 是为了把<strong>微观态相乘 <span class="m">Ω=Ω<sub>1</sub>Ω<sub>2</sub></span> 变成熵相加 <span class="m"><i>S</i>=<i>S</i><sub>1</sub>+<i>S</i><sub>2</sub></span></strong>（广延性）；拉氏乘子 <span class="m">β=1/(<i>kT</i>), α=−μ/(<i>kT</i>)</span>。`
+      },
+      {
+        id: 'c11', ch: 'Ch.6', modId: 'ch6', secIdx: 1,
+        text: `<strong>定域 vs 非定域、玻色子 vs 费米子</strong>：晶体格点粒子可编号为<strong>定域系</strong>（不除 N!）；气体粒子全同不可分辨为<strong>非定域系</strong>（必除 N!）；<strong>玻色子</strong>（整数自旋，不限占态，<span class="m">μ≤0</span>，光子/声子/⁴He）vs <strong>费米子</strong>（半整数自旋，泡利不相容每态 0/1 个，电子/质子/³He）。`
+      },
+      {
+        id: 'c12', ch: 'Ch.6', modId: 'ch6', secIdx: 1,
+        text: `<strong>简并 vs 非简并（经典极限）条件</strong>：非简并条件 <span class="m"><i>e</i><sup>α</sup>≫1 ⇔ <i>n</i>λ³≪1</span>（<strong>高温、低密度、大质量</strong>，粒子间距 ≫ 热德布罗意波长 λ）；反之<strong>低温、高密度、小质量</strong>（金属电子、低温液氦）量子简并显著。`
+      },
+      {
+        id: 'c13', ch: 'Ch.7', modId: 'ch7', secIdx: 1,
+        text: `<strong>吉布斯佯谬 + 均分条件与“自由度冻结”</strong>：同种气体同温同压混合 ΔS 应为 0，经典漏除 N! 错出 <span class="m">2<i>Nk</i> ln 2</span> 即吉布斯佯谬；均分定理只适用<strong>经典二次平方项</strong>；低温 <span class="m"><i>kT</i>≪Δε</span> 激发不了高能级叫<strong>自由度冻结</strong>（双原子热容台阶、固体低温 <span class="m"><i>C</i><sub>V</sub>→0</span>）。`
+      },
+      {
+        id: 'c14', ch: 'Ch.8', modId: 'ch8', secIdx: 0,
+        text: `<strong>量子等效相互作用 &amp; BEC / 光子特征</strong>：弱简并时费米子因泡利排斥呈<strong>等效排斥</strong>（压强/内能偏大）、玻色子爱扎堆呈<strong>等效吸引</strong>（偏小）；<strong>BEC</strong> 是 <span class="m"><i>T</i>&lt;<i>T</i><sub>c</sub></span> 时宏观粒子凝聚到<strong>零动量基态</strong>（动量空间凝聚）；光子/声子粒子数不守恒故 <strong><span class="m">μ=0</span></strong>。`
+      },
+      {
+        id: 'c15', ch: 'Ch.8', modId: 'ch8', secIdx: 1,
+        text: `<strong>金属电子气物理图像（高频简答）</strong>：金属电子质量极小密度极高，费米温度 <span class="m"><i>T</i><sub>F</sub>~10<sup>4</sup>–10<sup>5</sup> K</span>，故<strong>室温下仍是强简并费米气体</strong>；热容极小（<span class="m"><i>C</i><sub>V</sub>=γ<i>T</i>≪(3/2)<i>Nk</i></span>）是因为泡利原理锁死深层电子，只有费米面附近 <span class="m">~<i>kT</i>/μ(0)</span> 一薄层能吸热；<span class="m"><i>T</i>=0</span> 仍有巨大<strong>零点简并压</strong>。`
+      },
+      {
+        id: 'c16', ch: 'Ch.9', modId: 'ch9', secIdx: 0,
+        text: `<strong>系综、刘维尔定理与系综等价</strong>：系综是同宏观条件下的大量全同系统集合（可处理<strong>粒子间有相互作用</strong>的真实气体）；<strong>刘维尔定理</strong> <span class="m">dρ/d<i>t</i>=0</span> 表示 Γ 空间代表点密度守恒（平衡态 ρ 仅依赖 H）；热力学极限 <span class="m"><i>N</i>→∞</span> 下三大系综<strong>等价</strong>因相对涨落 <span class="m">∝1/√<i>N</i>→0</span>（临界点 <span class="m">κ<sub>T</sub>→∞</span> 致临界乳光）。`
+      }
+    ];
+
     // =========================================================================
     // STATE & PERSISTENCE
     // =========================================================================
@@ -2646,6 +2713,7 @@
     let retryAnswers = {};
     let wrongSet = new Set();
     let readModules = new Set();
+    let checkedConcepts = new Set();
     let checkedMinimal = new Set();
     let returnState = null;
     let storageMode = 'memory';
@@ -2673,6 +2741,7 @@
         answers,
         wrongIds: [...wrongSet],
         readIds: [...readModules],
+        checkedConceptIds: [...checkedConcepts],
         checkedMinimalIds: [...checkedMinimal],
         currentMode,
         activeTutorialId,
@@ -2717,6 +2786,10 @@
           const valid = new Set(TUTORIAL_MODULES.map(m => m.id));
           readModules = new Set(d.readIds.filter(id => valid.has(id)));
         }
+        if (Array.isArray(d.checkedConceptIds)) {
+          const validCon = new Set(MINIMAL_CONCEPTS.map(x => x.id));
+          checkedConcepts = new Set(d.checkedConceptIds.filter(id => validCon.has(id)));
+        }
         if (Array.isArray(d.checkedMinimalIds)) {
           const validMin = new Set(MINIMAL_EXAM_POINTS.map(x => x.id));
           checkedMinimal = new Set(d.checkedMinimalIds.filter(id => validMin.has(id)));
@@ -2749,7 +2822,11 @@
       document.getElementById('tutorialTabSub').textContent = `8 章先结论后推导 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
       document.getElementById('quizTabSub').textContent = `${QUESTIONS.length} 道高频题 · 已做 ${done}/${QUESTIONS.length}`;
       const cheatSub = document.getElementById('cheatTabSub');
-      if (cheatSub) cheatSub.textContent = `${MINIMAL_EXAM_POINTS.length} 条必考 · 已背 ${checkedMinimal.size}/${MINIMAL_EXAM_POINTS.length}`;
+      if (cheatSub) {
+        const total = MINIMAL_CONCEPTS.length + MINIMAL_EXAM_POINTS.length;
+        const checked = checkedConcepts.size + checkedMinimal.size;
+        cheatSub.textContent = `${MINIMAL_CONCEPTS.length} 概念 + ${MINIMAL_EXAM_POINTS.length} 大题 · 已背 ${checked}/${total}`;
+      }
     }
 
     function updateWrongBadge() {
@@ -3058,13 +3135,24 @@
     // =========================================================================
     function renderCheatSheet() {
       const pot = POTENTIALS.find(p => p.id === activePotentialId) || POTENTIALS[2];
+      const conDone = checkedConcepts.size;
+      const conTotal = MINIMAL_CONCEPTS.length;
+      const conRowsHtml = MINIMAL_CONCEPTS.map((item, idx) => {
+        const done = checkedConcepts.has(item.id);
+        return `
+          <div class="min-row ${done ? 'done' : ''}">
+            <button type="button" class="min-check" data-con-id="${item.id}" aria-label="标记第${idx + 1}条概念已背">${done ? '✓' : idx + 1}</button>
+            <div class="min-body"><span class="min-ch">${item.ch}</span>${item.text}</div>
+            <button type="button" class="min-jump" data-jump-mod="${item.modId}" data-jump-sec="${item.secIdx}">原节 →</button>
+          </div>`;
+      }).join('');
       const minDone = checkedMinimal.size;
       const minTotal = MINIMAL_EXAM_POINTS.length;
       const minRowsHtml = MINIMAL_EXAM_POINTS.map((item, idx) => {
         const done = checkedMinimal.has(item.id);
         return `
           <div class="min-row ${done ? 'done' : ''}">
-            <button type="button" class="min-check" data-min-id="${item.id}" aria-label="标记第${idx + 1}条已背">${done ? '✓' : idx + 1}</button>
+            <button type="button" class="min-check" data-min-id="${item.id}" aria-label="标记第${idx + 1}条大题考点已背">${done ? '✓' : idx + 1}</button>
             <div class="min-body"><span class="min-ch">${item.ch}</span>${item.text}</div>
             <button type="button" class="min-jump" data-jump-mod="${item.modId}" data-jump-sec="${item.secIdx}">推导 →</button>
           </div>`;
@@ -3072,7 +3160,15 @@
       document.getElementById('cheatView').innerHTML = `
         <div class="card cheat-card">
           <h3>
-            <span>★ 全书最小必考集合（仅此 ${minTotal} 条，打勾背完即稳过）</span>
+            <span>★ 小题最小概念集合（仅此 ${conTotal} 条，专攻选择/填空/判断/简答）</span>
+            <span class="badge" ${conDone === conTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${conDone}/${conTotal}</span>
+          </h3>
+          <div class="min-list">${conRowsHtml}</div>
+        </div>
+
+        <div class="card cheat-card">
+          <h3>
+            <span>★ 大题最小考点集合（仅此 ${minTotal} 条，专攻计算/证明/白板推导）</span>
             <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <button type="button" class="min-jump" data-jump-mod="ch0" data-jump-sec="1">不会套用？看 6 个前置动作 →</button>
               <span class="badge" ${minDone === minTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${minDone}/${minTotal}</span>
@@ -3271,6 +3367,7 @@
       retryAnswers = {};
       wrongSet = new Set();
       readModules = new Set();
+      checkedConcepts = new Set();
       checkedMinimal = new Set();
       isRetryMode = false;
       currentIndex = 0;
@@ -3383,6 +3480,14 @@
       if (btn.classList.contains('pot-btn') && btn.dataset.potId) {
         activePotentialId = btn.dataset.potId;
         renderCheatSheet();
+        return;
+      }
+      if (btn.classList.contains('min-check') && btn.dataset.conId) {
+        const id = btn.dataset.conId;
+        if (checkedConcepts.has(id)) checkedConcepts.delete(id); else checkedConcepts.add(id);
+        renderCheatSheet();
+        updateTabSubtitles();
+        saveProgress();
         return;
       }
       if (btn.classList.contains('min-check') && btn.dataset.minId) {

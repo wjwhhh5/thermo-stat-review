@@ -2627,7 +2627,7 @@
       },
       {
         id: 'm11', ch: 'Ch.7', modId: 'ch7', secIdx: 0,
-        text: `<strong>单粒子配分函数 Z₁ 三大推导与吉布斯佯谬</strong>：由 <span class="m"><i>Z</i><sub>1</sub></span> 全家桶（<span class="m"><i>U, p, S</i><sub>C</sub></span>）导 <span class="m"><i>pV</i>=<i>NkT</i></span>、麦氏三速率 <span class="m"><i>v</i><sub>p</sub> &lt; <i>v̄</i> &lt; <i>v</i><sub>rms</sub></span>、<span class="m">d ln <i>Z</i><sub>1</sub></span> 凑熵；<strong>全同气体必除 N!</strong>（定域晶体不除，7.4/7.16）。`
+        text: `<strong>单粒子配分函数 Z₁ 统计表达式与三大推导</strong>：<span class="m"><i>U</i>=−<i>N</i>${fr('∂ln<i>Z</i><sub>1</sub>','∂β')}</span>、<span class="m"><i>p</i>=${fr('<i>N</i>','β')}${fr('∂ln<i>Z</i><sub>1</sub>','∂<i>V</i>')}</span>、<span class="m"><i>S</i><sub>C</sub>=<i>Nk</i>(ln<i>Z</i><sub>1</sub>−β${fr('∂ln<i>Z</i><sub>1</sub>','∂β')})</span>、<span class="m"><i>F</i><sub>C</sub>=−<i>NkT</i>ln<i>Z</i><sub>1</sub></span>；导 <span class="m"><i>pV</i>=<i>NkT</i></span>、麦氏分布、理想气体熵（<strong>全同气体必除 N!</strong> 减 <span class="m"><i>k</i>ln<i>N</i>!</span>，P33 红字作业）。`
       },
       {
         id: 'm12', ch: 'Ch.7', modId: 'ch7', secIdx: 1,
@@ -2635,19 +2635,19 @@
       },
       {
         id: 'm13', ch: 'Ch.8', modId: 'ch8', secIdx: 0,
-        text: `<strong>量子巨配分函数与弱简并修正</strong>：<span class="m">ln Ξ = ∓Σω<sub>l</sub> ln(1 ∓ <i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>；弱简并 <span class="m"><i>U</i> = ${fr('3', '2')}<i>NkT</i>(1 ± ${fr('<i>n</i>λ³', '4√2<i>g</i>')})</span>（费米 + 等效排斥、玻色 − 等效吸引，8.1/8.2）。`
+        text: `<strong>巨配分函数 Ξ 统计表达式与弱简并修正</strong>：<span class="m">ln Ξ=∓Σω<sub>l</sub>ln(1∓<i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>，<span class="m"><span style="text-decoration:overline"><i>N</i></span>=−${fr('∂lnΞ','∂α')}</span>、<span class="m"><i>U</i>=−${fr('∂lnΞ','∂β')}</span>、<span class="m"><i>p</i>=${fr('1','β')}${fr('∂lnΞ','∂<i>V</i>')}</span>、<span class="m"><i>J</i>=−<i>kT</i>lnΞ</span>；弱简并 <span class="m"><i>U</i>=${fr('3','2')}<i>NkT</i>(1±${fr('<i>n</i>λ³','4√2<i>g</i>')})</span>（费米 + / 玻色 −，作业 8.1/8.2）。`
       },
       {
         id: 'm14', ch: 'Ch.8', modId: 'ch8', secIdx: 0,
-        text: `<strong>BEC 与光子气体</strong>：BEC <span class="m">μ ≤ 0</span>，<span class="m"><i>n</i>λ<sub>c</sub>³ = 2.612</span>，凝聚分数 <span class="m">${fr('<i>n</i><sub>0</sub>', '<i>n</i>')} = 1 − (<i>T</i>/<i>T</i><sub>c</sub>)<sup>3/2</sup></span>；光子 <span class="m">μ = 0</span>，普朗克分布，<span class="m"><i>U</i> ∝ <i>VT</i>⁴, <i>p</i> = <i>U</i>/(3<i>V</i>)</span>（8.10/8.13）。`
+        text: `<strong>BEC 与光子气体</strong>：BEC <span class="m">μ ≤ 0</span>，<span class="m"><i>n</i>λ<sub>c</sub>³ = 2.612</span>，凝聚分数 <span class="m">${fr('<i>n</i><sub>0</sub>', '<i>n</i>')} = 1 − (<i>T</i>/<i>T</i><sub>c</sub>)<sup>3/2</sup></span>（作业 8.10）；光子 <span class="m">μ = 0</span>，普朗克公式，<span class="m"><i>U</i> ∝ <i>VT</i>⁴, <i>p</i> = <i>U</i>/(3<i>V</i>)</span>。`
       },
       {
         id: 'm15', ch: 'Ch.8', modId: 'ch8', secIdx: 1,
-        text: `<strong>金属自由电子气（讲义 P53 四问）</strong>：<span class="m">μ(0) = ${fr('ℏ²', '2<i>m</i>')}(3π²<i>n</i>)<sup>2/3</sup></span>、<span class="m"><i>U</i>(0) = ${fr('3', '5')}<i>N</i>μ(0)</span>、<span class="m"><i>p</i><sub>0</sub> = ${fr('2', '5')}<i>n</i>μ(0)</span>、低温 <span class="m"><i>C</i><sub>V</sub> = ${fr('π²', '2')}<i>Nk</i>${fr('<i>kT</i>', 'μ(0)')} = γ<i>T</i></span>（极低温反超晶格 <span class="m"><i>AT</i>³</span>，8.3/8.4/8.19）。`
+        text: `<strong>金属自由电子气（讲义 P41/P53 四问）</strong>：<span class="m">μ(0) = ${fr('ℏ²', '2<i>m</i>')}(3π²<i>n</i>)<sup>2/3</sup></span>、<span class="m"><i>U</i>(0) = ${fr('3', '5')}<i>N</i>μ(0)</span>、<span class="m"><i>p</i><sub>0</sub> = ${fr('2', '5')}<i>n</i>μ(0)</span>、低温 <span class="m"><i>C</i><sub>V</sub> = ${fr('π²', '2')}<i>Nk</i>${fr('<i>kT</i>', 'μ(0)')} = γ<i>T</i></span>（极低温反超晶格 <span class="m"><i>AT</i>³</span>，作业 8.19）。`
       },
       {
         id: 'm16', ch: 'Ch.9', modId: 'ch9', secIdx: 0,
-        text: `<strong>三大系综桥梁与巨正则三行导 BE/FD</strong>：刘维尔 <span class="m">dρ/d<i>t</i> = 0</span>；微正则 <span class="m"><i>S</i>=<i>k</i> ln Ω</span>、正则 <span class="m"><i>F</i>=−<i>kT</i> ln <i>Z</i></span>、巨正则 <span class="m"><i>J</i>=−<i>pV</i>=−<i>kT</i> ln Ξ</span>；对单量子态写 <span class="m">Ξ<sub>k</sub></span> 三行即得 BE/FD 分布（9.1–9.3/9.15）。`
+        text: `<strong>三大系综统计表达式与巨正则三行导 BE/FD</strong>：微正则 <span class="m"><i>S</i>=<i>k</i>lnΩ</span>；正则 <span class="m"><i>U</i>=−${fr('∂ln<i>Z</i>','∂β')}</span>、<span class="m"><i>p</i>=${fr('1','β')}${fr('∂ln<i>Z</i>','∂<i>V</i>')}</span>、<span class="m"><i>F</i>=−<i>kT</i>ln<i>Z</i></span>；巨正则 <span class="m"><span style="text-decoration:overline"><i>N</i></span>=−${fr('∂lnΞ','∂α')}</span>、<span class="m"><i>J</i>=−<i>pV</i>=−<i>kT</i>lnΞ</span>；单态写 <span class="m">Ξ<sub>l</sub></span> 三行导 BE/FD（9.1–9.3/9.15）。`
       },
       {
         id: 'm17', ch: 'Ch.9', modId: 'ch9', secIdx: 0,
@@ -3246,6 +3246,24 @@
                   <li><strong>口诀 4（统计压轴）</strong>：数态 <span class="m"><i>D</i>(ε)</span> → 配分函数求导 → 按 <span class="m"><i>n</i>λ³</span> 换元提 T 或阶跃截断</li>
                 </ul>
               </div>
+            </div>
+          </div>
+          <div class="mem-box" style="margin-top:10px;">
+            <h4>四、配分函数 <span class="m"><i>Z</i><sub>1</sub></span> / 正则 <span class="m"><i>Z</i></span> / 巨配分函数 <span class="m">Ξ</span> 统计表达式统一表（只记中间列，左乘 N、右加 α！）</h4>
+            <div class="table-wrap">
+              <table class="ref-table">
+                <thead>
+                  <tr><th>热力学量</th><th>Ch.7 近独立 <span class="m"><i>Z</i><sub>1</sub></span>（<span class="m">ln <i>Z</i> → <i>N</i> ln <i>Z</i><sub>1</sub></span>）</th><th>Ch.9 正则 <span class="m"><i>Z</i></span>（核心基准列）</th><th>Ch.8 / 9 巨正则 <span class="m">Ξ</span>（多粒子开关 <span class="m">α=−μ/<i>kT</i></span>）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>定义</strong></td><td><span class="m"><i>Z</i><sub>1</sub> = Σω<sub>l</sub><i>e</i><sup>−βε<sub>l</sub></sup></span></td><td><span class="m"><i>Z</i> = Σ<sub>s</sub><i>e</i><sup>−β<i>E</i><sub>s</sub></sup></span></td><td><span class="m">Ξ = Σ<sub>N,s</sub><i>e</i><sup>−α<i>N</i>−β<i>E</i><sub>s</sub></sup></span>（近独立 <span class="m">ln Ξ = ∓Σω<sub>l</sub>ln(1∓<i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>）</td></tr>
+                  <tr><td><strong>平均粒子数</strong></td><td><i>N</i> 固定</td><td><i>N</i> 固定</td><td><strong><span class="m"><span style="text-decoration:overline"><i>N</i></span> = −${fr('∂ln Ξ', '∂α')}</span></strong></td></tr>
+                  <tr><td><strong>内能 <span class="m"><i>U</i></span></strong></td><td><strong><span class="m"><i>U</i> = −<i>N</i>${fr('∂ln <i>Z</i><sub>1</sub>', '∂β')}</span></strong></td><td><strong><span class="m"><i>U</i> = −${fr('∂ln <i>Z</i>', '∂β')}</span></strong></td><td><strong><span class="m"><i>U</i> = −${fr('∂ln Ξ', '∂β')}</span></strong></td></tr>
+                  <tr><td><strong>广义力 / 压强</strong></td><td><span class="m"><i>Y</i> = −${fr('<i>N</i>', 'β')}${fr('∂ln <i>Z</i><sub>1</sub>', '∂<i>y</i>')}</span>；<strong><span class="m"><i>p</i> = ${fr('<i>N</i>', 'β')}${fr('∂ln <i>Z</i><sub>1</sub>', '∂<i>V</i>')}</span></strong></td><td><span class="m"><i>Y</i> = −${fr('1', 'β')}${fr('∂ln <i>Z</i>', '∂<i>y</i>')}</span>；<strong><span class="m"><i>p</i> = ${fr('1', 'β')}${fr('∂ln <i>Z</i>', '∂<i>V</i>')}</span></strong></td><td><span class="m"><i>Y</i> = −${fr('1', 'β')}${fr('∂ln Ξ', '∂<i>y</i>')}</span>；<strong><span class="m"><i>p</i> = ${fr('1', 'β')}${fr('∂ln Ξ', '∂<i>V</i>')}</span></strong></td></tr>
+                  <tr><td><strong>熵 <span class="m"><i>S</i></span></strong></td><td>定域 <span class="m"><i>S</i><sub>C</sub> = <i>Nk</i>(ln<i>Z</i><sub>1</sub> − β${fr('∂ln<i>Z</i><sub>1</sub>', '∂β')})</span><br>气体 <span class="m"><i>S</i><sub>Q</sub> = <i>S</i><sub>C</sub> − <i>k</i> ln <i>N</i>!</span></td><td><strong><span class="m"><i>S</i> = <i>k</i>(ln <i>Z</i> − β${fr('∂ln <i>Z</i>', '∂β')})</span></strong></td><td><strong><span class="m"><i>S</i> = <i>k</i>(ln Ξ − α${fr('∂ln Ξ', '∂α')} − β${fr('∂ln Ξ', '∂β')})</span></strong></td></tr>
+                  <tr><td><strong>特性函数</strong></td><td>定域 <span class="m"><i>F</i><sub>C</sub> = −<i>NkT</i> ln <i>Z</i><sub>1</sub></span><br>气体 <span class="m"><i>F</i><sub>Q</sub> = −<i>NkT</i> ln <i>Z</i><sub>1</sub> + <i>kT</i> ln <i>N</i>!</span></td><td><strong><span class="m"><i>F</i> = −<i>kT</i> ln <i>Z</i></span></strong></td><td><strong><span class="m"><i>J</i> = <i>U</i>−<i>TS</i>−<span style="text-decoration:overline"><i>N</i></span>μ = −<i>pV</i> = −<i>kT</i> ln Ξ</span></strong></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

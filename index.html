@@ -924,7 +924,7 @@
           <span class="brand-sub">| 精简应试教程</span>
         </h1>
         <p class="meta-row">
-          <span>Ch.0 + Ch.1–3 &amp; 6–9（先背结论再看推导）· 11 张图解 · 40 题实战</span>
+          <span>Ch.0 + Ch.1–3 &amp; 6–9（先背结论再看推导）· 12 张图解 · 40 题实战</span>
           <span id="saveStatusBadge" class="badge">进度自动保存</span>
         </p>
       </div>
@@ -1562,6 +1562,44 @@
           <text x="320" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">
             相对涨落 √(ΔE)² / Ē  ∝  1 / √N  ≈  10⁻¹¹（N ~ 10²³）⇒ 宏观极稳，三大系综在热力学极限下等价！
           </text>
+        </svg>`,
+
+      reverseDepMap: `
+        <svg viewBox="0 0 700 264" width="100%" role="img" aria-label="从18条最小必考点反推6个前置底层动作">
+          <rect x="4" y="4" width="692" height="256" rx="12" fill="var(--surface-alt)" stroke="var(--border)"/>
+          <text x="350" y="27" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">从 18 条最小必考点反推：会做全卷只需这 6 个底层动作</text>
+
+          <!-- Left: Thermodynamics -->
+          <text x="179" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">热力学（#1–#8）：2 个底层动作</text>
+          <rect x="18" y="58" width="322" height="90" rx="9" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="30" y="79" font-size="12" font-weight="700" fill="var(--primary)">动作 A｜态函数全微分两板斧</text>
+          <text x="30" y="100" font-size="11.5" fill="var(--text)">混合偏导相等 + 隐函数循环 = −1 + 勒让德换元</text>
+          <text x="30" y="120" font-size="11" fill="var(--text-secondary)">万能套路：写全微分 → 找 ∂S → 用麦氏换掉 S</text>
+          <text x="30" y="138" font-size="10.5" fill="var(--muted)">支撑：#1 物态反推 · #2 熵变 · #3–5 势/麦氏/推演</text>
+
+          <rect x="18" y="156" width="322" height="90" rx="9" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="30" y="177" font-size="12" font-weight="700" fill="var(--primary)">动作 B｜盒子锁谁定极值 + 齐次缩放</text>
+          <text x="30" y="198" font-size="11.5" fill="var(--text)">孤立 S 极大 (δ²S &lt; 0)；恒温 F/G 极小 (δ² &gt; 0)</text>
+          <text x="30" y="218" font-size="11" fill="var(--text-secondary)">广延量一次齐次证 μ = g ≠ u；沿共存线微分出相变</text>
+          <text x="30" y="236" font-size="10.5" fill="var(--muted)">支撑：#6 平衡稳定 · #7 化学势 · #8 一/二级相变</text>
+
+          <!-- Right: Statistical Physics -->
+          <text x="521" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">统计物理（#9–#18）：4 个底层动作</text>
+          <rect x="360" y="58" width="322" height="43" rx="8" fill="var(--surface)" stroke="var(--success)" stroke-width="1.5"/>
+          <text x="372" y="76" font-size="11.5" font-weight="700" fill="var(--success)">动作 C｜μ 相空间 / hʳ 数态 + 全同除 N!</text>
+          <text x="372" y="93" font-size="10.5" fill="var(--muted)">支撑：#9 态密度 · #10 三大分布 · #11 吉布斯佯谬</text>
+
+          <rect x="360" y="106" width="322" height="43" rx="8" fill="var(--surface)" stroke="var(--success)" stroke-width="1.5"/>
+          <text x="372" y="124" font-size="11.5" font-weight="700" fill="var(--success)">动作 D｜配分函数求导机 (∂lnZ 均值, ∂² 涨落)</text>
+          <text x="372" y="141" font-size="10.5" fill="var(--muted)">支撑：#11–18（含 12.7 / 12.10 白板凑全微分求熵）</text>
+
+          <rect x="360" y="154" width="322" height="43" rx="8" fill="var(--surface)" stroke="var(--warm)" stroke-width="1.5"/>
+          <text x="372" y="172" font-size="11.5" font-weight="700" fill="var(--warm)">动作 E｜nλ³ 简并尺 + 玻色 μ=0 / 费米阶跃</text>
+          <text x="372" y="189" font-size="10.5" fill="var(--muted)">支撑：#12 德拜 · #13 弱简并 · #14 BEC/光子 · #15 电子气</text>
+
+          <rect x="360" y="202" width="322" height="44" rx="8" fill="var(--surface)" stroke="var(--warm)" stroke-width="1.5"/>
+          <text x="372" y="220" font-size="11.5" font-weight="700" fill="var(--warm)">动作 F｜近似三件套（斯特林 / 泰勒 / 换元提 T）</text>
+          <text x="372" y="238" font-size="10.5" fill="var(--muted)">支撑：#10 推分布 · #11 高斯积分 · #13 弱简并 · #18 范氏</text>
         </svg>`
     };
 
@@ -1573,10 +1611,10 @@
       {
         id: 'ch0',
         shortTitle: 'Ch.0 入门地图',
-        title: '第 0 章：全书地图与基础概念（1 分钟扫盲）',
-        goal: '分清宏观热力学 vs 微观统计、3 种盒子、广延量 vs 强度量、状态函数 vs 过程量。',
+        title: '第 0 章：全书地图、基础概念与 6 个前置动作',
+        goal: '1 分钟扫盲基础术语，再从 18 条最小必考点反推出做题只需掌握的 6 个底层动作。',
         bridgeIn: '<strong>全书定位：</strong>上篇（Ch.1–3 热力学）不开盖只看宏观 <span class="m"><i>p, V, T</i></span>；下篇（Ch.6–9 统计物理）开盖数 <span class="m">10<sup>23</sup></span> 个粒子，把上篇全推回来（考试不考 Ch.4–5）。',
-        bridgeOut: '<strong>下一章 → Ch.1：</strong>从“温度、内能、熵”三条铁律建立宏观热力学母方程。',
+        bridgeOut: '<strong>下一章 → Ch.1：</strong>带着“动作 A”，直接进第一章拿走物态系数、绝热、卡诺与全书母方程。',
         sections: [
           {
             heading: '0.1 全书框架、3 种盒子与 3 组核心概念',
@@ -1592,6 +1630,25 @@
             ],
             pitfall: '化学势 μ 和密度一样是<strong>强度量</strong>（两杯水倒一起 μ 不翻倍），第 3 章证 μ = g ≠ u 全靠广延/强度之分！',
             example: `<strong>一瓶平衡态气体隔板平分两半：</strong><span class="m"><i>V, N, U, S</i></span> 减半（广延）；<span class="m"><i>T, p, n=N/V, μ</i></span> 不变（强度）。`
+          },
+          {
+            heading: '0.2 考点反推：应用 18 条必考点的 6 个前置动作★',
+            conclusions: [
+              `<strong>动作 A（支撑 #1–#5）态函数全微分两板斧</strong>：全微分自带<strong>混合偏导相等</strong>（出麦克斯韦 #4、物态反推 #1）与<strong>隐函数循环 = −1</strong>（出 α=κ<sub>T</sub>pβ #1）；做推演题固定三步：写全微分 → 找 <span class="m">∂<i>S</i></span> → 麦氏换掉 <span class="m"><i>S</i></span>。`,
+              `<strong>动作 B（支撑 #6–#8）盒子锁谁定极值 + 齐次缩放</strong>：孤立锁 <span class="m">(<i>U,V</i>)</span> 看 <span class="m"><i>S</i></span> <strong>极大</strong>（δ²S &lt; 0），恒温看 <span class="m"><i>F, G</i></span> <strong>极小</strong>（δ² &gt; 0）；广延量一次齐次证 <span class="m">μ = <i>g</i> ≠ <i>u</i></span>；沿两相共存线对 <span class="m">μ<sup>α</sup>=μ<sup>β</sup></span> 微分出一/二级相变。`,
+              `<strong>动作 C（支撑 #9–#11）相空间数态 + 全同除 N!</strong>：自由度 <span class="m"><i>r</i> ⇒ 2<i>r</i></span> 维相空间、每态占 <span class="m"><i>h</i><sup>r</sup></span>；粒子不可分辨且座位远多于人（<span class="m"><i>n</i>λ³ ≪ 1</span>）时必除 <span class="m"><i>N</i>!</span>，连带解开吉布斯佯谬。`,
+              `<strong>动作 D（支撑 #11–#18）配分函数求导机</strong>：<span class="m">ln <i>Z</i></span>（或 <span class="m">ln Ξ</span>）对 <span class="m">−β</span> 求一阶导掉<strong>均值</strong>、二阶导掉<strong>涨落</strong>；白板求熵固定动作：写 <span class="m">d ln <i>Z</i></span> 全微分消去 <span class="m">d<i>y</i></span>，逆用乘积求导凑 <span class="m">d<i>S</i>/<i>k</i></span>。`,
+              `<strong>动作 E（支撑 #12–#15）nλ³ 简并尺 + 玻色/费米处理法</strong>：<span class="m"><i>n</i>λ³ ≪ 1</span> 按 <span class="m"><i>e</i><sup>−α</sup></span> 展开得弱简并；光子/声子不守恒取 <span class="m">μ=0</span>，BEC 逼近 <span class="m">μ→0</span> 算基态；费米 <span class="m"><i>T</i>=0</span> 用 0–1 阶跃砍断在 <span class="m">μ(0)</span>。`,
+              `<strong>动作 F（支撑 #10, #11, #13, #18）近似三件套</strong>：<strong>斯特林</strong> <span class="m">ln <i>N</i>! ≈ <i>N</i> ln <i>N</i> − <i>N</i></span>；<strong>泰勒展开</strong> <span class="m">ln(1+<i>x</i>) ≈ <i>x</i></span>（梅耶函数导范氏）；<strong>换元 <span class="m"><i>x</i>=β<i>ε</i></span> 提 T</strong> + 高斯积分。`
+            ],
+            diagramKey: 'reverseDepMap',
+            derivation: [
+              `<strong>热力学反推链（#1–#8）</strong>：题目考推导/证明时，先看给的条件是<strong>等式变化</strong>（上动作 A：全微分 + 麦克斯韦消 S）还是<strong>平衡/相变</strong>（上动作 B：看盒子选 S/F/G 极值，或沿共存线对 μ 微分）。`,
+              `<strong>统计物理反推链（#9–#18）</strong>：无论哪一章，解题路线永远是 3 步：<strong>先数态得 <span class="m"><i>D</i>(ε)</span>（动作 C）→ 算配分函数求导得宏观量（动作 D）→ 按 <span class="m"><i>n</i>λ³</span> 大小做对应积分或展开（动作 E + F）</strong>。`,
+              `<strong>跨章通用桥</strong>：热力学的不可逆 ΔS 换可逆路径（动作 A）与统计的系综等价（动作 D 涨落 ∝ 1/√N），本质都是“只抓平衡态核心函数，绕开复杂细节”。`
+            ],
+            pitfall: '零基础最忌讳按教材逐页啃文字——先握紧这 6 个动作，再回 Tab 3 对着 18 条必考点逐条套用，推导一步都不会卡壳！',
+            example: `<strong>拿到一道陌生题怎么秒拆？</strong>例：求黑体辐射内能与压强 → 先用<strong>动作 C</strong> 数光子态密度 <span class="m"><i>D</i>(ω) ∝ ω²</span> → 用<strong>动作 E</strong> 取 <span class="m">μ = 0</span> + <strong>动作 F</strong> 令 <span class="m"><i>x</i>=ℏω/<i>kT</i></span> 提出 <span class="m"><i>T</i>⁴</span> → 得 <span class="m"><i>U</i> ∝ <i>VT</i>⁴</span>（再用<strong>动作 A</strong> 内能方程也能反推！）。`
           }
         ]
       },
@@ -3016,7 +3073,10 @@
         <div class="card cheat-card">
           <h3>
             <span>★ 全书最小必考集合（仅此 ${minTotal} 条，打勾背完即稳过）</span>
-            <span class="badge" ${minDone === minTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${minDone}/${minTotal}</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="min-jump" data-jump-mod="ch0" data-jump-sec="1">不会套用？看 6 个前置动作 →</button>
+              <span class="badge" ${minDone === minTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${minDone}/${minTotal}</span>
+            </span>
           </h3>
           <div class="min-list">${minRowsHtml}</div>
         </div>

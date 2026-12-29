@@ -895,6 +895,39 @@
 
     .min-jump:hover { background: var(--primary-soft); border-color: var(--primary); }
 
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .mem-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .mem-box h4 {
+      margin: 0 0 7px;
+      font-size: 0.86rem;
+      color: var(--primary);
+    }
+
+    .mem-ul {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .mem-ul strong { color: var(--text); }
+
     .scale-item strong {
       display: block;
       font-size: 0.84rem;
@@ -3160,6 +3193,65 @@
       document.getElementById('cheatView').innerHTML = `
         <div class="card cheat-card">
           <h3>
+            <span>★ 考前纯背诵最小合集（仅背这 4 块种子，其余全靠现场 2 步推）</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="min-jump" data-scroll-id="conceptChecklistCard">去逐条打勾核对 (34 条) ↓</button>
+              <button type="button" class="min-jump" data-jump-mod="ch0" data-jump-sec="1">6 个前置动作 →</button>
+            </span>
+          </h3>
+          <div class="mem-grid">
+            <div class="mem-box">
+              <h4>一、12 条必背“母公式”种子</h4>
+              <ol class="mem-ul">
+                <li><strong>物态系数</strong>：<span class="m">α=${fr('1','<i>V</i>')}${pd('V','T','p')}</span>，<span class="m">β=${fr('1','<i>p</i>')}${pd('p','T','V')}</span>，<span class="m">κ<sub>T</sub>=−${fr('1','<i>V</i>')}${pd('V','p','T')}</span>（<span class="m">κ<sub>T</sub></span> 带负号）</li>
+                <li><strong>母方程与四势</strong>：<span class="m">d<i>U</i>=<i>T</i>d<i>S</i>−<i>p</i>d<i>V</i>+μd<i>n</i></span>；<span class="m"><i>H</i>=<i>U</i>+<i>pV</i></span>，<span class="m"><i>F</i>=<i>U</i>−<i>TS</i></span>，<span class="m"><i>G</i>=<i>H</i>−<i>TS</i></span>，<span class="m"><i>J</i>=<i>F</i>−<i>n</i>μ=−<i>pV</i></span></li>
+                <li><strong>平衡判据符号</strong>：孤立 <span class="m"><b>δ²<i>S</i>&lt;0</b></span>（极大）；恒温 <span class="m">δ²<i>F</i>&gt;0, δ²<i>G</i>&gt;0</span>（极小）</li>
+                <li><strong>绝热/卡诺/范氏</strong>：<span class="m"><i>pV</i><sup>γ</sup>=<i>c</i></span>；<span class="m">η=1−<i>T</i><sub>2</sub>/<i>T</i><sub>1</sub></span>；<span class="m">(<i>p</i>+<i>a</i>/<i>V</i><sub>m</sub>²)(<i>V</i><sub>m</sub>−<i>b</i>)=<i>RT</i></span>；临界点口诀 <strong>3b、8/27、1/27</strong></li>
+                <li><strong>相格与态密度</strong>：每态 <span class="m"><i>h</i><sup>r</sup></span>；3D 粒子 <span class="m"><i>D</i>(ε)=<i>g</i>${fr('2π<i>V</i>','<i>h</i>³')}(2<i>m</i>)<sup>3/2</sup>ε<sup>1/2</sup></span>；光子 <span class="m"><i>D</i>(ω)=${fr('<i>V</i>ω²','π²<i>c</i>³')}</span></li>
+                <li><strong>熵与三大分布</strong>：<span class="m"><i>S</i>=<i>k</i> ln Ω</span>；<span class="m">${fr('<i>a</i><sub>l</sub>','ω<sub>l</sub>')}=${fr('1','<i>e</i><sup>α+βε<sub>l</sub></sup>+η')}</span>（MB 0 / BE −1 / FD +1）；<span class="m">β=${fr('1','<i>kT</i>')}</span>，<span class="m">α=−${fr('μ','<i>kT</i>')}</span></li>
+                <li><strong>经典极限判据</strong>：<span class="m">λ=${fr('<i>h</i>','√(2π<i>mkT</i>)')}</span>；<span class="m"><i>e</i><sup>α</sup>≫1 ⇔ <i>n</i>λ³≪1</span>；<span class="m">Ω<sub>BE</sub>≈Ω<sub>FD</sub>≈Ω<sub>MB</sub>/<i>N</i>!</span></li>
+                <li><strong>Z₁ / 均分 / 德拜</strong>：<span class="m"><i>Z</i><sub>1</sub>=Σ<i>e</i><sup>−βε<sub>i</sub></sup></span>（全同气体除 N!，晶体不除）；每平方项 <span class="m">½<i>kT</i></span>；双原子 <span class="m">3/2→5/2→7/2</span>；固体高温 <span class="m">3<i>Nk</i></span>、德拜低温 <span class="m"><i>C</i><sub>V</sub>∝<i>T</i>³</span></li>
+                <li><strong>量子巨势与弱简并</strong>：<span class="m">ln Ξ=∓Σω<sub>l</sub> ln(1∓<i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>；弱简并 <span class="m"><i>U</i>=${fr('3','2')}<i>NkT</i>(1±${fr('<i>n</i>λ³','4√2<i>g</i>')})</span>（费米 + / 玻色 −）</li>
+                <li><strong>BEC 与光子硬结论</strong>：BEC <span class="m">μ≤0</span>，<span class="m"><i>n</i>λ<sub>c</sub>³=2.612</span>，<span class="m"><i>n</i><sub>0</sub>/<i>n</i>=1−(<i>T</i>/<i>T</i><sub>c</sub>)<sup>3/2</sup></span>；光子 <span class="m">μ=0</span>，<span class="m"><i>u</i>=<i>aT</i>⁴</span>，<span class="m"><i>p</i>=<i>u</i>/3</span></li>
+                <li><strong>金属电子气四问</strong>：<span class="m">μ(0)=${fr('ℏ²','2<i>m</i>')}(3π²<i>n</i>)<sup>2/3</sup></span>，<span class="m"><i>U</i>(0)=${fr('3','5')}<i>N</i>μ(0)</span>，<span class="m"><i>p</i><sub>0</sub>=${fr('2','5')}<i>n</i>μ(0)</span>，<span class="m"><i>C</i><sub>V</sub>=${fr('π²','2')}<i>Nk</i>${fr('<i>kT</i>','μ(0)')}=γ<i>T</i></span></li>
+                <li><strong>三大系综与涨落</strong>：<span class="m"><i>S</i>=<i>k</i>lnΩ</span> / <span class="m"><i>F</i>=−<i>kT</i>ln<i>Z</i></span> / <span class="m">−<i>pV</i>=−<i>kT</i>lnΞ</span>；白板熵 <span class="m"><i>k</i>(lnΞ−α∂<sub>α</sub>lnΞ−β∂<sub>β</sub>lnΞ)</span>；<span class="m">(Δ<i>E</i>)²=<i>kT</i>²<i>C</i><sub>V</sub></span>，<span class="m">(Δ<i>N</i>)²=<i>kT</i>(<i>N̄</i>²/<i>V</i>)κ<sub>T</sub></span>；范氏 <span class="m"><i>B</i>=<i>b</i>−<i>a</i>/<i>RT</i></span></li>
+              </ol>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="mem-box">
+                <h4>二、10 组必背“小题概念词典”</h4>
+                <ol class="mem-ul">
+                  <li><strong>广延 vs 强度</strong>：翻倍（<span class="m"><i>V,n,U,S,H,F,G</i></span>）vs 不变（<span class="m"><i>T,p,ρ,μ</i></span> 及所有摩尔量）</li>
+                  <li><strong>态函数 vs 过程量</strong>：<span class="m">d<i>U</i>=<i>T</i>d<i>S</i>−<i>p</i>d<i>V</i></span> 对任意平衡态间微变化均成立；不可逆 ΔS 换可逆路径</li>
+                  <li><strong>三大易混过程</strong>：可逆绝热=等熵；自由膨胀=绝热 W=0 ΔU=0 不可逆；节流=等焓不可逆</li>
+                  <li><strong>热二/热三表述</strong>：开尔文⇔克劳修斯；能斯特 <span class="m">lim<sub>T→0</sub>(Δ<i>S</i>)<sub>T</sub>=0</span> ⇔ 绝对零度不可达</li>
+                  <li><strong>四种平衡态</strong>：稳定（<span class="m">δ²<i>S</i>&lt;0</span>）/ 亚稳定（过热液、过冷汽）/ 中性（<span class="m">δ²<i>S</i>=0</span>）/ 不稳定</li>
+                  <li><strong>一/二级相变 + 临界点</strong>：一级 <span class="m"><i>s,v</i></span> 跳变有潜热；二级 <span class="m"><i>c</i><sub>p</sub>,α,κ<sub>T</sub></span> 跳变无潜热；临界点 <span class="m"><i>L</i>=0</span></li>
+                  <li><strong>μ/Γ 空间 + 玻色/费米</strong>：μ 为 1 粒子 2r 维，Γ 为整系统 2Nr 维（刘维尔 <span class="m">dρ/d<i>t</i>=0</span>）；玻色整数自旋扎堆，费米半整数 0/1</li>
+                  <li><strong>S=k ln Ω 取 ln + 冻结</strong>：态数相乘变熵相加（广延性）；低温 <span class="m"><i>kT</i>≪Δε</span> 激发不了称自由度冻结</li>
+                  <li><strong>金属电子热容为何小</strong>：<span class="m"><i>T</i><sub>F</sub>~10⁴–10⁵ K</span> 室温仍强简并，泡利锁死深层，仅费米面 <span class="m">~<i>kT</i>/μ(0)</span> 吸热</li>
+                  <li><strong>系综等价 + 临界乳光</strong>：相对涨落 <span class="m">∝1/√<i>N</i>→0</span>；临界点 <span class="m">κ<sub>T</sub>→∞</span> 密度涨落发散致乳光</li>
+                </ol>
+              </div>
+
+              <div class="mem-box">
+                <h4>三、4 个硬常数 &amp; 数学工具 + 4 条现场口诀</h4>
+                <ul class="mem-ul" style="list-style:none;padding-left:0;">
+                  <li><strong>数学</strong>：斯特林 <span class="m">ln <i>N</i>!≈<i>N</i>ln<i>N</i>−<i>N</i></span>；泰勒 <span class="m">ln(1+<i>x</i>)≈<i>x</i>, <i>e</i><sup>x</sup>≈1+<i>x</i></span>；高斯 <span class="m">∫<sub>0</sub><sup>∞</sup><i>x</i>²<i>e</i><sup>−ax²</sup>d<i>x</i>=${fr('1','4')}√(π/<i>a</i>³)</span>；辐射 <span class="m">∫<sub>0</sub><sup>∞</sup><i>x</i>³/(<i>e</i><sup>x</sup>−1)d<i>x</i>=π⁴/15</span></li>
+                  <li><strong>硬数</strong>：BEC <strong>2.612</strong>；维恩 <strong>2.822</strong>；电子气 <strong>3/5、2/5、π²/2</strong>；范氏临界 <strong>3b、8/27、1/27</strong></li>
+                  <li><strong>口诀 1（热力推演）</strong>：写全微分 → 找 <span class="m">∂<i>S</i></span> → 麦氏换掉 <span class="m"><i>S</i></span></li>
+                  <li><strong>口诀 2（相变方程）</strong>：沿共存线微分 <span class="m">μ<sup>α</sup>=μ<sup>β</sup></span>（一级）或 <span class="m"><i>s,v</i></span>（二级）</li>
+                  <li><strong>口诀 3（白板求熵）</strong>：写 <span class="m">d ln <i>Z</i></span>（或 <span class="m">d ln Ξ</span>）全微分消 <span class="m">d<i>y</i></span> → 逆用乘积求导凑 <span class="m">d<i>S</i>/<i>k</i></span></li>
+                  <li><strong>口诀 4（统计压轴）</strong>：数态 <span class="m"><i>D</i>(ε)</span> → 配分函数求导 → 按 <span class="m"><i>n</i>λ³</span> 换元提 T 或阶跃截断</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="conceptChecklistCard" class="card cheat-card">
+          <h3>
             <span>★ 小题最小概念集合（仅此 ${conTotal} 条，专攻选择/填空/判断/简答）</span>
             <span class="badge" ${conDone === conTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${conDone}/${conTotal}</span>
           </h3>
@@ -3511,6 +3603,11 @@
         saveProgress();
         const targetEl = document.getElementById(`tut-sec-${highlightSecIdx}`);
         if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (btn.dataset.scrollId) {
+        const el = document.getElementById(btn.dataset.scrollId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     });

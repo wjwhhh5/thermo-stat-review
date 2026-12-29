@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>热力学与统计物理 · 零基础互动教程</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='serif' font-weight='bold' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="零基础学懂热力学与统计物理（热统）：Ch.0 入门前置 + Ch.1–3 & 6–9 承上启下 8 章精讲、10 张自适应 SVG 图解、40 道高频题与公式符号速查。" />
+  <meta name="description" content="精简应试热力学与统计物理（热统）：Ch.0 入门 + Ch.1–3 & 6–9 先背结论再看推导、11 张自适应 SVG 图解、40 道高频题与公式符号速查。" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -850,7 +850,7 @@
           <span class="brand-sub">| 精简应试教程</span>
         </h1>
         <p class="meta-row">
-          <span>Ch.0 + Ch.1–3 &amp; 6–9（先背结论再看推导）· 10 张图解 · 40 题实战</span>
+          <span>Ch.0 + Ch.1–3 &amp; 6–9（先背结论再看推导）· 11 张图解 · 40 题实战</span>
           <span id="saveStatusBadge" class="badge">进度自动保存</span>
         </p>
       </div>
@@ -973,7 +973,7 @@
     const pd = (n, d, c) => `(${fr('∂' + n, '∂' + d)})<sub>${c}</sub>`;
 
     // =========================================================================
-    // 10 THEME-ADAPTIVE SVG DIAGRAMS (Including Ch.0 Full-Book Roadmap & Ch.3 Entropy Criterion)
+    // 11 THEME-ADAPTIVE SVG DIAGRAMS (Including Ch.0 Roadmap, Ch.3 Entropy Criterion & Ch.6 μ Phase Space)
     // =========================================================================
     const DIAGRAMS = {
       bigPicture: `
@@ -1217,6 +1217,67 @@
             <text x="100" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--cool)">S₁</text>
             <text x="171" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warm)">S₂</text>
             <text x="155" y="166" text-anchor="middle" font-size="11" fill="var(--error)">实际气液共存线：面积 S₁ = S₂ (μ液 = μ气)</text>
+          </g>
+        </svg>`,
+
+      phaseSpaceMu: `
+        <svg viewBox="0 0 640 232" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="232" fill="var(--surface)"/>
+          <text x="18" y="22" font-size="13" font-weight="700" fill="var(--text)">左：1D 自由粒子 μ 相空间 (r=1 ⇒ 2 维) 与相格 h₀   |   右：自由粒子从相空间到态密度</text>
+          <!-- Left: 1D free particle μ-space + phase cells -->
+          <g transform="translate(18,34)">
+            <rect width="298" height="186" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <!-- Subtle phase-cell grid -->
+            <g stroke="var(--border)" stroke-width="0.8">
+              <line x1="66" y1="24" x2="66" y2="148"/><line x1="90" y1="24" x2="90" y2="148"/>
+              <line x1="114" y1="24" x2="114" y2="148"/><line x1="138" y1="24" x2="138" y2="148"/>
+              <line x1="162" y1="24" x2="162" y2="148"/><line x1="186" y1="24" x2="186" y2="148"/>
+              <line x1="210" y1="24" x2="210" y2="148"/>
+              <line x1="42" y1="40" x2="234" y2="40"/><line x1="42" y1="60" x2="234" y2="60"/>
+              <line x1="42" y1="80" x2="234" y2="80"/><line x1="42" y1="120" x2="234" y2="120"/>
+              <line x1="42" y1="140" x2="234" y2="140"/>
+            </g>
+            <!-- Highlighted phase cell -->
+            <rect x="162" y="60" width="24" height="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.4"/>
+            <text x="240" y="67" font-size="9.5" font-weight="700" fill="var(--primary)">1 相格</text>
+            <text x="240" y="79" font-size="9.5" fill="var(--primary)">面积 h₀→h</text>
+            <line x1="186" y1="70" x2="237" y2="70" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 2"/>
+            <!-- Axes -->
+            <line x1="34" y1="100" x2="278" y2="100" stroke="var(--text)" stroke-width="1.5"/>
+            <polygon points="280,100 273,96 273,104" fill="var(--text)"/>
+            <text x="272" y="114" font-size="11.5" font-style="italic" font-weight="700" fill="var(--text)">x</text>
+            <line x1="42" y1="154" x2="42" y2="16" stroke="var(--text)" stroke-width="1.5"/>
+            <polygon points="42,14 38,21 46,21" fill="var(--text)"/>
+            <text x="20" y="25" font-size="11.5" font-style="italic" font-weight="700" fill="var(--text)">p<tspan dy="2" font-size="8.5" font-style="normal">x</tspan></text>
+            <!-- Box wall at x = Lx -->
+            <line x1="234" y1="24" x2="234" y2="150" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="229" y="114" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--muted)">L<tspan dy="2" font-size="8">x</tspan></text>
+            <!-- 1D free particle trajectory: p_x = +sqrt(2mε) and -sqrt(2mε) -->
+            <line x1="42" y1="54" x2="234" y2="54" stroke="var(--warm)" stroke-width="2.4"/>
+            <polygon points="150,54 142,50 142,58" fill="var(--warm)"/>
+            <line x1="42" y1="136" x2="234" y2="136" stroke="var(--cool)" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <polygon points="134,136 142,132 142,140" fill="var(--cool)"/>
+            <!-- Phase point -->
+            <circle cx="96" cy="54" r="4" fill="var(--warm)"/>
+            <text x="96" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warm)">相点 +√(2mε)</text>
+            <text x="138" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cool)">碰壁反向 −√(2mε)</text>
+            <!-- Bottom caption -->
+            <text x="149" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)">相点 = 瞬时状态  ·  自由粒子 p<tspan dy="2" font-size="8">x</tspan><tspan dy="-2"> 守恒 ⇒ 水平线</tspan></text>
+          </g>
+          <!-- Right: 1D/2D/3D free particles + 3D state counting -->
+          <g transform="translate(328,34)">
+            <rect width="294" height="186" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/>
+            <rect x="12" y="10" width="270" height="76" rx="6" fill="var(--surface)" stroke="var(--border)"/>
+            <text x="20" y="26" font-size="10.5" font-weight="700" fill="var(--text)">经典自由粒子 μ 空间（自由度 r ⇒ 2r 维）</text>
+            <text x="20" y="44" font-size="10" fill="var(--text-secondary)">• 1D (r=1, 2 维)：(x; p<tspan dy="2" font-size="7.5">x</tspan><tspan dy="-2">)，ε = p</tspan><tspan dy="2" font-size="7.5">x</tspan><tspan dy="-2">²/(2m)，水平线段</tspan></text>
+            <text x="20" y="61" font-size="10" fill="var(--text-secondary)">• 2D (r=2, 4 维)：(x,y; p<tspan dy="2" font-size="7.5">x</tspan><tspan dy="-2">,p</tspan><tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">)，ε = (p</tspan><tspan dy="2" font-size="7.5">x</tspan><tspan dy="-2">²+p</tspan><tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">²)/(2m)</tspan></text>
+            <text x="20" y="78" font-size="10" font-weight="700" fill="var(--primary)">• 3D (r=3, 6 维)：(x,y,z; p<tspan dy="2" font-size="7.5">x</tspan><tspan dy="-2">,p</tspan><tspan dy="2" font-size="7.5">y</tspan><tspan dy="-2">,p</tspan><tspan dy="2" font-size="7.5">z</tspan><tspan dy="-2">)，ε = p²/(2m)</tspan></text>
+            <!-- Bottom derivation box -->
+            <rect x="12" y="96" width="270" height="80" rx="6" fill="var(--primary-soft)" stroke="var(--primary-border)"/>
+            <text x="20" y="114" font-size="10.5" font-weight="700" fill="var(--primary)">三维自由粒子：从相体积到态密度</text>
+            <text x="20" y="132" font-size="10" fill="var(--text-secondary)">① 体积元 d³r·d³p ⇒ 位置积出 V，动量球壳 4πp²dp</text>
+            <text x="20" y="149" font-size="10" fill="var(--text-secondary)">② 除以每格体积 h³，乘自旋简并度 g (电子/光子=2)</text>
+            <text x="20" y="167" font-size="10" font-weight="700" fill="var(--primary)">⇒ dω = g·4πVp²dp/h³ ⇒ D(ε)dε ∝ gV(2m)<tspan dy="-3" font-size="7.5">3/2</tspan><tspan dy="3">ε</tspan><tspan dy="-3" font-size="7.5">1/2</tspan><tspan dy="3">dε</tspan></text>
           </g>
         </svg>`,
 
@@ -1624,19 +1685,21 @@
         bridgeOut: '<strong>下一章 → Ch.7：</strong>先拿最简单的经典极限（MB 分布）练手，发明配分函数 <span class="m"><i>Z</i>₁</span> 算理想气体与固体热容。',
         sections: [
           {
-            heading: '6.1 μ 相空间、量子态密度与玻耳兹曼熵',
+            heading: '6.1 μ 相空间、经典自由粒子与量子态密度★',
             conclusions: [
-              `<strong>量子态数（<span class="m"><i>r</i></span> 自由度相体积除以 <span class="m"><i>h</i><sup>r</sup></span>）</strong>：三维自由粒子 <span class="m">dω = <i>g</i> ${fr('<i>V</i>·4π<i>p</i>²d<i>p</i>', '<i>h</i>³')}</span>（电子/光子 <span class="m"><i>g</i>=2</span>）。`,
-              `<strong>能量/频率态密度（必背起手式）</strong>：<span class="eq"><i>D</i>(ε)dε = <i>g</i>${fr('2π<i>V</i>', '<i>h</i>³')}(2<i>m</i>)<sup>3/2</sup>ε<sup>1/2</sup>dε ，  光子 <i>D</i>(ω)dω = ${fr('<i>V</i>ω²dω', 'π²<i>c</i>³')}</span>`,
+              `<strong><span class="m">μ</span> 相空间（单粒子经典描述）</strong>：自由度 <span class="m"><i>r</i></span> 的单粒子由 <span class="m"><i>r</i></span> 个广义坐标 <span class="m"><i>q</i><sub>α</sub></span> + <span class="m"><i>r</i></span> 个共轭动量 <span class="m"><i>p</i><sub>α</sub></span> 构成 <strong><span class="m">2<i>r</i></span> 维相空间</strong>；<strong>相点 = 瞬时状态</strong>，<strong>相轨道 = 状态演变</strong>；粗粒近似划成体积 <span class="m"><i>h</i>₀<sup>r</sup></span> 的<strong>相格</strong>（量子不确定关系 <span class="m">Δ<i>q</i>Δ<i>p</i>~<i>h</i></span> 定出 <span class="m"><i>h</i>₀ = <i>h</i></span>）。`,
+              `<strong>经典自由粒子</strong>：1D（<span class="m"><i>r</i>=1</span>，<strong>2 维</strong> <span class="m"><i>x,p</i><sub>x</sub></span>，<span class="m">ε=<i>p</i><sub>x</sub>²/2<i>m</i></span>，相轨道为水平线段）；2D（<span class="m"><i>r</i>=2</span>，<strong>4 维</strong>）；<strong>3D（<span class="m"><i>r</i>=3</span>，6 维</strong> <span class="m"><i>x,y,z; p</i><sub>x</sub>,<i>p</i><sub>y</sub>,<i>p</i><sub>z</sub></span>，<span class="m">ε=(<i>p</i><sub>x</sub>²+<i>p</i><sub>y</sub>²+<i>p</i><sub>z</sub>²)/2<i>m</i></span>）。`,
+              `<strong>三维自由粒子量子态数与态密度（必背起手式）</strong>：<span class="eq">dω = <i>g</i>${fr('<i>V</i>·4π<i>p</i>²d<i>p</i>', '<i>h</i>³')} ⇒ <i>D</i>(ε)dε = <i>g</i>${fr('2π<i>V</i>', '<i>h</i>³')}(2<i>m</i>)<sup>3/2</sup>ε<sup>1/2</sup>dε ， 光子 <i>D</i>(ω)dω = ${fr('<i>V</i>ω²dω', 'π²<i>c</i>³')}</span>`,
               `<strong>统计两大基石</strong>：<strong>等概率原理</strong>（孤立系各微观态等概率）；<strong>玻耳兹曼熵</strong> <strong><span class="m"><i>S</i> = <i>k</i> ln Ω</span></strong>（宏观平衡 = <span class="m">Ω</span> 最大的最概然分布）。`
             ],
+            diagramKey: 'phaseSpaceMu',
             derivation: [
-              `<strong>为何除以 <span class="m"><i>h</i>³</span></strong>：单粒子状态由 <span class="m">(<i>x,y,z,p</i><sub>x</sub>,<i>p</i><sub>y</sub>,<i>p</i><sub>z</sub>)</span> 组成 6 维 <span class="m">μ</span> 相空间；不确定关系 <span class="m">Δ<i>x</i>Δ<i>p</i><sub>x</sub> ~ <i>h</i></span> 给出最小量子格体积 <span class="m"><i>h</i>³</span>。`,
-              `<strong>动量换能量</strong>：非相对论 <span class="m">ε = <i>p</i>²/(2<i>m</i>) ⇒ <i>p</i>d<i>p</i> = <i>m</i>dε</span>，代入 <span class="m">dω</span> 立得 <span class="m"><i>D</i>(ε)dε</span>；光子代 <span class="m"><i>p</i>=ℏω/<i>c</i>, <i>g</i>=2</span> 得 <span class="m"><i>D</i>(ω)dω</span>。`,
-              `<strong>熵为何取对数</strong>：两独立系统合并时微观态数相乘（<span class="m">Ω=Ω₁Ω₂</span>），广延量熵相加（<span class="m"><i>S</i>=<i>S</i>₁+<i>S</i>₂</span>），唯独对数把乘变加。`
+              `<strong>为何要划相格</strong>：经典 <span class="m">μ</span> 空间连续、相点无穷多无法计数；划成体积 <span class="m"><i>h</i>₀<sup>r</sup></span> 的相格后，相体积 <span class="m">Δμ</span> 内状态数 = <span class="m">Δμ/<i>h</i>₀<sup>r</sup></span>（量子极限 <span class="m"><i>h</i>₀=<i>h</i></span>，每格恰对应 1 个量子态）。`,
+              `<strong>三维自由粒子态密度 2 步出</strong>：箱内体积元 <span class="m">d³<i>r</i>d³<i>p</i></span> 积分位置得 <span class="m"><i>V</i></span>、动量球壳得 <span class="m">4π<i>p</i>²d<i>p</i></span>，除以 <span class="m"><i>h</i>³</span> 并乘自旋简并度 <span class="m"><i>g</i>=2<i>s</i>+1</span>；代 <span class="m">ε=<i>p</i>²/2<i>m</i> ⇒ <i>p</i>d<i>p</i>=<i>m</i>dε</span> 即得 <span class="m"><i>D</i>(ε)dε</span>（光子代 <span class="m"><i>p</i>=ℏω/<i>c</i>, <i>g</i>=2</span> 得 <span class="m"><i>D</i>(ω)dω</span>）。`,
+              `<strong>顺手对比另两经典模型（讲义 §6.1）</strong>：一维谐振子（<span class="m"><i>r</i>=1</span>，2 维）相轨道是半轴 <span class="m">√(2ε/<i>m</i>ω²)</span> 与 <span class="m">√(2<i>m</i>ε)</span> 的<strong>椭圆</strong>；刚性转子 <span class="m">ε=${fr('1', '2<i>I</i>')}(<i>p</i><sub>θ</sub>²+${fr('<i>p</i><sub>φ</sub>²', 'sin²θ')})</span>（平面转子 <span class="m">ε=<i>L</i>²/2<i>I</i></span>）。`
             ],
-            pitfall: '算电子或光子态密度时，千万别漏乘自旋/偏振简并度 <strong><span class="m"><i>g</i> = 2</span></strong>！',
-            example: `<strong>2 个粒子放进 3 个量子态，各有多少排法？</strong>MB 可分辨：<span class="m">3²=9</span>；BE 全同可挤：<span class="m">C(3+2−1,2)=6</span>；FD 全同排斥：<span class="m">C(3,2)=3</span>。`
+            pitfall: '<strong>自由度 <span class="m"><i>r</i></span> ≠ 相空间维数 <span class="m">2<i>r</i></span></strong>（1D 自由粒子是 2 维、3D 是 6 维）；算电子/光子态密度别漏乘简并度 <strong><span class="m"><i>g</i> = 2</span></strong>！',
+            example: `<strong>体积 <span class="m"><i>V</i></span> 中无自旋（<span class="m"><i>g</i>=1</span>）自由粒子，动量大小 &lt; <span class="m"><i>p</i></span> 的总量子态数？</strong>位置积出 <span class="m"><i>V</i></span> × 动量球体 <span class="m">${fr('4', '3')}π<i>p</i>³</span> ÷ <span class="m"><i>h</i>³</span> = <strong><span class="m">${fr('4π<i>Vp</i>³', '3<i>h</i>³')}</span></strong>。`
           },
           {
             heading: '6.2 MB / BE / FD 统一公式与经典极限条件',

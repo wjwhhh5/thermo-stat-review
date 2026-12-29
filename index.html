@@ -821,6 +821,80 @@
       border: 1px solid var(--border);
     }
 
+    .min-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .min-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .min-row.done {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .min-check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .min-row.done .min-check {
+      border-color: var(--success);
+      background: var(--success);
+      color: #fff;
+    }
+
+    .min-body { flex: 1; min-width: 0; color: var(--text-secondary); }
+    .min-body strong { color: var(--text); }
+    .min-ch {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .min-jump {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .min-jump:hover { background: var(--primary-soft); border-color: var(--primary); }
+
     .scale-item strong {
       display: block;
       font-size: 0.84rem;
@@ -872,8 +946,8 @@
         <div class="mode-tab-sub" id="quizTabSub">40 道高频题 · 已做 0/40</div>
       </button>
       <button id="modeCheatBtn" type="button" data-mode="cheat" class="mode-tab">
-        <div class="mode-tab-title">3. 公式与符号速查</div>
-        <div class="mode-tab-sub">物理符号表 + 考前总览</div>
+        <div class="mode-tab-title">3. 最小考点与速查</div>
+        <div class="mode-tab-sub" id="cheatTabSub">18 条必考 · 已背 0/18</div>
       </button>
     </nav>
 
@@ -893,8 +967,8 @@
       <div class="card progress-card">
         <div class="progress-top">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="progressText">第 1 / 36 题</strong>
-            <span id="totalDoneBadge" class="badge">总已做 0/36</span>
+            <strong id="progressText">第 1 / 40 题</strong>
+            <span id="totalDoneBadge" class="badge">总已做 0/40</span>
           </div>
           <div style="display:flex;align-items:center;gap:12px;">
             <span style="color:var(--success);font-weight:700;">✓ <span id="correctStat">0</span></span>
@@ -2420,6 +2494,81 @@
       }
     ];
 
+    const MINIMAL_EXAM_POINTS = [
+      {
+        id: 'm1', ch: 'Ch.1', modId: 'ch1', secIdx: 0,
+        text: `<strong>物态系数与循环偏导</strong>：<span class="m">α = κ<sub>T</sub><i>p</i>β</span>（由 <span class="m">${pd('p', 'V', 'T')}${pd('V', 'T', 'p')}${pd('T', 'p', 'V')} = −1</span> 得）；由 <span class="m">d<i>V</i> = <i>V</i>α d<i>T</i> − <i>V</i>κ<sub>T</sub> d<i>p</i></span> 积分反推物态方程（作业 1.7/1.8）。`
+      },
+      {
+        id: 'm2', ch: 'Ch.1', modId: 'ch1', secIdx: 2,
+        text: `<strong>热一/热二与全书母方程</strong>：<span class="m">d<i>U</i> = <i>T</i> d<i>S</i> − <i>p</i> d<i>V</i></span>；绝热 <span class="m"><i>pV</i><sup>γ</sup> = <i>c</i></span>；卡诺 <span class="m">η = 1 − ${fr('<i>T</i><sub>2</sub>', '<i>T</i><sub>1</sub>')}</span>；熵增 <span class="m">Δ<i>S</i> ≥ 0</span>（不可逆过程算 ΔS 必在同初末态间改走可逆路径，作业 1.19/1.21）。`
+      },
+      {
+        id: 'm3', ch: 'Ch.2', modId: 'ch2', secIdx: 0,
+        text: `<strong>四大热力学势与勒让德变换</strong>：<span class="m"><i>U</i>(<i>S,V</i>)</span>、<span class="m"><i>H</i>=<i>U</i>+<i>pV</i>(<i>S,p</i>)</span>、<span class="m"><i>F</i>=<i>U</i>−<i>TS</i>(<i>T,V</i>)</span>、<span class="m"><i>G</i>=<i>H</i>−<i>TS</i>(<i>T,p</i>)</span> 四组全微分及一阶偏导读出 <span class="m"><i>T, p, S, V</i></span>。`
+      },
+      {
+        id: 'm4', ch: 'Ch.2', modId: 'ch2', secIdx: 1,
+        text: `<strong>麦克斯韦四式（重点两式）</strong>：<span class="m">${pd('S', 'V', 'T')} = ${pd('p', 'T', 'V')}</span>、<span class="m">${pd('S', 'p', 'T')} = −${pd('V', 'T', 'p')}</span>（二阶混合偏导相等，用于消去不可测的熵 S）。`
+      },
+      {
+        id: 'm5', ch: 'Ch.2', modId: 'ch2', secIdx: 1,
+        text: `<strong>热力学推演四大件</strong>：内能方程 <span class="m">${pd('U', 'V', 'T')} = <i>T</i>${pd('p', 'T', 'V')} − <i>p</i></span>；热容差 <span class="m"><i>C</i><sub>p</sub> − <i>C</i><sub>V</sub> = ${fr('<i>TV</i>α²', 'κ<sub>T</sub>')}</span>；节流等焓 <span class="m"><i>H</i><sub>1</sub>=<i>H</i><sub>2</sub></span>；热辐射 <span class="m"><i>p</i>=<i>u</i>/3 ⇒ <i>u</i>=<i>aT</i>⁴</span>（作业 2.1–2.10）。`
+      },
+      {
+        id: 'm6', ch: 'Ch.3', modId: 'ch3', secIdx: 0,
+        text: `<strong>三大热动平衡判据与稳定条件（习题 3.2）</strong>：孤立 <span class="m">δ<i>S</i>=0, δ²<i>S</i>&lt;0</span>（<strong>极大，与 δ²F, δ²G &gt; 0 反号！</strong>）及 4 种平衡（含亚稳定）⇒ <span class="m"><i>T</i>=<i>T</i><sub>0</sub>, <i>p</i>=<i>p</i><sub>0</sub></span> 与 <span class="m"><i>C</i><sub>V</sub>&gt;0, ${pd('p', 'V', 'T')}&lt;0</span>。`
+      },
+      {
+        id: 'm7', ch: 'Ch.3', modId: 'ch3', secIdx: 1,
+        text: `<strong>化学势证明与巨热力学势</strong>：单组元由欧拉齐次定理证 <span class="m">μ = <i>g</i> = <i>G</i>/<i>n</i> ≠ <i>u</i></span>；两相平衡 <span class="m"><i>T</i><sup>α</sup>=<i>T</i><sup>β</sup>, <i>p</i><sup>α</sup>=<i>p</i><sup>β</sup>, μ<sup>α</sup>=μ<sup>β</sup></span>；巨势 <span class="m"><i>J</i> = <i>F</i> − <i>n</i>μ = −<i>pV</i></span>。`
+      },
+      {
+        id: 'm8', ch: 'Ch.3', modId: 'ch3', secIdx: 2,
+        text: `<strong>一/二级相变、范氏临界点与热三</strong>：克拉珀龙 <span class="m">${fr('d<i>p</i>', 'd<i>T</i>')} = ${fr('<i>L</i>', '<i>T</i>Δ<i>V</i><sub>m</sub>')}</span>；范氏临界点 <span class="m">(3<i>b</i>, ${fr('8<i>a</i>', '27<i>Rb</i>')}, ${fr('<i>a</i>', '27<i>b</i>²')})</span>；埃伦费斯特 <span class="m">${fr('Δ<i>c</i><sub>p</sub>', '<i>Tv</i>Δα')} = ${fr('Δα', 'Δκ<sub>T</sub>')}</span>（3.6/3.7）；热三 <span class="m">lim<sub>T→0</sub>(Δ<i>S</i>)<sub>T</sub>=0</span>（概念）。`
+      },
+      {
+        id: 'm9', ch: 'Ch.6', modId: 'ch6', secIdx: 0,
+        text: `<strong>μ 相空间与量子态密度</strong>：自由度 <span class="m"><i>r</i> ⇒ 2<i>r</i></span> 维、相格 <span class="m"><i>h</i><sup>r</sup></span>；3D 自由粒子 <span class="m"><i>D</i>(ε)dε = <i>g</i>${fr('2π<i>V</i>', '<i>h</i>³')}(2<i>m</i>)<sup>3/2</sup>ε<sup>1/2</sup>dε</span>；光子 <span class="m"><i>D</i>(ω)dω = ${fr('<i>V</i>ω²dω', 'π²<i>c</i>³')}</span>（作业 6.1–6.4）。`
+      },
+      {
+        id: 'm10', ch: 'Ch.6', modId: 'ch6', secIdx: 1,
+        text: `<strong>等概率原理、三大分布与经典极限</strong>：<span class="m"><i>S</i> = <i>k</i> ln Ω</span>；统一式 <span class="m">${fr('<i>a</i><sub>l</sub>', 'ω<sub>l</sub>')} = ${fr('1', '<i>e</i><sup>α+βε<sub>l</sub></sup> + η')}</span>（MB 0 / BE −1 / FD +1）；非简并条件 <span class="m"><i>e</i><sup>α</sup> ≫ 1 ⇔ <i>n</i>λ³ ≪ 1</span> 下 <span class="m">Ω<sub>BE</sub> ≈ Ω<sub>FD</sub> ≈ Ω<sub>MB</sub>/<i>N</i>!</span>（6.5/6.6）。`
+      },
+      {
+        id: 'm11', ch: 'Ch.7', modId: 'ch7', secIdx: 0,
+        text: `<strong>单粒子配分函数 Z₁ 三大推导与吉布斯佯谬</strong>：由 <span class="m"><i>Z</i><sub>1</sub></span> 全家桶（<span class="m"><i>U, p, S</i><sub>C</sub></span>）导 <span class="m"><i>pV</i>=<i>NkT</i></span>、麦氏三速率 <span class="m"><i>v</i><sub>p</sub> &lt; <i>v̄</i> &lt; <i>v</i><sub>rms</sub></span>、<span class="m">d ln <i>Z</i><sub>1</sub></span> 凑熵；<strong>全同气体必除 N!</strong>（定域晶体不除，7.4/7.16）。`
+      },
+      {
+        id: 'm12', ch: 'Ch.7', modId: 'ch7', secIdx: 1,
+        text: `<strong>能量均分与固体热容</strong>：经典每独立平方项 <span class="m">${fr('1', '2')}<i>kT</i></span>（双原子低温 3/2 → 常温 5/2 → 高温 7/2）；爱因斯坦/德拜高温 <span class="m">3<i>Nk</i></span>、<strong>德拜低温 <span class="m"><i>C</i><sub>V</sub> ∝ <i>T</i>³</span></strong>。`
+      },
+      {
+        id: 'm13', ch: 'Ch.8', modId: 'ch8', secIdx: 0,
+        text: `<strong>量子巨配分函数与弱简并修正</strong>：<span class="m">ln Ξ = ∓Σω<sub>l</sub> ln(1 ∓ <i>e</i><sup>−α−βε<sub>l</sub></sup>)</span>；弱简并 <span class="m"><i>U</i> = ${fr('3', '2')}<i>NkT</i>(1 ± ${fr('<i>n</i>λ³', '4√2<i>g</i>')})</span>（费米 + 等效排斥、玻色 − 等效吸引，8.1/8.2）。`
+      },
+      {
+        id: 'm14', ch: 'Ch.8', modId: 'ch8', secIdx: 0,
+        text: `<strong>BEC 与光子气体</strong>：BEC <span class="m">μ ≤ 0</span>，<span class="m"><i>n</i>λ<sub>c</sub>³ = 2.612</span>，凝聚分数 <span class="m">${fr('<i>n</i><sub>0</sub>', '<i>n</i>')} = 1 − (<i>T</i>/<i>T</i><sub>c</sub>)<sup>3/2</sup></span>；光子 <span class="m">μ = 0</span>，普朗克分布，<span class="m"><i>U</i> ∝ <i>VT</i>⁴, <i>p</i> = <i>U</i>/(3<i>V</i>)</span>（8.10/8.13）。`
+      },
+      {
+        id: 'm15', ch: 'Ch.8', modId: 'ch8', secIdx: 1,
+        text: `<strong>金属自由电子气（讲义 P53 四问）</strong>：<span class="m">μ(0) = ${fr('ℏ²', '2<i>m</i>')}(3π²<i>n</i>)<sup>2/3</sup></span>、<span class="m"><i>U</i>(0) = ${fr('3', '5')}<i>N</i>μ(0)</span>、<span class="m"><i>p</i><sub>0</sub> = ${fr('2', '5')}<i>n</i>μ(0)</span>、低温 <span class="m"><i>C</i><sub>V</sub> = ${fr('π²', '2')}<i>Nk</i>${fr('<i>kT</i>', 'μ(0)')} = γ<i>T</i></span>（极低温反超晶格 <span class="m"><i>AT</i>³</span>，8.3/8.4/8.19）。`
+      },
+      {
+        id: 'm16', ch: 'Ch.9', modId: 'ch9', secIdx: 0,
+        text: `<strong>三大系综桥梁与巨正则三行导 BE/FD</strong>：刘维尔 <span class="m">dρ/d<i>t</i> = 0</span>；微正则 <span class="m"><i>S</i>=<i>k</i> ln Ω</span>、正则 <span class="m"><i>F</i>=−<i>kT</i> ln <i>Z</i></span>、巨正则 <span class="m"><i>J</i>=−<i>pV</i>=−<i>kT</i> ln Ξ</span>；对单量子态写 <span class="m">Ξ<sub>k</sub></span> 三行即得 BE/FD 分布（9.1–9.3/9.15）。`
+      },
+      {
+        id: 'm17', ch: 'Ch.9', modId: 'ch9', secIdx: 0,
+        text: `<strong>12.7 / 12.10 白板必背求熵</strong>：正则 <span class="m"><i>S</i> = <i>k</i>(ln <i>Z</i> − β${fr('∂ln <i>Z</i>', '∂β')})</span>；巨正则 <span class="m"><i>S</i> = <i>k</i>(ln Ξ − α${fr('∂ln Ξ', '∂α')} − β${fr('∂ln Ξ', '∂β')})</span>（全微分消广义力项 <span class="m">d<i>y</i></span> 凑出 <span class="m">d<i>S</i>/<i>k</i></span>）。`
+      },
+      {
+        id: 'm18', ch: 'Ch.9', modId: 'ch9', secIdx: 1,
+        text: `<strong>涨落公式与范氏方程（含 9.20 标红）</strong>：<span class="m"><span style="text-decoration:overline">(Δ<i>E</i>)²</span> = <i>kT</i>²<i>C</i><sub>V</sub></span>（相对涨落 ∝ <span class="m">1/√<i>N</i></span> 证系综等价）；<span class="m"><span style="text-decoration:overline">(Δ<i>N</i>)²</span> = <i>kT</i>${fr('<i>N̄</i>²', '<i>V</i>')}κ<sub>T</sub></span>（临界乳光）；正则梅耶函数导范氏 <span class="m"><i>B</i>(<i>T</i>) = <i>b</i> − ${fr('<i>a</i>', '<i>RT</i>')}</span>（9.6/9.17/9.20）。`
+      }
+    ];
+
     // =========================================================================
     // STATE & PERSISTENCE
     // =========================================================================
@@ -2440,6 +2589,7 @@
     let retryAnswers = {};
     let wrongSet = new Set();
     let readModules = new Set();
+    let checkedMinimal = new Set();
     let returnState = null;
     let storageMode = 'memory';
     let clearArmed = false;
@@ -2466,6 +2616,7 @@
         answers,
         wrongIds: [...wrongSet],
         readIds: [...readModules],
+        checkedMinimalIds: [...checkedMinimal],
         currentMode,
         activeTutorialId,
         selectedFilterId,
@@ -2509,6 +2660,10 @@
           const valid = new Set(TUTORIAL_MODULES.map(m => m.id));
           readModules = new Set(d.readIds.filter(id => valid.has(id)));
         }
+        if (Array.isArray(d.checkedMinimalIds)) {
+          const validMin = new Set(MINIMAL_EXAM_POINTS.map(x => x.id));
+          checkedMinimal = new Set(d.checkedMinimalIds.filter(id => validMin.has(id)));
+        }
         if (['tutorial', 'quiz', 'cheat'].includes(d.currentMode)) currentMode = d.currentMode;
         if (TUTORIAL_MODULES.some(m => m.id === d.activeTutorialId)) activeTutorialId = d.activeTutorialId;
         if (['all', 'comp', ...TUTORIAL_MODULES.map(m => m.id)].includes(d.selectedFilterId)) selectedFilterId = d.selectedFilterId;
@@ -2536,6 +2691,8 @@
       const done = Object.keys(answers).length;
       document.getElementById('tutorialTabSub').textContent = `8 章先结论后推导 · 已学 ${readModules.size}/${TUTORIAL_MODULES.length}`;
       document.getElementById('quizTabSub').textContent = `${QUESTIONS.length} 道高频题 · 已做 ${done}/${QUESTIONS.length}`;
+      const cheatSub = document.getElementById('cheatTabSub');
+      if (cheatSub) cheatSub.textContent = `${MINIMAL_EXAM_POINTS.length} 条必考 · 已背 ${checkedMinimal.size}/${MINIMAL_EXAM_POINTS.length}`;
     }
 
     function updateWrongBadge() {
@@ -2844,7 +3001,26 @@
     // =========================================================================
     function renderCheatSheet() {
       const pot = POTENTIALS.find(p => p.id === activePotentialId) || POTENTIALS[2];
+      const minDone = checkedMinimal.size;
+      const minTotal = MINIMAL_EXAM_POINTS.length;
+      const minRowsHtml = MINIMAL_EXAM_POINTS.map((item, idx) => {
+        const done = checkedMinimal.has(item.id);
+        return `
+          <div class="min-row ${done ? 'done' : ''}">
+            <button type="button" class="min-check" data-min-id="${item.id}" aria-label="标记第${idx + 1}条已背">${done ? '✓' : idx + 1}</button>
+            <div class="min-body"><span class="min-ch">${item.ch}</span>${item.text}</div>
+            <button type="button" class="min-jump" data-jump-mod="${item.modId}" data-jump-sec="${item.secIdx}">推导 →</button>
+          </div>`;
+      }).join('');
       document.getElementById('cheatView').innerHTML = `
+        <div class="card cheat-card">
+          <h3>
+            <span>★ 全书最小必考集合（仅此 ${minTotal} 条，打勾背完即稳过）</span>
+            <span class="badge" ${minDone === minTotal ? 'style="background:var(--success-soft);color:var(--success);border-color:var(--success);"' : ''}>已背 ${minDone}/${minTotal}</span>
+          </h3>
+          <div class="min-list">${minRowsHtml}</div>
+        </div>
+
         <div class="card cheat-card">
           <h3>零、热统高频物理符号速查（忘字母时 1 秒查）</h3>
           <div class="sym-grid">
@@ -3035,6 +3211,7 @@
       retryAnswers = {};
       wrongSet = new Set();
       readModules = new Set();
+      checkedMinimal = new Set();
       isRetryMode = false;
       currentIndex = 0;
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
@@ -3146,6 +3323,29 @@
       if (btn.classList.contains('pot-btn') && btn.dataset.potId) {
         activePotentialId = btn.dataset.potId;
         renderCheatSheet();
+        return;
+      }
+      if (btn.classList.contains('min-check') && btn.dataset.minId) {
+        const id = btn.dataset.minId;
+        if (checkedMinimal.has(id)) checkedMinimal.delete(id); else checkedMinimal.add(id);
+        renderCheatSheet();
+        updateTabSubtitles();
+        saveProgress();
+        return;
+      }
+      if (btn.classList.contains('min-jump') && btn.dataset.jumpMod) {
+        returnState = null;
+        activeTutorialId = btn.dataset.jumpMod;
+        highlightSecIdx = Number(btn.dataset.jumpSec || 0);
+        currentMode = 'tutorial';
+        updateModeButtons();
+        document.getElementById('quizView').classList.add('hidden');
+        document.getElementById('cheatView').classList.add('hidden');
+        document.getElementById('tutorialView').classList.remove('hidden');
+        renderTutorial();
+        saveProgress();
+        const targetEl = document.getElementById(`tut-sec-${highlightSecIdx}`);
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     });
